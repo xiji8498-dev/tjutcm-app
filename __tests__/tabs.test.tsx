@@ -22,12 +22,15 @@ it('四个底部标签可以切换到对应的中文占位页面', async () => {
   for (const [label, description] of [
     ['考试', '在这里查看考试时间、地点和座位。'],
     ['成绩', '在这里查看课程成绩与学分。'],
-    ['我的', '在这里管理账号和同步设置。'],
+    ['我的', '连接校园网或学校 VPN 后登录。'],
     ['课表', '在这里查看本学期的课程安排。'],
   ]) {
     // iOS 底部标签使用 button 角色，并把标签序号放进无障碍名称。
     await fireEvent.press(screen.getByRole('button', { name: new RegExp(`^${label}, tab,`) }));
     expect(await screen.findByText(description)).toBeTruthy();
-    expect(screen.getByText('当前为占位页面，尚未连接教务系统。')).toBeTruthy();
+    if (label === '我的') {
+      expect(screen.getByLabelText('学号')).toBeTruthy();
+      expect(screen.getByLabelText('密码')).toBeTruthy();
+    } else expect(screen.getByText('当前为占位页面，尚未连接教务系统。')).toBeTruthy();
   }
 });

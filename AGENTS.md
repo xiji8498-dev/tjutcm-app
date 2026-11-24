@@ -5,6 +5,7 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 - The active application is the Expo + TypeScript project at the repository root. Existing `XiCampus/`, `XiCampusTests/`, `Platform/`, `Package.swift` and `XiCampus.xcodeproj` are historical Swift work; do not mix their entry points with Expo.
 - The user develops on macOS, previews with Expo Go and an iOS Simulator, and will install on their iPhone locally using Xcode and a free Apple ID with `npx expo run:ios --device --configuration Release`. Do not require EAS for this workflow.
 - At stage 0, only the mock education client is implemented. All real network, storage, credential and synchronization modules remain explicit stubs. Never present mock results as real school data.
+- Since the user supplied a login recording, the `/jsxsd/` login flow is implemented; see `docs/codex/JIAOWU_LOGIN.md`. Academic data fetching, persistent credentials, caching and synchronization remain stubs. Tests must use synthetic accounts and injected transports; do not attempt real school login.
 - Run `npm test`, `npx tsc --noEmit`, and `npm run lint` before completing a change. Follow the user's stage boundary and stop when the requested stage is committed.
 
 ## Expo has changed — do not trust your training data

@@ -46,6 +46,17 @@ export interface Credentials {
   password: string;
 }
 
+/** 本地验证码挑战标识不包含服务器 Cookie；图片仅保存在内存。 */
+export interface LoginChallenge {
+  id: string;
+  imageDataUri: string;
+}
+
+export interface LoginAnswer {
+  challengeId: string;
+  captcha: string;
+}
+
 /** 会话的非敏感信息；Cookie、Token 不属于展示数据。 */
 export interface EduSession {
   accountId: string;

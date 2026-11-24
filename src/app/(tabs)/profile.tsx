@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from '@/components/PlaceholderScreen';
+import { LoginPanel } from '@/features/auth/LoginPanel';
 
 export default function ProfileScreen() {
-  return <PlaceholderScreen title="我的" description="在这里管理账号和同步设置。" />;
+  return <LoginPanel />;
 }

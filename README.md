@@ -1,6 +1,6 @@
 # 教务助手：当前 Expo 开发入口
 
-根目录现为 **Expo SDK 58 + TypeScript** 项目，应用名称为“教务助手”，有课表、考试、成绩、我的四个底部标签页。阶段 0 只展示占位内容；`src/clients/MockEduClient.ts` 提供虚构的一个学期课表、考试、成绩，真实教务登录、缓存、凭据和同步仍是接口骨架。
+根目录现为 **Expo SDK 58 + TypeScript** 项目，应用名称为“教务助手”，有课表、考试、成绩、我的四个底部标签页。“我的”已根据用户录制接入 `/jsxsd/` 教务登录，提供验证码和本人账号核对；尚待校园网真机实测。三个数据页仍为占位内容；`src/clients/MockEduClient.ts` 提供虚构演示数据，真实数据抓取、缓存持久化、凭据持久化和同步尚未接入。
 
 ```sh
 cd '/Users/zhuoan/Documents/项目——希校园'
@@ -13,6 +13,8 @@ npm install
 - 最后真机安装：配置 Xcode 的 Apple ID 签名、连接并信任 iPhone、开启开发者模式后，运行 `npx expo run:ios --device --configuration Release`。
 
 `ios/`、`android/` 由 Expo 自动生成，已加入忽略规则，不提交。技术选型、文件映射、依赖和风险见 [阶段 0 计划](docs/codex/PLAN.md)。
+
+登录时，设备本身需要接入校园网或学校 VPN。在“我的”填写学号、密码，获取并填写验证码后登录；密码不在本机保存。协议证据、单域 HTTP 配置与验证限制见 [真实登录说明](docs/codex/JIAOWU_LOGIN.md)。
 
 ## 以下为历史 Swift 工程说明
 

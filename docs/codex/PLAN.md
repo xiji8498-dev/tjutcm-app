@@ -135,3 +135,11 @@ docs/codex/
 Jest 只替换原生安全区域和图标渲染，保留真实 Expo Router 底部导航与页面组件。没有访问学校服务，也未运行真机 Release 构建；iOS JavaScript 打包成功不等于实体 iPhone 安装成功。
 
 完成后使用指定提交说明 `阶段0：项目框架`，不继续后续阶段。
+
+## 录制后的增量：真实登录
+
+收到 `/jsxsd/` 成功登录录制后，已实现验证码准备、编码脚本数据解析、同会话 Cookie、一次性凭据提交、302 跳转和本人身份核对，在“我的”提供可操作入口。详细协议证据、文件映射和边界见 `JIAOWU_LOGIN.md`。
+
+新增 `src/clients/jiaowu/` 的 AuthError / encoding / protocol / http 模块、`src/features/auth/LoginPanel.tsx` 和 4 份登录相关测试（另含合成 fixture），修改 JiaowuEduClient 与登录答复类型。新增纯 JavaScript 依赖 htmlparser2；Jest 增加其 ESM 转换白名单。iOS 只增加教务单域 HTTP 例外，没有全局放开 ATS。
+
+当前没有持久化密码、没有服务器注销和真实课表/考试/成绩抓取；3 个数据页仍为占位。Mac → Expo Go / 模拟器 → Xcode 免费 Apple ID 真机 Release 的既定工作流保持一致。真实账号联网验证、系统 Cookie/网络缓存与单域 HTTP 配置仍需用户在校园网设备上验收。

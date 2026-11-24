@@ -1,15 +1,98 @@
 import { NotImplementedError } from '@/shared/NotImplementedError';
-import type { Course, Credentials, EduSession, Exam, Grade, Semester } from '@/types/edu';
+import type { Course, Credentials, EduSession, Exam, Grade, LoginAnswer, LoginChallenge, Semester } from '@/types/edu';
 import type { EduClient } from './EduClient';
+import { AuthError } from './jiaowu/AuthError';
+import { bytesToBase64, encodeSchoolValue, extractEncodingAlphabet } from './jiaowu/encoding';
+import { ExpoHttpTransport, replyText, SessionHttp, type HttpTransport } from './jiaowu/http';
+import { HOME_PATH, JIAOWU_BASE, parseLoggedInSession, parseLoginPage, schoolUrl } from './jiaowu/protocol';
 
-/** 未接入真实协议，禁止在此阶段推测学校接口。 */
+interface Attempt {
+  id: string;
+  http: SessionHttp;
+  alphabet: string;
+  action: string;
+}
+
+/** 登录基于用户录制的 /jsxsd/ 协议；数据抓取仍等待单独阶段实现。 */
 export class JiaowuEduClient implements EduClient {
-  async login(_credentials: Credentials): Promise<EduSession> {
-    throw new NotImplementedError('教务登录');
+  private attempt?: Attempt;
+  private active?: AbortController;
+  private sequence = 0;
+  private authenticatedHttp?: SessionHttp;
+
+  constructor(private readonly transport: HttpTransport = new ExpoHttpTransport()) {}
+
+  async prepareLogin(): Promise<LoginChallenge> {
+    await this.logout();
+    const controller = new AbortController();
+    this.active = controller;
+    const id = String(++this.sequence);
+    const http = new SessionHttp(this.transport);
+    try {
+      const initial = await http.get(JIAOWU_BASE, controller.signal);
+      if (!/text\/html/i.test(initial.contentType)) throw new AuthError('protocol');
+      const page = parseLoginPage(replyText(initial));
+      const script = await http.get(page.script, controller.signal);
+      const alphabet = extractEncodingAlphabet(replyText(script));
+      const imageUrl = schoolUrl(page.captcha);
+      imageUrl.searchParams.set('t', `${Date.now()}-${id}`);
+      const image = await http.get(imageUrl.href, controller.signal);
+      const mime = image.contentType.split(';')[0].trim().toLowerCase();
+      if (!['image/jpeg', 'image/png', 'image/gif'].includes(mime) || !image.bytes.length || !http.hasSession()) throw new AuthError('protocol');
+      if (this.active !== controller || controller.signal.aborted) throw new AuthError('cancelled');
+      this.attempt = { id, http, alphabet, action: page.action };
+      return { id, imageDataUri: `data:${mime};base64,${bytesToBase64(image.bytes)}` };
+    } catch (error) {
+      http.clear();
+      throw error instanceof AuthError ? error : new AuthError('protocol');
+    } finally {
+      if (this.active === controller) this.active = undefined;
+    }
+  }
+
+  async login(credentials: Credentials, answer?: LoginAnswer): Promise<EduSession> {
+    if (this.active) throw new AuthError('busy');
+    const attempt = this.attempt;
+    if (!attempt || !answer || answer.challengeId !== attempt.id) throw new AuthError('challenge');
+    const account = credentials.account.trim();
+    if (!account || !credentials.password || !answer.captcha.trim() || answer.captcha.trim().length > 6) throw new AuthError('credentials');
+    const controller = new AbortController();
+    this.active = controller;
+    // 每份验证码只提交一次，不在失败时自动重试账号密码。
+    this.attempt = undefined;
+    try {
+      const body = new URLSearchParams({
+        encoded: `${encodeSchoolValue(account, attempt.alphabet)}%%%${encodeSchoolValue(credentials.password, attempt.alphabet)}`,
+        RANDOMCODE: answer.captcha.trim(),
+      }).toString();
+      const reply = await attempt.http.once(attempt.action, controller.signal, body);
+      if (![302, 303].includes(reply.status) || !reply.location) {
+        const html = replyText(reply);
+        throw new AuthError(/验证码[^<]{0,30}(错误|不正确|失效)/.test(html) ? 'captcha' : 'credentials');
+      }
+      const destination = schoolUrl(reply.location, attempt.action);
+      if (destination.pathname !== HOME_PATH) throw new AuthError('protocol');
+      const home = await attempt.http.get(destination.href, controller.signal);
+      if (schoolUrl(home.url).pathname !== HOME_PATH || !/text\/html/i.test(home.contentType)) throw new AuthError('credentials');
+      const session = parseLoggedInSession(replyText(home), account);
+      if (this.active !== controller || controller.signal.aborted) throw new AuthError('cancelled');
+      this.authenticatedHttp = attempt.http;
+      return { ...session };
+    } catch (error) {
+      attempt.http.clear();
+      throw error instanceof AuthError ? error : new AuthError('protocol');
+    } finally {
+      if (this.active === controller) this.active = undefined;
+    }
   }
 
   async logout(): Promise<void> {
-    throw new NotImplementedError('教务退出');
+    this.active?.abort();
+    this.active = undefined;
+    this.attempt?.http.clear();
+    this.attempt = undefined;
+    this.authenticatedHttp?.clear();
+    this.authenticatedHttp = undefined;
   }
 
   async getSemesters(): Promise<Semester[]> {
