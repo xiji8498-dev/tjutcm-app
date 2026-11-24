@@ -1,6 +1,6 @@
 # 希校园
 
-iOS 优先的教务离线客户端。当前为阶段 1：本地缓存基础，不包含真实教务登录或抓取。
+iOS 优先的教务离线客户端。当前已实现本地缓存、教务可达性检测与网络变化通知；教务登录和抓取尚未接入。
 
 ## 当前代码
 
@@ -9,6 +9,8 @@ iOS 优先的教务离线客户端。当前为阶段 1：本地缓存基础，�
 - `XiCampus/Sync/SyncService.swift`：接收可注入的完整抓取结果，仅成功时保存快照，保存失败向调用方报告失败。
 - `XiCampus/ViewModels/`、`XiCampus/Views/`、`XiCampus/App/`：启动只读取本地缓存并展示；成功落盘后刷新界面。
 - `XiCampusTests/`：缓存、同步及启动状态的单元测试；所有数据来自测试替身，无真实网络访问。
+- `XiCampus/Networking/`：HEAD/GET 可达性探测、系统网络变化通知、Windows netsh SSID 解析；属于独立的 XiCampusConnectivity 库。
+- `XiCampus/Configuration/SyncConfiguration.swift`：全部 R6 配置默认值及校验，用户偏好保存在 UserDefaults 的 `XiCampus.sync.configuration` 键下。
 
 ## 构建与测试
 
@@ -29,11 +31,13 @@ xcodebuild -project XiCampus.xcodeproj -scheme XiCampus \
 
 测试使用 Swift 工具链自带的 Swift Testing，由包的 `XiCampusTests` target 管理；可在 Xcode 打开 `Package.swift` 后运行包测试。若仅使用本机原有 CLT，测试脚本会补充框架搜索路径并关闭缺失的可选 Testing/Foundation 覆盖模块；完整 Xcode 下使用原生框架，无需这些兼容参数。原生 App scheme 尚未配置 UI 测试。Bundle ID 暂用 `com.xicampus.app`，真机/分发前需选择自己的签名团队与标识。
 
-当前已在 Xcode 27.2 / Swift 6.4.2 下通过 29 项单元测试、macOS Release 构建、iOS 模拟器构建，以及 iPhone 18 Pro / iOS 27.2 的安装启动检查。完整记录见 `docs/codex/STAGE1.md`，环境信息见 `docs/codex/ENVIRONMENT.md`。
+当前已在 Xcode 27.2 / Swift 6.4.2 下通过 68 项单元测试、macOS Release 构建及 iOS 模拟器构建。阶段记录见 `docs/codex/STAGE1.md`、`docs/codex/STAGE2.md`，环境信息见 `docs/codex/ENVIRONMENT.md`。本机未执行 Windows 原生工具链或实机验证。
 
 ## 使用边界
 
-原始目录没有任何业务代码，阶段 1 新建了同步接入接口和最小离线界面。应用入口暂用保留的 `unconfigured` 账号/学期命名空间，不写入演示数据，不访问网络，手动同步暂不可用。后续接入真实账号/学期时，应以实际 `CacheScope` 同时创建 CacheStore、SyncService 和 SyncViewModel；界面即可读取该作用域上次成功同步的快照。当前不是已经能从教务下载数据的成品。
+应用入口暂用保留的 `unconfigured` 账号/学期命名空间；启动仍优先显示本地缓存，网络监听只发布通知并探测教务是否可达。手动同步尚未接入真实客户端。后续接入真实账号/学期时，应以实际 `CacheScope` 同时创建 CacheStore、SyncService 和 SyncViewModel；界面即可读取该作用域上次成功同步的快照。
+
+默认配置为 `probe_url = http://jiaowu.tjutcm.edu.cn/`、`probe_timeout_ms = 3000`、`campus_ssids = []`、`min_sync_interval = 21600` 秒、`network_poll_sec = 60`、`auto_sync_enabled = true`。iOS / macOS 跳过 SSID，Windows 读取并解析 netsh 输出。订阅 `NetworkWatcher.changes` 可收到路径、SSID、可达性和校园 SSID 命中状态；本阶段不触发自动同步。配置 API、字段单位与完整文件清单见 `docs/codex/STAGE2.md`。
 
 缓存元数据包含 `last_sync_at`（Unix 毫秒时间戳）、`scope.accountID`、`scope.semesterID` 和 `schema_version`。默认存放于系统 Application Support 目录的 `XiCampus/AcademicCache/` 下；路径由系统 API 获取，文件名由账号/学期的 SHA-256 生成。凭据不进入缓存。
 

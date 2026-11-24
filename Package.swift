@@ -6,11 +6,19 @@ let package = Package(
     platforms: [.iOS(.v16), .macOS(.v14)],
     products: [
         .library(name: "XiCampusCore", targets: ["XiCampusCore"]),
+        .library(name: "XiCampusConnectivity", targets: ["XiCampusConnectivity"]),
         .executable(name: "XiCampus", targets: ["XiCampusApp"])
     ],
     targets: [
-        .target(name: "XiCampusCore", path: "XiCampus", exclude: ["App"]),
-        .executableTarget(name: "XiCampusApp", dependencies: ["XiCampusCore"], path: "XiCampus/App"),
-        .testTarget(name: "XiCampusTests", dependencies: ["XiCampusCore"], path: "XiCampusTests")
+        .target(name: "CNetworkPlatform", path: "Platform/CNetworkPlatform", publicHeadersPath: "include",
+                linkerSettings: [.linkedLibrary("iphlpapi", .when(platforms: [.windows])),
+                                 .linkedLibrary("ws2_32", .when(platforms: [.windows]))]),
+        .target(name: "XiCampusConnectivity", dependencies: ["CNetworkPlatform"], path: "XiCampus",
+                exclude: ["App", "Models", "Storage", "Sync", "ViewModels", "Views", "Resources"],
+                sources: ["Networking", "Configuration"]),
+        .target(name: "XiCampusCore", path: "XiCampus",
+                exclude: ["App", "Resources", "Networking", "Configuration"]),
+        .executableTarget(name: "XiCampusApp", dependencies: ["XiCampusCore", "XiCampusConnectivity"], path: "XiCampus/App"),
+        .testTarget(name: "XiCampusTests", dependencies: ["XiCampusCore", "XiCampusConnectivity"], path: "XiCampusTests")
     ]
 )

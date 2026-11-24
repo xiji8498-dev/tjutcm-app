@@ -43,7 +43,7 @@
             buildRules = ();
             dependencies = ();
             name = XiCampus;
-            packageProductDependencies = (A00000000000000000000011);
+            packageProductDependencies = (A00000000000000000000011, A00000000000000000000013);
             productName = XiCampus;
             productReference = A00000000000000000000009;
             productType = "com.apple.product-type.application";
@@ -86,7 +86,7 @@
         A0000000000000000000000C = {
             isa = PBXFrameworksBuildPhase;
             buildActionMask = 2147483647;
-            files = (A00000000000000000000012);
+            files = (A00000000000000000000012, A00000000000000000000014);
             runOnlyForDeploymentPostprocessing = 0;
         };
         A0000000000000000000000D = {
@@ -95,6 +95,7 @@
                 CODE_SIGN_STYLE = Automatic;
                 CURRENT_PROJECT_VERSION = 1;
                 GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_FILE = XiCampus/Resources/Info.plist;
                 INFOPLIST_KEY_CFBundleDisplayName = "希校园";
                 INFOPLIST_KEY_UILaunchScreen_Generation = YES;
                 INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -114,6 +115,7 @@
                 CODE_SIGN_STYLE = Automatic;
                 CURRENT_PROJECT_VERSION = 1;
                 GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_FILE = XiCampus/Resources/Info.plist;
                 INFOPLIST_KEY_CFBundleDisplayName = "希校园";
                 INFOPLIST_KEY_UILaunchScreen_Generation = YES;
                 INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -134,6 +136,12 @@
             productName = XiCampusCore;
         };
         A00000000000000000000012 = { isa = PBXBuildFile; productRef = A00000000000000000000011; };
+        A00000000000000000000013 = {
+            isa = XCSwiftPackageProductDependency;
+            package = A00000000000000000000010;
+            productName = XiCampusConnectivity;
+        };
+        A00000000000000000000014 = { isa = PBXBuildFile; productRef = A00000000000000000000013; };
     };
     rootObject = A00000000000000000000001;
 }
