@@ -1,7 +1,7 @@
 import { NotImplementedError } from '@/shared/NotImplementedError';
 import type { Course, Credentials, EduSession, Exam, Grade, LoginAnswer, LoginChallenge, Semester } from '@/types/edu';
 import type { EduClient } from './EduClient';
-import { AuthError } from './jiaowu/AuthError';
+import { AuthError, type AuthProtocolStep } from './jiaowu/AuthError';
 import { bytesToBase64, encodeSchoolValue, extractEncodingAlphabet } from './jiaowu/encoding';
 import { ExpoHttpTransport, replyText, SessionHttp, type HttpTransport } from './jiaowu/http';
 import { HOME_PATH, JIAOWU_BASE, parseLoggedInSession, parseLoginPage, schoolUrl } from './jiaowu/protocol';
@@ -28,23 +28,29 @@ export class JiaowuEduClient implements EduClient {
     this.active = controller;
     const id = String(++this.sequence);
     const http = new SessionHttp(this.transport);
+    let step: AuthProtocolStep = 'page';
     try {
       const initial = await http.get(JIAOWU_BASE, controller.signal);
       if (!/text\/html/i.test(initial.contentType)) throw new AuthError('protocol');
       const page = parseLoginPage(replyText(initial));
+      step = 'script';
       const script = await http.get(page.script, controller.signal);
       const alphabet = extractEncodingAlphabet(replyText(script));
+      step = 'image';
       const imageUrl = schoolUrl(page.captcha);
       imageUrl.searchParams.set('t', `${Date.now()}-${id}`);
       const image = await http.get(imageUrl.href, controller.signal);
       const mime = image.contentType.split(';')[0].trim().toLowerCase();
-      if (!['image/jpeg', 'image/png', 'image/gif'].includes(mime) || !image.bytes.length || !http.hasSession()) throw new AuthError('protocol');
+      if (!['image/jpeg', 'image/png', 'image/gif'].includes(mime) || !image.bytes.length) throw new AuthError('protocol');
+      step = 'session';
+      if (!http.hasSession()) throw new AuthError('protocol');
       if (this.active !== controller || controller.signal.aborted) throw new AuthError('cancelled');
       this.attempt = { id, http, alphabet, action: page.action };
       return { id, imageDataUri: `data:${mime};base64,${bytesToBase64(image.bytes)}` };
     } catch (error) {
       http.clear();
-      throw error instanceof AuthError ? error : new AuthError('protocol');
+      if (error instanceof AuthError && error.code === 'protocol' && !error.step) throw new AuthError('protocol', step);
+      throw error instanceof AuthError ? error : new AuthError('protocol', step);
     } finally {
       if (this.active === controller) this.active = undefined;
     }

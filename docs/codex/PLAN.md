@@ -143,3 +143,5 @@ Jest 只替换原生安全区域和图标渲染，保留真实 Expo Router 底�
 新增 `src/clients/jiaowu/` 的 AuthError / encoding / protocol / http 模块、`src/features/auth/LoginPanel.tsx` 和 4 份登录相关测试（另含合成 fixture），修改 JiaowuEduClient 与登录答复类型。新增纯 JavaScript 依赖 htmlparser2；Jest 增加其 ESM 转换白名单。iOS 只增加教务单域 HTTP 例外，没有全局放开 ATS。
 
 当前没有持久化密码、没有服务器注销和真实课表/考试/成绩抓取；3 个数据页仍为占位。Mac → Expo Go / 模拟器 → Xcode 免费 Apple ID 真机 Release 的既定工作流保持一致。真实账号联网验证、系统 Cookie/网络缓存与单域 HTTP 配置仍需用户在校园网设备上验收。
+
+2026-11-25 修复模拟器登录准备失败：学校入口实际返回 GBK，而 Hermes 的原生 TextDecoder 不支持 GBK。`src/clients/jiaowu/http.ts` 读取响应编码并用新增纯 JavaScript 依赖 `@kayahr/text-encoding ^2.2.2` 解码 GBK / GB2312 / GB18030；只按需注册编码，代价是增加字符映射表体积。`AuthError.ts` 与 `JiaowuEduClient.ts` 补充固定失败步骤，不包含原始秘密。新增 `__tests__/jiaowu-text.test.ts`、更新登录回归及 Jest ESM 白名单。7 组 54 项测试、类型检查、lint 通过，实际 iOS 模拟器的公开登录准备已取得验证码；真实凭据提交仍由用户操作。详细验证见 `JIAOWU_LOGIN.md`。

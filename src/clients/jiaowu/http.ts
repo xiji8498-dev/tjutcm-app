@@ -1,4 +1,7 @@
 import { Platform } from 'react-native';
+import { TextDecoder as LegacyTextDecoder } from '@kayahr/text-encoding/no-encodings';
+import '@kayahr/text-encoding/encodings/gbk';
+import '@kayahr/text-encoding/encodings/gb18030';
 import { AuthError } from './AuthError';
 import { schoolUrl } from './protocol';
 
@@ -46,7 +49,7 @@ export class ExpoHttpTransport implements HttpTransport {
         credentials: 'omit',
         redirect: 'manual',
       });
-      if (response.redirected || new URL(response.url || request.url).href !== new URL(request.url).href) throw new AuthError('protocol');
+      if (response.redirected || new URL(response.url || request.url).href !== new URL(request.url).href) throw new AuthError('protocol', 'redirect');
       if (Number(response.headers.get('content-length') || 0) > MAX_RESPONSE_BYTES) throw new AuthError('protocol');
       const bytes = new Uint8Array(await response.arrayBuffer());
       if (bytes.length > MAX_RESPONSE_BYTES) throw new AuthError('protocol');
@@ -162,6 +165,19 @@ export class SessionHttp {
 }
 
 export function replyText(reply: HttpReply): string {
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(reply.bytes); }
-  catch { throw new AuthError('protocol'); }
+  try {
+    const headerCharset = /(?:^|;)\s*charset\s*=\s*["']?([^\s;"']+)/i.exec(reply.contentType)?.[1];
+    // 只扫描 HTML 头部的 ASCII 声明，不先用 UTF-8 解码 GBK 正文。
+    const head = /text\/html/i.test(reply.contentType)
+      ? Array.from(reply.bytes.subarray(0, 2048), (byte) => byte < 128 ? String.fromCharCode(byte) : ' ').join('') : '';
+    const metaCharset = /<meta\b[^>]*\bcharset\s*=\s*["']?([^\s;"'/>]+)/i.exec(head)?.[1];
+    const charset = (headerCharset ?? metaCharset ?? 'utf-8').toLowerCase();
+    if (['gbk', 'gb2312', 'gb_2312-80', 'x-gbk', 'gb18030'].includes(charset)) {
+      // Hermes 的 TextDecoder 仅支持 UTF-8，不能依赖 Mac/Node 的 GBK 支持。
+      return new LegacyTextDecoder(charset, { fatal: true }).decode(reply.bytes);
+    }
+    if (!['utf-8', 'utf8', 'us-ascii', 'ascii'].includes(charset)) throw new AuthError('protocol', 'text');
+    return new TextDecoder('utf-8', { fatal: true }).decode(reply.bytes);
+  }
+  catch { throw new AuthError('protocol', 'text'); }
 }

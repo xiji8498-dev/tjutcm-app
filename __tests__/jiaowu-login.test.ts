@@ -67,13 +67,13 @@ describe('真实教务登录客户端（全部为本地请求替身）', () => {
   });
 
   it.each([
-    { script: '<已隐藏>' },
-    { cookies: [] },
-    { entry: loginHtml.replace('/jsxsd/xk/LoginToXk', 'https://outside.example/login') },
-    { entry: loginHtml.replace('/jsxsd/js/conwork.js', '/other-script.js') },
-  ])('证据不完整或缺少会话时禁止提交凭据', async (overrides) => {
+    { script: '<已隐藏>', step: 'script' },
+    { cookies: [], step: 'session' },
+    { entry: loginHtml.replace('/jsxsd/xk/LoginToXk', 'https://outside.example/login'), step: 'page' },
+    { entry: loginHtml.replace('/jsxsd/js/conwork.js', '/other-script.js'), step: 'page' },
+  ])('证据不完整或缺少会话时标明步骤 $step 并禁止提交凭据', async (overrides) => {
     const { client, requests } = fixture(overrides);
-    await expect(client.prepareLogin()).rejects.toMatchObject({ code: 'protocol' });
+    await expect(client.prepareLogin()).rejects.toMatchObject({ code: 'protocol', step: overrides.step });
     expect(requests.every((request) => request.method === 'GET')).toBe(true);
   });
 
