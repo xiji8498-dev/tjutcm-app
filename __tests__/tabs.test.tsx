@@ -9,7 +9,7 @@ import ProfileScreen from '@/app/(tabs)/profile';
 
 jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
 
-it('四个底部标签可以切换到对应的中文占位页面', async () => {
+it('四个标签共享真实模式，未登录不发数据请求且保留人工验证码入口', async () => {
   await renderRouter({
     '(tabs)/_layout': TabLayout,
     '(tabs)/index': TimetableScreen,
@@ -18,12 +18,12 @@ it('四个底部标签可以切换到对应的中文占位页面', async () => {
     '(tabs)/profile': ProfileScreen,
   }, { initialUrl: '/' });
 
-  expect(screen.getByText('在这里查看本学期的课程安排。')).toBeTruthy();
+  expect(screen.getByText('请先到“我的”登录教务系统。')).toBeTruthy();
   for (const [label, description] of [
-    ['考试', '在这里查看考试时间、地点和座位。'],
-    ['成绩', '在这里查看课程成绩与学分。'],
+    ['考试', '请先到“我的”登录教务系统。'],
+    ['成绩', '请先到“我的”登录教务系统。'],
     ['我的', '连接校园网或学校 VPN 后登录。'],
-    ['课表', '在这里查看本学期的课程安排。'],
+    ['课表', '请先到“我的”登录教务系统。'],
   ]) {
     // iOS 底部标签使用 button 角色，并把标签序号放进无障碍名称。
     await fireEvent.press(screen.getByRole('button', { name: new RegExp(`^${label}, tab,`) }));
@@ -31,6 +31,6 @@ it('四个底部标签可以切换到对应的中文占位页面', async () => {
     if (label === '我的') {
       expect(screen.getByLabelText('学号')).toBeTruthy();
       expect(screen.getByLabelText('密码')).toBeTruthy();
-    } else expect(screen.getByText('当前为占位页面，尚未连接教务系统。')).toBeTruthy();
+    } else expect(screen.getByText('真实教务 · 数据仅保留在本次应用内存')).toBeTruthy();
   }
 });

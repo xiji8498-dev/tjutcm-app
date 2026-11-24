@@ -5,6 +5,7 @@ import { AuthError, type AuthProtocolStep } from './jiaowu/AuthError';
 import { bytesToBase64, encodeSchoolValue, extractEncodingAlphabet } from './jiaowu/encoding';
 import { ExpoHttpTransport, replyText, SessionHttp, type HttpTransport } from './jiaowu/http';
 import { HOME_PATH, JIAOWU_BASE, parseLoggedInSession, parseLoginPage, schoolUrl } from './jiaowu/protocol';
+import { EduDataError } from './jiaowu/EduDataError';
 
 interface Attempt {
   id: string;
@@ -13,12 +14,30 @@ interface Attempt {
   action: string;
 }
 
-/** 登录基于用户录制的 /jsxsd/ 协议；数据抓取仍等待单独阶段实现。 */
+/** 登录协议基类；完整数据查询由 RealEduClient 扩展。 */
 export class JiaowuEduClient implements EduClient {
   private attempt?: Attempt;
   private active?: AbortController;
   private sequence = 0;
   private authenticatedHttp?: SessionHttp;
+  private readonly readers = new Set<AbortController>();
+
+  /** 数据查询与登录共享同一内存 Cookie；注销使所有在途结果作废。 */
+  protected async readAuthenticated<T>(read: (http: SessionHttp, signal: AbortSignal) => Promise<T>): Promise<T> {
+    const http = this.authenticatedHttp;
+    if (!http) throw new EduDataError('not-authenticated');
+    const controller = new AbortController();
+    this.readers.add(controller);
+    try {
+      const value = await read(http, controller.signal);
+      if (controller.signal.aborted || this.authenticatedHttp !== http) throw new EduDataError('cancelled');
+      return value;
+    } catch (error) {
+      if (controller.signal.aborted || this.authenticatedHttp !== http) throw new EduDataError('cancelled');
+      if (error instanceof EduDataError && error.code === 'expired') await this.logout();
+      throw error instanceof AuthError || error instanceof EduDataError ? error : new EduDataError('schema');
+    } finally { this.readers.delete(controller); }
+  }
 
   constructor(private readonly transport: HttpTransport = new ExpoHttpTransport()) {}
 
@@ -93,6 +112,8 @@ export class JiaowuEduClient implements EduClient {
   }
 
   async logout(): Promise<void> {
+    for (const reader of this.readers) reader.abort();
+    this.readers.clear();
     this.active?.abort();
     this.active = undefined;
     this.attempt?.http.clear();

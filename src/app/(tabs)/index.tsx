@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from '@/components/PlaceholderScreen';
+import { AcademicScreen } from '@/features/edu/AcademicScreen';
 
 export default function TimetableScreen() {
-  return <PlaceholderScreen title="课表" description="在这里查看本学期的课程安排。" />;
+  return <AcademicScreen kind="timetable" />;
 }

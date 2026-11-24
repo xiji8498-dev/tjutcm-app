@@ -145,3 +145,9 @@ Jest 只替换原生安全区域和图标渲染，保留真实 Expo Router 底�
 当前没有持久化密码、没有服务器注销和真实课表/考试/成绩抓取；3 个数据页仍为占位。Mac → Expo Go / 模拟器 → Xcode 免费 Apple ID 真机 Release 的既定工作流保持一致。真实账号联网验证、系统 Cookie/网络缓存与单域 HTTP 配置仍需用户在校园网设备上验收。
 
 2026-11-25 修复模拟器登录准备失败：学校入口实际返回 GBK，而 Hermes 的原生 TextDecoder 不支持 GBK。`src/clients/jiaowu/http.ts` 读取响应编码并用新增纯 JavaScript 依赖 `@kayahr/text-encoding ^2.2.2` 解码 GBK / GB2312 / GB18030；只按需注册编码，代价是增加字符映射表体积。`AuthError.ts` 与 `JiaowuEduClient.ts` 补充固定失败步骤，不包含原始秘密。新增 `__tests__/jiaowu-text.test.ts`、更新登录回归及 Jest ESM 白名单。7 组 54 项测试、类型检查、lint 通过，实际 iOS 模拟器的公开登录准备已取得验证码；真实凭据提交仍由用户操作。详细验证见 `JIAOWU_LOGIN.md`。
+
+## 阶段 5：真实教务读取
+
+方案 A：新增 `src/clients/RealEduClient.ts`，复用已验证登录；`jiaowu/academic.ts` 处理学期、查询表单、课表/考试/成绩 HTML，`EduDataError.ts` 隔离原始错误。新增 `src/config.ts`（默认 useMockClient=false）及 `src/features/edu/EduProvider.tsx`、`AcademicScreen.tsx`，四页共享内存登录和所选学期。开发者开关切换时清空旧登录和结果。没有新增依赖；复用 Expo fetch、htmlparser2 和纯 JS 中文解码。
+
+领域类型支持未知校历、待定考试和文字成绩/空绩点，避免虚构日期或把“通过”换算为数字。测试样本为录制 DOM 节选，登录秘密和缺失的查询元数据使用合成值。风险集中在学校页面改版、学期切换 POST 的现场兼容性、网络与会话过期；具体请求证据、解析约束、验收步骤及测试结果见 `EDU_API.md`。本阶段仍不实现磁盘缓存、后台同步或保存密码；Mac、Expo Go/模拟器、Xcode 免费签名真机的工作流保持一致。

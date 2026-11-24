@@ -127,7 +127,7 @@ export class SessionHttp {
       .map((cookie) => `${cookie.name}=${cookie.value}`).join('; ');
   }
 
-  async once(url: string, signal: AbortSignal, body?: string): Promise<HttpReply> {
+  async once(url: string, signal: AbortSignal, body?: string, referer?: string): Promise<HttpReply> {
     const target = schoolUrl(url);
     if (signal.aborted) throw new AuthError('cancelled');
     const headers: Record<string, string> = { Accept: '*/*', 'Cache-Control': 'no-store', Pragma: 'no-cache' };
@@ -136,7 +136,7 @@ export class SessionHttp {
     if (body !== undefined) {
       headers['Content-Type'] = 'application/x-www-form-urlencoded';
       headers.Origin = target.origin;
-      headers.Referer = `${target.origin}/jsxsd/`;
+      headers.Referer = referer ? schoolUrl(referer).href : `${target.origin}/jsxsd/`;
     }
     let reply: HttpReply;
     try {

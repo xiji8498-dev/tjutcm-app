@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from '@/components/PlaceholderScreen';
+import { AcademicScreen } from '@/features/edu/AcademicScreen';
 
 export default function ExamsScreen() {
-  return <PlaceholderScreen title="考试" description="在这里查看考试时间、地点和座位。" />;
+  return <AcademicScreen kind="exams" />;
 }

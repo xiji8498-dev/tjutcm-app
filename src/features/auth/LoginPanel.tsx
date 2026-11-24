@@ -1,20 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { JiaowuEduClient } from '@/clients/JiaowuEduClient';
+import { RealEduClient } from '@/clients/RealEduClient';
 import { AuthError } from '@/clients/jiaowu/AuthError';
 import type { EduSession, LoginChallenge } from '@/types/edu';
 
-type LoginClient = Pick<JiaowuEduClient, 'prepareLogin' | 'login' | 'logout'>;
+type LoginClient = Pick<RealEduClient, 'prepareLogin' | 'login' | 'logout'>;
 type Phase = 'idle' | 'preparing' | 'ready' | 'submitting' | 'signed-in' | 'error';
 
-export function LoginPanel({ client: providedClient }: { client?: LoginClient }) {
-  const [client] = useState<LoginClient>(() => providedClient ?? new JiaowuEduClient());
+export function LoginPanel({ client: providedClient, onSignedIn, onCleared, signedInSession, footer }: {
+  client?: LoginClient; onSignedIn?: (value: EduSession) => void; onCleared?: () => void;
+  signedInSession?: EduSession; footer?: ReactNode;
+}) {
+  const [client] = useState<LoginClient>(() => providedClient ?? new RealEduClient());
   const [account, setAccount] = useState('');
   const [password, setPassword] = useState('');
   const [captcha, setCaptcha] = useState('');
   const [challenge, setChallenge] = useState<LoginChallenge>();
-  const [session, setSession] = useState<EduSession>();
+  const [localSession, setSession] = useState<EduSession>();
+  const session = signedInSession ?? localSession;
   const [phase, setPhase] = useState<Phase>('idle');
   const [message, setMessage] = useState('');
   const generation = useRef(0);
@@ -24,8 +28,8 @@ export function LoginPanel({ client: providedClient }: { client?: LoginClient })
 
   useEffect(() => () => {
     generation.current++;
-    void client.logout().catch(() => {});
-  }, [client]);
+    if (!providedClient) void client.logout().catch(() => {});
+  }, [client, providedClient]);
 
   function failure(error: unknown) {
     setChallenge(undefined);
@@ -69,6 +73,7 @@ export function LoginPanel({ client: providedClient }: { client?: LoginClient })
       if (current !== generation.current) return;
       setSession(value);
       setPhase('signed-in');
+      onSignedIn?.(value);
     } catch (error) {
       if (current === generation.current) failure(error);
     } finally {
@@ -87,6 +92,7 @@ export function LoginPanel({ client: providedClient }: { client?: LoginClient })
     setCaptcha('');
     setMessage('');
     setPhase('idle');
+    onCleared?.();
   }
 
   return (
@@ -98,7 +104,7 @@ export function LoginPanel({ client: providedClient }: { client?: LoginClient })
             <View style={styles.group}>
               <Text style={styles.name}>{session.displayName}</Text>
               <Text style={styles.description}>账号：{session.accountId}</Text>
-              <Text style={styles.description}>登录已验证。课表、考试和成绩同步尚未接入。</Text>
+              <Text style={styles.description}>登录已验证。请到课表、考试或成绩页选择学期并读取数据。</Text>
               <Pressable accessibilityRole="button" accessibilityLabel="清除本机登录" onPress={() => { void clearLogin(); }} style={styles.primary}>
                 <Text style={styles.buttonText}>清除本机登录</Text>
               </Pressable>
@@ -144,6 +150,7 @@ export function LoginPanel({ client: providedClient }: { client?: LoginClient })
               <Text style={styles.note}>登录失败后请重新获取验证码，不会自动重试密码。</Text>
             </>
           )}
+          {footer}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

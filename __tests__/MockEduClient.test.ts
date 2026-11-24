@@ -20,12 +20,12 @@ describe('MockEduClient', () => {
       }
       for (const course of courses) {
         expect(course.weeks.length).toBeGreaterThan(0);
-        expect(course.weeks.every((week) => week >= 1 && week <= semester.weekCount)).toBe(true);
+        expect(course.weeks.every((week) => week >= 1 && week <= semester.weekCount!)).toBe(true);
         expect(course.startPeriod).toBeLessThanOrEqual(course.endPeriod);
       }
       for (const exam of exams) {
-        expect(exam.date >= semester.startDate && exam.date <= semester.endDate).toBe(true);
-        expect(exam.startTime < exam.endTime).toBe(true);
+        expect(exam.date! >= semester.startDate! && exam.date! <= semester.endDate!).toBe(true);
+        expect(exam.startTime! < exam.endTime!).toBe(true);
       }
       expect(network).not.toHaveBeenCalled();
     } finally {
@@ -59,6 +59,6 @@ describe('MockEduClient', () => {
   });
 });
 
-it('真实教务客户端在未接入时明确失败，不回退到演示数据', async () => {
+it('登录协议基类没有隐式数据实现，不回退到演示数据', async () => {
   await expect(new JiaowuEduClient().getSemesters()).rejects.toThrow('尚未实现');
 });

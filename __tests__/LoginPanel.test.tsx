@@ -31,7 +31,7 @@ it('初次进入不联网；填写并获取验证码后可以登录，再清除�
   await fireEvent.press(screen.getByRole('button', { name: '登录' }));
   expect(await screen.findByText('已登录')).toBeTruthy();
   expect(client.login).toHaveBeenCalledWith({ account: TEST_ACCOUNT, password: TEST_PASSWORD }, { challengeId: challenge.id, captcha: TEST_CAPTCHA });
-  expect(screen.getByText('登录已验证。课表、考试和成绩同步尚未接入。')).toBeTruthy();
+  expect(screen.getByText('登录已验证。请到课表、考试或成绩页选择学期并读取数据。')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: '清除本机登录' }));
   expect(await screen.findByLabelText('密码')).toHaveProp('value', '');
   expect(screen.getByLabelText('学号')).toHaveProp('value', '');

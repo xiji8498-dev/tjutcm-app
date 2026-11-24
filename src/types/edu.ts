@@ -4,9 +4,10 @@ export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export interface Semester {
   id: string;
   name: string;
-  startDate: string;
-  endDate: string;
-  weekCount: number;
+  startDate: string | null;
+  endDate: string | null;
+  weekCount: number | null;
+  current?: boolean;
 }
 
 export interface Course {
@@ -25,9 +26,9 @@ export interface Exam {
   id: string;
   semesterId: string;
   courseName: string;
-  date: string;
-  startTime: string;
-  endTime: string;
+  date: string | null;
+  startTime: string | null;
+  endTime: string | null;
   location: string;
   seat: string | null;
 }
@@ -36,9 +37,9 @@ export interface Grade {
   id: string;
   semesterId: string;
   courseName: string;
-  credits: number;
-  score: number;
-  gradePoint: number;
+  credits: number | null;
+  score: number | string | null;
+  gradePoint: number | null;
 }
 
 export interface Credentials {
