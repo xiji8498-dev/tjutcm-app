@@ -4,6 +4,7 @@ public enum SyncState: Equatable, Sendable {
     case syncing
     case upToDate
     case failed
+    case loginRequired
 
     public var message: String {
         switch self {
@@ -12,6 +13,7 @@ public enum SyncState: Equatable, Sendable {
         case .syncing: "同步中"
         case .upToDate: "已是最新"
         case .failed: "同步失败（保留缓存）"
+        case .loginRequired: "登录已失效，请重新登录"
         }
     }
 }

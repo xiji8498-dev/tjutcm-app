@@ -6,10 +6,22 @@ public struct NetworkChange: Sendable {
     public let snapshot: NetworkSnapshot
     public let isCampusSSID: Bool
     public let reason: NetworkChangeReason
+
+    public init(snapshot: NetworkSnapshot, isCampusSSID: Bool, reason: NetworkChangeReason) {
+        self.snapshot = snapshot
+        self.isCampusSSID = isCampusSSID
+        self.reason = reason
+    }
+}
+
+public protocol NetworkWatching: Sendable {
+    func subscribe() async -> AsyncStream<NetworkChange>
+    func start() async
+    func stop() async
 }
 
 /// Publishes observations only. There is deliberately no SyncService dependency.
-public actor NetworkWatcher {
+public actor NetworkWatcher: NetworkWatching {
     public nonisolated let changes: AsyncStream<NetworkChange>
     public private(set) var latest: NetworkChange?
     private let continuation: AsyncStream<NetworkChange>.Continuation
@@ -23,6 +35,7 @@ public actor NetworkWatcher {
     private var path: NetworkPathState?
     private var pending: NetworkChangeReason?
     private var refreshTask: Task<Void, Never>?
+    private var subscribers: [UUID: AsyncStream<NetworkChange>.Continuation] = [:]
 
     public init(configuration: SyncConfiguration = .init()) {
         self.init(configuration: configuration, source: SystemNetworkEvents(),
@@ -42,6 +55,20 @@ public actor NetworkWatcher {
         self.poller = poller
         self.pollSSIDWithEvents = pollSSIDWithEvents
     }
+
+    /// Each subscription can be cancelled independently and recreated on resume.
+    public func subscribe() -> AsyncStream<NetworkChange> {
+        let id = UUID()
+        let pair = AsyncStream<NetworkChange>.makeStream(bufferingPolicy: .bufferingNewest(16))
+        pair.continuation.onTermination = { [weak self] _ in
+            Task { await self?.removeSubscriber(id) }
+        }
+        subscribers[id] = pair.continuation
+        if running, let latest { pair.continuation.yield(latest) }
+        return pair.stream
+    }
+
+    private func removeSubscriber(_ id: UUID) { subscribers.removeValue(forKey: id) }
 
     public func start() {
         guard !running else { return }
@@ -97,6 +124,7 @@ public actor NetworkWatcher {
                     isCampusSSID: snapshot.ssids.contains(where: configuration.campusSSIDs.contains), reason: reason)
                 latest = change
                 continuation.yield(change)
+                for subscriber in subscribers.values { subscriber.yield(change) }
             }
         }
         if generation == token { refreshTask = nil }
@@ -107,5 +135,6 @@ public actor NetworkWatcher {
         poller.stop()
         refreshTask?.cancel()
         continuation.finish()
+        for subscriber in subscribers.values { subscriber.finish() }
     }
 }

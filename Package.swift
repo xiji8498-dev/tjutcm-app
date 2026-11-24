@@ -14,9 +14,9 @@ let package = Package(
                 linkerSettings: [.linkedLibrary("iphlpapi", .when(platforms: [.windows])),
                                  .linkedLibrary("ws2_32", .when(platforms: [.windows]))]),
         .target(name: "XiCampusConnectivity", dependencies: ["CNetworkPlatform"], path: "XiCampus",
-                exclude: ["App", "Models", "Storage", "Sync", "ViewModels", "Views", "Resources"],
+                exclude: ["App", "Models", "Storage", "Sync", "Logging", "ViewModels", "Views", "Resources"],
                 sources: ["Networking", "Configuration"]),
-        .target(name: "XiCampusCore", path: "XiCampus",
+        .target(name: "XiCampusCore", dependencies: ["XiCampusConnectivity"], path: "XiCampus",
                 exclude: ["App", "Resources", "Networking", "Configuration"]),
         .executableTarget(name: "XiCampusApp", dependencies: ["XiCampusCore", "XiCampusConnectivity"], path: "XiCampus/App"),
         .testTarget(name: "XiCampusTests", dependencies: ["XiCampusCore", "XiCampusConnectivity"], path: "XiCampusTests")

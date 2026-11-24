@@ -46,6 +46,14 @@ public struct ContentView: View {
             }
             .navigationTitle("希校园")
             .task { await model.start() }
+            .alert("同步提示", isPresented: Binding(
+                get: { model.manualErrorMessage != nil },
+                set: { if !$0 { model.dismissManualError() } }
+            )) {
+                Button("好", role: .cancel) { model.dismissManualError() }
+            } message: {
+                Text(model.manualErrorMessage ?? "")
+            }
         }
     }
 }

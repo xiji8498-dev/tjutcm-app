@@ -79,8 +79,31 @@ actor SuspendedNetworkSampler: NetworkSampling {
     }
 }
 
+private actor NetworkChangeCounter {
+    private(set) var count = 0
+    func append() { count += 1 }
+}
+
 @Suite(.timeLimit(.minutes(1)))
 struct NetworkWatcherTests {
+    @Test func cancelledSubscriptionCanBeReplacedAfterRestart() async throws {
+        let watcher = NetworkWatcher(configuration: .init(), source: MockNetworkEvents(),
+                                     sampler: MockNetworkSampler(), poller: MockNetworkPoller())
+        let firstStream = await watcher.subscribe()
+        let counter = NetworkChangeCounter()
+        let consumer = Task { for await _ in firstStream { await counter.append() } }
+        await watcher.start()
+        #expect(await syncEventually { await counter.count == 1 })
+        consumer.cancel()
+        await consumer.value
+        await watcher.stop()
+        let secondStream = await watcher.subscribe()
+        var iterator = secondStream.makeAsyncIterator()
+        await watcher.start()
+        let change = try #require(await iterator.next())
+        #expect(change.reason == .initial)
+        await watcher.stop()
+    }
     @Test func prefersSystemEventsAndDoesNotSchedulePollingOnApple() async throws {
         let source = MockNetworkEvents()
         let poller = MockNetworkPoller()

@@ -4,16 +4,27 @@ import XiCampusConnectivity
 
 @main
 struct XiCampusApp: App {
-    private let networkWatcher = NetworkWatcher(configuration: SyncConfiguration.load())
-    @StateObject private var model = SyncViewModel(
-        cache: CacheStore(scope: CacheScope(accountID: "unconfigured", semesterID: "unconfigured"))
-    )
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var model: SyncViewModel
+
+    init() {
+        let configuration = SyncConfiguration.load()
+        let cache = CacheStore(scope: CacheScope(accountID: "unconfigured", semesterID: "unconfigured"))
+        // Supply SyncService(client: authenticatedClient, cache: cache) here when
+        // the real teaching-system client is available. Unconfigured is not success.
+        let scheduler = SyncScheduler(configuration: configuration, cache: cache, service: nil,
+            probe: ReachabilityProbe(configuration: configuration), watcher: NetworkWatcher(configuration: configuration))
+        _model = StateObject(wrappedValue: SyncViewModel(cache: cache, scheduler: scheduler))
+    }
 
     var body: some Scene {
         WindowGroup {
             ContentView(model: model)
-                .task { await networkWatcher.start() }
-                .onDisappear { Task { await networkWatcher.stop() } }
+                .onDisappear { Task { await model.stop() } }
+                .task(id: scenePhase) {
+                    if scenePhase == .active { await model.resume() }
+                    else if scenePhase == .background { await model.stop() }
+                }
         }
     }
 }

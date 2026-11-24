@@ -7,8 +7,8 @@ public enum CacheError: Error {
     case unsupportedExistingSchema
 }
 
-public actor CacheStore {
-    public let scope: CacheScope
+public actor CacheStore: AcademicCaching {
+    public nonisolated let scope: CacheScope
     let fileURL: URL
     private let writer: any AtomicFileWriting
 
