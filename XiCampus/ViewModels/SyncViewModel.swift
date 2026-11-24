@@ -8,22 +8,28 @@ public final class SyncViewModel: ObservableObject {
     @Published public private(set) var state: SyncState = .firstUse
     @Published public private(set) var didLoadCache = false
     @Published public private(set) var manualErrorMessage: String?
+    @Published public private(set) var credentialNotice: String?
+    @Published private var credentialsReady: Bool
     private let cache: any AcademicCaching
     private let scheduler: SyncScheduler
+    private let credentials: (any CredentialPreparing)?
     private var isLoadingCache = false
-    private var manualInProgress = false
+    @Published private var manualInProgress = false
     private var lifecycleGeneration = 0
     private var lastSequence: UInt64 = 0
     private var observationTask: Task<Void, Never>?
     private var activationToken: Int?
 
     public var canSynchronize: Bool {
-        scheduler.isConfigured && didLoadCache && state != .syncing && !manualInProgress
+        scheduler.isConfigured && didLoadCache && credentialsReady && state != .syncing && !manualInProgress
     }
 
-    public init(cache: any AcademicCaching, scheduler: SyncScheduler) {
+    public init(cache: any AcademicCaching, scheduler: SyncScheduler,
+                credentials: (any CredentialPreparing)? = nil) {
         self.cache = cache
         self.scheduler = scheduler
+        self.credentials = credentials
+        credentialsReady = credentials == nil
     }
 
     public convenience init(cache: any AcademicCaching, service: SyncService? = nil,
@@ -69,6 +75,18 @@ public final class SyncViewModel: ObservableObject {
         guard token == lifecycleGeneration, activationToken != token else { return }
         activationToken = token
         defer { if activationToken == token { activationToken = nil } }
+        if !credentialsReady {
+            do {
+                try await credentials?.prepare()
+            } catch {
+                guard token == lifecycleGeneration else { return }
+                credentialNotice = "账号信息暂不可用，请解锁设备后重新打开应用；仍有问题请重新登录"
+                return
+            }
+            guard token == lifecycleGeneration else { return }
+            credentialsReady = true
+            credentialNotice = nil
+        }
         if observationTask == nil {
             let stream = await scheduler.subscribe()
             let task = Task { [weak self] in

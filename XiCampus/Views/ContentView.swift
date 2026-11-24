@@ -8,15 +8,7 @@ public struct ContentView: View {
     public var body: some View {
         NavigationStack {
             List {
-                Section("同步状态") {
-                    Text(model.state.message)
-                    if let snapshot = model.snapshot {
-                        Text("上次更新：\(snapshot.lastSyncAt.formatted())")
-                        Text("学期：\(snapshot.scope.semesterID)")
-                    }
-                    Button("手动同步") { Task { await model.synchronize() } }
-                        .disabled(!model.canSynchronize)
-                }
+                SyncStatusView(model: model)
                 if let data = model.snapshot?.data {
                     Section("课表") {
                         ForEach(data.courses) { course in

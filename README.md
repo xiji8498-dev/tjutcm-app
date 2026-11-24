@@ -1,6 +1,6 @@
 # 希校园
 
-iOS 优先的教务离线客户端。当前已实现本地缓存、可达性检测、网络通知和自动同步调度框架；真实教务登录/抓取客户端及应用内 VPN 尚未接入。
+iOS 优先的教务离线客户端。当前已实现本地缓存、可达性检测、网络通知、自动同步调度、状态界面和 Keychain 凭据存储；真实教务登录/抓取客户端及应用内 VPN 尚未接入。
 
 ## 当前代码
 
@@ -9,6 +9,7 @@ iOS 优先的教务离线客户端。当前已实现本地缓存、可达性检�
 - `XiCampus/Sync/SyncService.swift`：接收可注入的完整抓取结果，会话失效时重新登录一次，仅成功时保存快照。
 - `XiCampus/Sync/SyncScheduler.swift`、`SyncClock.swift`：启动 3 秒检查、网络/前台触发、6 小时自动节流、10 秒合并与单任务互斥。
 - `XiCampus/Logging/SyncLogger.swift`：仅记录固定类别，避免凭据和原始错误进入日志。
+- `XiCampus/Security/`：系统 Keychain 保存账号密码；迁移时先保存并读回核对，再清理匹配的旧明文记录；失败不回退到明文存储。
 - `XiCampus/ViewModels/`、`XiCampus/Views/`、`XiCampus/App/`：缓存优先展示、调度生命周期及手动失败提示；自动失败不弹窗。
 - `XiCampusTests/`：缓存、同步及启动状态的单元测试；所有数据来自测试替身，无真实网络访问。
 - `XiCampus/Networking/`：HEAD/GET 可达性探测、系统网络变化通知、Windows netsh SSID 解析；属于独立的 XiCampusConnectivity 库。
@@ -33,11 +34,15 @@ xcodebuild -project XiCampus.xcodeproj -scheme XiCampus \
 
 测试使用 Swift 工具链自带的 Swift Testing，由包的 `XiCampusTests` target 管理；可在 Xcode 打开 `Package.swift` 后运行包测试。若仅使用本机原有 CLT，测试脚本会补充框架搜索路径并关闭缺失的可选 Testing/Foundation 覆盖模块；完整 Xcode 下使用原生框架，无需这些兼容参数。原生 App scheme 尚未配置 UI 测试。Bundle ID 暂用 `com.xicampus.app`，真机/分发前需选择自己的签名团队与标识。
 
-当前已在 Xcode 27.2 / Swift 6.4.2 下通过 100 项单元测试、macOS Release 构建及 iOS 模拟器构建。调度使用 mock 与假时钟验证；完整记录见 `docs/codex/STAGE3.md`，前两阶段与环境记录也保留在 `docs/codex/`。本机未执行 Windows 原生工具链或实机验证。
+当前已在 Xcode 27.2 / Swift 6.4.2 下通过 128 项单元测试、macOS Release 构建及 iOS 模拟器构建。调度使用 mock 与假时钟，Keychain 使用系统调用替身，不读写个人钥匙串；完整记录见 `docs/codex/STAGE4.md`，前面阶段与环境记录也保留在 `docs/codex/`。本机未执行 Windows 原生工具链或实机验证。
 
 ## 使用边界
 
 应用入口暂用保留的 `unconfigured` 账号/学期命名空间，调度器明确为未配置客户端状态，手动按钮保持不可用。接入真实客户端时，应以实际账号/学期创建同一份 CacheStore，并将 `SyncService(client:cache:)` 注入 SyncScheduler，再交给 SyncViewModel。客户端须以 `AcademicSyncError.sessionExpired` 表示会话失效，并实现 `relogin(for:)`；没有实现时返回需要用户登录，不会伪装成功。
+
+同步状态区显示“首次使用 / 离线使用缓存 / 同步中 / 已是最新 / 同步失败”，首次使用和登录失效另有说明。更新时间按设备时区固定显示 `上次更新：yyyy-MM-dd HH:mm`，无缓存时显示“上次更新：尚未更新”。手动同步通过调度器执行，不受 6 小时限制，同步中禁用按钮；手动普通失败显示校园网/VPN 重试提示，自动失败不弹窗。
+
+`CredentialStore.save/load/delete` 是后续真实登录客户端的凭据入口，账号密码放在应用私有 Keychain 数据项中，禁止新增 JSON / UserDefaults 密码写入。启动先展示缓存，再做凭据迁移准备；迁移未完成时暂不启动同步，页面显示非弹窗说明。项目历史没有明文凭据存储格式；兼容迁移器只检查本应用的 `XiCampus.credentials.account` / `XiCampus.credentials.password` 两个明确约定键，成功核对 Keychain 内容后删除它们，不扫描其他应用、任意文件或无关设置。Keychain 不可用、内容冲突或核对失败时保留记录并等待重试，不能声称这些异常情况下已经清理明文。
 
 默认配置为 `probe_url = http://jiaowu.tjutcm.edu.cn/`、`probe_timeout_ms = 3000`、`campus_ssids = []`、`min_sync_interval = 21600` 秒、`network_poll_sec = 60`、`auto_sync_enabled = true`。iOS / macOS 跳过 SSID，Windows 读取并解析 netsh 输出。调度器通过 `NetworkWatcher.subscribe()` 接收可独立取消的通知，统一重新探测后执行同步；手动同步绕过自动时间限制。配置变更后需要重建调度器或重启应用。
 

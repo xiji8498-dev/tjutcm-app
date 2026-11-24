@@ -14,7 +14,8 @@ struct XiCampusApp: App {
         // the real teaching-system client is available. Unconfigured is not success.
         let scheduler = SyncScheduler(configuration: configuration, cache: cache, service: nil,
             probe: ReachabilityProbe(configuration: configuration), watcher: NetworkWatcher(configuration: configuration))
-        _model = StateObject(wrappedValue: SyncViewModel(cache: cache, scheduler: scheduler))
+        _model = StateObject(wrappedValue: SyncViewModel(cache: cache, scheduler: scheduler,
+                                                       credentials: CredentialStore()))
     }
 
     var body: some Scene {

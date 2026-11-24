@@ -9,6 +9,7 @@ public enum SyncLogEvent: String, Sendable {
     case automaticLoginRequired, automaticUnavailable, reloginAttempt
     case automaticThrottled
     case manualJoinedInFlight
+    case credentialMigrationSucceeded, credentialPreparationFailed
 }
 
 public protocol SyncLogging: Sendable {
