@@ -355,7 +355,7 @@ export class Redactor {
     return $;
   }
 
-  html(source, baseUrl = 'http://jiaowu.tjutcm.edu.cn/') {
+  html(source, baseUrl = 'http://jiaowu.tjutcm.edu.cn/jsxsd/') {
     try {
       const $ = this.discoverHtml(source);
       $('meta').each((_, element) => {

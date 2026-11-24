@@ -34,7 +34,7 @@ async function main() {
   console.log('浏览器打开后，请手动登录，再依次打开并等待课表、考试、成绩页面加载完成。');
   console.log('不要关闭浏览器。操作完成后，切回此终端按回车结束录制；Ctrl+C 取消且不导出。');
   try {
-    await page.goto('http://jiaowu.tjutcm.edu.cn/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.goto('http://jiaowu.tjutcm.edu.cn/jsxsd/', { waitUntil: 'domcontentloaded', timeout: 45000 });
   } catch {
     console.log('入口暂未加载完成。请在浏览器检查校园网/VPN并重试，工具仍在记录；不会打印原始错误。');
   }
