@@ -13,7 +13,7 @@ iOS 优先的教务离线客户端。当前已实现本地缓存、可达性检�
 - `XiCampus/ViewModels/`、`XiCampus/Views/`、`XiCampus/App/`：缓存优先展示、调度生命周期及手动失败提示；自动失败不弹窗。
 - `XiCampusTests/`：缓存、同步及启动状态的单元测试；所有数据来自测试替身，无真实网络访问。
 - `XiCampus/Networking/`：HEAD/GET 可达性探测、系统网络变化通知、Windows netsh SSID 解析；属于独立的 XiCampusConnectivity 库。
-- `XiCampus/Configuration/SyncConfiguration.swift`：全部 R6 配置默认值及校验，用户偏好保存在 UserDefaults 的 `XiCampus.sync.configuration` 键下。
+- `XiCampus/Configuration/`：全部 R6 默认值及校验；从系统 Documents 下的 `XiCampus/sync-config.json` 读取可编辑配置。首次运行从原 UserDefaults 偏好或默认值生成文件；有效文件优先，错误时保留原文件并提示、回退到原偏好。
 
 ## 构建与测试
 
@@ -34,7 +34,7 @@ xcodebuild -project XiCampus.xcodeproj -scheme XiCampus \
 
 测试使用 Swift 工具链自带的 Swift Testing，由包的 `XiCampusTests` target 管理；可在 Xcode 打开 `Package.swift` 后运行包测试。若仅使用本机原有 CLT，测试脚本会补充框架搜索路径并关闭缺失的可选 Testing/Foundation 覆盖模块；完整 Xcode 下使用原生框架，无需这些兼容参数。原生 App scheme 尚未配置 UI 测试。Bundle ID 暂用 `com.xicampus.app`，真机/分发前需选择自己的签名团队与标识。
 
-当前已在 Xcode 27.2 / Swift 6.4.2 下通过 128 项单元测试、macOS Release 构建及 iOS 模拟器构建。调度使用 mock 与假时钟，Keychain 使用系统调用替身，不读写个人钥匙串；完整记录见 `docs/codex/STAGE4.md`，前面阶段与环境记录也保留在 `docs/codex/`。本机未执行 Windows 原生工具链或实机验证。
+当前已在 Xcode 27.2 / Swift 6.4.2 下通过 138 项单元测试、macOS Release 构建及 iOS 模拟器 Debug/Release 构建。调度使用 mock 与假时钟，Keychain 使用系统调用替身，不读写个人钥匙串；完整记录见 `docs/codex/STAGE5.md`。验收清单为 `docs/codex/ACCEPTANCE_CHECKLIST.md`，用户说明为 `docs/codex/USER_GUIDE.md`。真实教务客户端缺失，端到端验收尚未全部通过。本机未执行 Windows 原生构建、iOS 真机或分发验证。
 
 ## 使用边界
 
@@ -45,6 +45,8 @@ xcodebuild -project XiCampus.xcodeproj -scheme XiCampus \
 `CredentialStore.save/load/delete` 是后续真实登录客户端的凭据入口，账号密码放在应用私有 Keychain 数据项中，禁止新增 JSON / UserDefaults 密码写入。启动先展示缓存，再做凭据迁移准备；迁移未完成时暂不启动同步，页面显示非弹窗说明。项目历史没有明文凭据存储格式；兼容迁移器只检查本应用的 `XiCampus.credentials.account` / `XiCampus.credentials.password` 两个明确约定键，成功核对 Keychain 内容后删除它们，不扫描其他应用、任意文件或无关设置。Keychain 不可用、内容冲突或核对失败时保留记录并等待重试，不能声称这些异常情况下已经清理明文。
 
 默认配置为 `probe_url = http://jiaowu.tjutcm.edu.cn/`、`probe_timeout_ms = 3000`、`campus_ssids = []`、`min_sync_interval = 21600` 秒、`network_poll_sec = 60`、`auto_sync_enabled = true`。iOS / macOS 跳过 SSID，Windows 读取并解析 netsh 输出。调度器通过 `NetworkWatcher.subscribe()` 接收可独立取消的通知，统一重新探测后执行同步；手动同步绕过自动时间限制。配置变更后需要重建调度器或重启应用。
+
+本机 macOS 开发入口的配置完整路径为 `/Users/zhuoan/Documents/XiCampus/sync-config.json`；已创建默认文件。iPhone 安装运行后，在“文件 → 浏览 → 我的 iPhone → 希校园 → XiCampus → sync-config.json”修改。沙盒实际绝对路径由设备分配，不硬编码。iOS 不需要填写校园 SSID，保持 `[]` 即可。完整 JSON 模板见 `docs/codex/sync-config.example.json`；模板自身不会被 App 当作配置读取。配置仅保存非敏感同步设置，账号密码仍由 Keychain 管理。
 
 本机“安全接入”为天融信 TopSAP；用户确认网关 `https://vpn.tjutcm.edu.cn`。已支持相同 SSID 下 VPN 恢复可达性、以及从 VPN 应用返回时再次检查。真正的应用内 VPN 还需要兼容网关的协议/SDK和证书校验资料，具体证据与拟定接入步骤见 `docs/codex/VPN_INTEGRATION.md`。当前后台执行指异步、不阻塞界面；进入系统后台停止任务，返回前台恢复，尚未接入 iOS 系统后台刷新任务。
 

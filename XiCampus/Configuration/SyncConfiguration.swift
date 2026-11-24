@@ -1,8 +1,8 @@
 import Foundation
 
 public protocol ConfigurationStorage {
-    func read() -> Data?
-    func write(_ data: Data)
+    func read() throws -> Data?
+    func write(_ data: Data) throws
 }
 
 public struct UserDefaultsConfigurationStorage: ConfigurationStorage {
@@ -45,7 +45,7 @@ public struct SyncConfiguration: Codable, Equatable, Sendable {
     }
 
     public static func load(storage: any ConfigurationStorage = UserDefaultsConfigurationStorage()) -> Self {
-        guard let data = storage.read(), let value = try? JSONDecoder().decode(Self.self, from: data),
+        guard let data = try? storage.read(), let value = try? JSONDecoder().decode(Self.self, from: data),
               (try? value.validate()) != nil else { return Self() }
         return value
     }
@@ -53,8 +53,8 @@ public struct SyncConfiguration: Codable, Equatable, Sendable {
     public func save(storage: any ConfigurationStorage = UserDefaultsConfigurationStorage()) throws {
         try validate()
         let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys]
-        storage.write(try encoder.encode(self))
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        try storage.write(try encoder.encode(self))
     }
 
     public init(from decoder: any Decoder) throws {

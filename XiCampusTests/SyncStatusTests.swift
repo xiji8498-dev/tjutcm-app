@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import XiCampusCore
+import XiCampusConnectivity
 
 struct SyncStatusTests {
     @Test func requiredStatusTitlesAndDetailedInstructionsAreSeparate() {
@@ -38,6 +39,17 @@ actor CredentialPreparationStub: CredentialPreparing {
 
 @MainActor
 struct Stage4ViewModelTests {
+    @Test func configurationNoticeDoesNotHideCacheOrCreateAlert() async {
+        let f = SchedulerFixture(cachedAt: Fixture.date)
+        let notice = ConfigurationFileIssue.invalidFile.message
+        let model = SyncViewModel(cache: f.cache, scheduler: f.scheduler, configurationNotice: notice)
+        await model.start()
+        #expect(model.snapshot != nil)
+        #expect(model.configurationNotice == notice)
+        #expect(model.manualErrorMessage == nil)
+        #expect(model.canSynchronize)
+        await model.stop()
+    }
     @Test func rapidManualClicksRunOnceAndButtonRecoversAfterSuccess() async {
         let client = SchedulerClient()
         await client.holdFetch()

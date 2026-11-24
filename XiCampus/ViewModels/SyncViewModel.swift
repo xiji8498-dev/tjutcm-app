@@ -9,6 +9,7 @@ public final class SyncViewModel: ObservableObject {
     @Published public private(set) var didLoadCache = false
     @Published public private(set) var manualErrorMessage: String?
     @Published public private(set) var credentialNotice: String?
+    public let configurationNotice: String?
     @Published private var credentialsReady: Bool
     private let cache: any AcademicCaching
     private let scheduler: SyncScheduler
@@ -25,10 +26,11 @@ public final class SyncViewModel: ObservableObject {
     }
 
     public init(cache: any AcademicCaching, scheduler: SyncScheduler,
-                credentials: (any CredentialPreparing)? = nil) {
+                credentials: (any CredentialPreparing)? = nil, configurationNotice: String? = nil) {
         self.cache = cache
         self.scheduler = scheduler
         self.credentials = credentials
+        self.configurationNotice = configurationNotice
         credentialsReady = credentials == nil
     }
 

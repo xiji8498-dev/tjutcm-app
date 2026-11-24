@@ -8,14 +8,15 @@ struct XiCampusApp: App {
     @StateObject private var model: SyncViewModel
 
     init() {
-        let configuration = SyncConfiguration.load()
+        let loaded = SyncConfiguration.loadUserSettings()
+        let configuration = loaded.configuration
         let cache = CacheStore(scope: CacheScope(accountID: "unconfigured", semesterID: "unconfigured"))
         // Supply SyncService(client: authenticatedClient, cache: cache) here when
         // the real teaching-system client is available. Unconfigured is not success.
         let scheduler = SyncScheduler(configuration: configuration, cache: cache, service: nil,
             probe: ReachabilityProbe(configuration: configuration), watcher: NetworkWatcher(configuration: configuration))
         _model = StateObject(wrappedValue: SyncViewModel(cache: cache, scheduler: scheduler,
-                                                       credentials: CredentialStore()))
+            credentials: CredentialStore(), configurationNotice: loaded.issue?.message))
     }
 
     var body: some Scene {

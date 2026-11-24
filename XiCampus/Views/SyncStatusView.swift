@@ -21,6 +21,9 @@ public struct SyncStatusView: View {
             if let notice = model.credentialNotice {
                 Text(notice).font(.footnote)
             }
+            if let notice = model.configurationNotice {
+                Text(notice).font(.footnote)
+            }
             Button("手动同步") { Task { await model.synchronize() } }
                 .disabled(!model.canSynchronize)
                 .accessibilityIdentifier("sync.manual")

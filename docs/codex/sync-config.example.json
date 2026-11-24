@@ -1,0 +1,8 @@
+{
+  "probe_url": "http://jiaowu.tjutcm.edu.cn/",
+  "probe_timeout_ms": 3000,
+  "campus_ssids": [],
+  "min_sync_interval": 21600,
+  "network_poll_sec": 60,
+  "auto_sync_enabled": true
+}
