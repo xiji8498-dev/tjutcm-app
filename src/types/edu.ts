@@ -1,0 +1,72 @@
+/** 演示与真实客户端共用的领域类型；日期为 ISO 格式，时间为当地 HH:mm。 */
+export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export interface Semester {
+  id: string;
+  name: string;
+  startDate: string;
+  endDate: string;
+  weekCount: number;
+}
+
+export interface Course {
+  id: string;
+  semesterId: string;
+  name: string;
+  teacher: string;
+  location: string;
+  weekday: Weekday;
+  startPeriod: number;
+  endPeriod: number;
+  weeks: number[];
+}
+
+export interface Exam {
+  id: string;
+  semesterId: string;
+  courseName: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  location: string;
+  seat: string | null;
+}
+
+export interface Grade {
+  id: string;
+  semesterId: string;
+  courseName: string;
+  credits: number;
+  score: number;
+  gradePoint: number;
+}
+
+export interface Credentials {
+  account: string;
+  password: string;
+}
+
+/** 会话的非敏感信息；Cookie、Token 不属于展示数据。 */
+export interface EduSession {
+  accountId: string;
+  displayName: string;
+}
+
+export interface AcademicScope {
+  accountId: string;
+  semesterId: string;
+}
+
+export interface AcademicSnapshot {
+  semester: Semester;
+  courses: Course[];
+  exams: Exam[];
+  grades: Grade[];
+}
+
+export interface CachedSnapshot {
+  scope: AcademicScope;
+  schemaVersion: number;
+  lastSyncAt: string;
+  data: AcademicSnapshot;
+}

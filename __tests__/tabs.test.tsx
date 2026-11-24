@@ -1,0 +1,33 @@
+import { renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent } from '@testing-library/react-native';
+
+import TabLayout from '@/app/(tabs)/_layout';
+import TimetableScreen from '@/app/(tabs)/index';
+import ExamsScreen from '@/app/(tabs)/exams';
+import GradesScreen from '@/app/(tabs)/grades';
+import ProfileScreen from '@/app/(tabs)/profile';
+
+jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
+
+it('四个底部标签可以切换到对应的中文占位页面', async () => {
+  await renderRouter({
+    '(tabs)/_layout': TabLayout,
+    '(tabs)/index': TimetableScreen,
+    '(tabs)/exams': ExamsScreen,
+    '(tabs)/grades': GradesScreen,
+    '(tabs)/profile': ProfileScreen,
+  }, { initialUrl: '/' });
+
+  expect(screen.getByText('在这里查看本学期的课程安排。')).toBeTruthy();
+  for (const [label, description] of [
+    ['考试', '在这里查看考试时间、地点和座位。'],
+    ['成绩', '在这里查看课程成绩与学分。'],
+    ['我的', '在这里管理账号和同步设置。'],
+    ['课表', '在这里查看本学期的课程安排。'],
+  ]) {
+    // iOS 底部标签使用 button 角色，并把标签序号放进无障碍名称。
+    await fireEvent.press(screen.getByRole('button', { name: new RegExp(`^${label}, tab,`) }));
+    expect(await screen.findByText(description)).toBeTruthy();
+    expect(screen.getByText('当前为占位页面，尚未连接教务系统。')).toBeTruthy();
+  }
+});

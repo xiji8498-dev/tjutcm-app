@@ -1,118 +1,137 @@
-# 教务同步调研与实施计划（iOS 优先）
+# 阶段 0：Expo 项目框架
 
-调研日期：2026-11-24。
+日期：2026-11-24。GitHub 所有者：`xiji8498-dev`。本次仅实现框架、类型、空实现、Mock 和四个占位标签页，后续业务阶段等待用户指令。
 
-## 调研范围与结论
+## 技术选型与兼容性
 
-- 当前目录：`/Users/zhuoan/Documents/项目——希校园`。
-- 调研开始时，目录为空，包括隐藏文件在内，没有源码、工程文件、依赖清单、测试、构建脚本或 `.git`，也没有 `AGENTS.md`。
-- 已将用户提供的设计文档保存为 `docs/codex/DESIGN.md`，保留原文中的 Windows 规则；本文件单独说明 iOS 适配建议。
-- 因此，本次不能定位“已有实现”，也不能确认已有技术栈。下面的文件布局和技术选择均为建议，不代表已经创建或实现。
-- 本次仅新增设计和计划两份文档，不创建业务代码、不安装软件、不请求真实教务系统、不使用真实账号。
+- 当前开发入口改为根目录 Expo + TypeScript（strict），导航采用 Expo Router 的 JavaScript 底部标签页。
+- 先在临时目录运行 `npx create-expo-app@latest <临时目录>/tjutcm-app --template tabs@sdk-58 --no-install --yes`，再移入模板配置及资源。生成器版本为 5.0.0，tabs 模板为 58.0.35。
+- 选择 **Expo SDK 58**，不追逐 canary 或 next。2026-11-24 核对 [App Store Expo Go](https://apps.apple.com/us/app/expo-go/id982107779)：当前版本 58.0.5 的更新说明明确支持 SDK 58；[Expo Go 官方下载页](https://expo.dev/go) 也以 SDK 58 为最新。模板使用 React 19.3、React Native 0.88.1；具体补丁版与完整传递依赖由 `package-lock.json` 固定。
+- `app.json`：名称“教务助手”，slug `tjutcm-app`，`ios.bundleIdentifier = com.xiji8498-dev.tjutcmapp`，按仓库所有者用户名全部小写。
+- 测试使用 Jest + jest-expo + React Native Testing Library；通过 Expo Router 的测试工具验证实际标签切换，测试不放进路由目录。
+- 原 Swift 源码与工程保留为历史实现，不由 Metro/TypeScript 编译，不表示原生缓存、安全或同步能力已自动迁移。根目录 README 已明确区分两个入口。
 
-## 1. 技术栈：现状与建议
+## 设计对应与范围
 
-| 项目 | 当前核实结果 | 若从零搭建，建议采用 |
+用户已确认按现有设计模块建立目录。`DESIGN.md` 的第 4 节实际是“同步状态”，没有目录树；本次以该文档第 2 节模块划分与第 5 节规则映射 TypeScript 模块，并在类型里保留第 4 节的全部状态。
+
+除 `MockEduClient`、演示数据和简单占位界面外，真实模块只定义接口与显式抛出 `NotImplementedError` 的空实现。未实现模块不接入应用启动，不会伪装成缓存读取、凭据保存或同步成功。可达性模块在此阶段也未执行，后续真实实现应按 R2 将异常转换为 false。
+
+## 目录结构
+
+```text
+app.json / package.json / package-lock.json / tsconfig.json
+src/
+  app/
+    _layout.tsx
+    (tabs)/_layout.tsx
+    (tabs)/index.tsx / exams.tsx / grades.tsx / profile.tsx
+  types/edu.ts / sync.ts
+  clients/EduClient.ts / MockEduClient.ts / JiaowuEduClient.ts
+  mock/demoData.ts
+  storage/CacheStore.ts
+  network/ReachabilityProbe.ts / NetworkWatcher.ts
+  sync/SyncService.ts / SyncScheduler.ts
+  security/CredentialStore.ts
+  config/syncConfiguration.ts
+  components/PlaceholderScreen.tsx / SyncStatus.tsx
+  shared/NotImplementedError.ts
+__tests__/MockEduClient.test.ts / tabs.test.tsx
+jest.config.cjs / jest.setup.ts / eslint.config.js
+assets/images/
+docs/codex/
+```
+
+`@/*` 指向 `src/*`；业务和测试文件位于 `src/app` 之外。`ios/`、`android/`、`node_modules/`、`.expo/`、`dist/` 和测试报告均忽略。
+
+## 模块与文件映射
+
+| 模块 | 对应文件 | 本阶段内容 |
 | --- | --- | --- |
-| 语言 | 无源码，无法识别 | Swift；使用 async/await 与 actor 管理异步同步及共享状态 |
-| 界面框架 | 无现有框架 | SwiftUI；同步状态由主线程上的视图模型驱动 |
-| 网络 | 无现有实现 | Foundation 的 URLSession；Network 的 NWPathMonitor 监听网络变化 |
-| 本地存储 | 无现有存储 | Codable JSON + FileManager；先采用简单的文件快照，不引入数据库 |
-| 凭据 | 无现有实现 | Security 框架的系统 Keychain |
-| 打包方式 | 无 Xcode 工程、签名配置或流水线 | Xcode 原生 iOS App 工程；模拟器构建用于验证，后续通过签名归档导出 IPA、TestFlight 或 App Store 分发 |
-| 运行平台 | 尚无可运行应用 | 首期 iOS；最低版本、Bundle ID、签名团队待建工程阶段确定 |
-| 测试 | 无测试工程 | XCTest + URLProtocol 网络替身，时钟、网络事件、缓存目录和凭据接口可注入 |
+| 教务领域数据 | `src/types/edu.ts` | 学期、课程及周次/节次、考试、成绩、凭据、会话、账号/学期作用域、快照与缓存元数据 |
+| 同步状态与配置类型 | `src/types/sync.ts` | 首次使用、空闲、离线、同步中、最新、失败；上次成功时间、登录失效、触发类型 |
+| EduClient | `src/clients/EduClient.ts` | 登录、退出、学期、课表、考试、成绩的统一异步只读接口 |
+| MockEduClient | `src/clients/MockEduClient.ts` | 完整本地实现；固定演示会话，不保存凭据；拒绝未知学期；返回副本避免污染共享数据 |
+| 演示数据 | `src/mock/demoData.ts` | 2026—2027 第一学期，20 周范围、18 周授课安排，6 门课程（含单双周示例）、3 门考试、4 门成绩；全部虚构 |
+| 真实教务客户端 | `src/clients/JiaowuEduClient.ts` | 空实现；不猜测学校 API，不发真实登录请求 |
+| CacheStore | `src/storage/CacheStore.ts` | 读写接口和 FileCacheStore 空实现；预留 schemaVersion、作用域和 lastSyncAt |
+| ReachabilityProbe | `src/network/ReachabilityProbe.ts` | 接口和 HttpReachabilityProbe 空实现 |
+| NetworkWatcher | `src/network/NetworkWatcher.ts` | 状态订阅、取消订阅和空实现；iOS SSID 约定为 null |
+| SyncService | `src/sync/SyncService.ts` | 完整快照同步接口和 AcademicSyncService 空实现 |
+| SyncScheduler | `src/sync/SyncScheduler.ts` | 启停、触发同步、状态订阅接口及空实现 |
+| CredentialStore | `src/security/CredentialStore.ts` | 按账号读取、保存、删除凭据的接口和空实现；尚无实际持久化 |
+| 同步默认配置 | `src/config/syncConfiguration.ts` | 保留现有探测地址、3000ms、空 SSID、21600s、60s、自动同步开关；未启动网络任务 |
+| SyncStatus | `src/components/SyncStatus.tsx` | 状态值到中文文案的展示接口，尚未接入页面或调度器 |
+| 四个标签页 | `src/app/(tabs)/*` | 课表、考试、成绩、我的；共同使用 PlaceholderScreen，明确显示演示/未连接状态 |
+| 应用入口 | `src/app/_layout.tsx` | 根导航、系统状态栏与 Router 错误边界 |
+| 测试与检查 | `__tests__/*`、`jest.config.cjs`、`jest.setup.ts`、`eslint.config.js` | Mock 数据一致性、无网络访问、未知学期、数据隔离、真实空实现边界与四页切换 |
 
-当前电脑的 `xcode-select -p` 指向 `/Library/Developer/CommandLineTools`，`xcrun --find swift` 能找到 Swift 工具。尚未核实完整 Xcode、iOS SDK、模拟器和签名环境是否可用；不能据此声称已经具备 iOS 构建环境。当前阶段无需下载工具。
+## 新增依赖与理由
 
-## 2. 现有功能分别在哪些文件
+所有新增包通过模板初始化或 `npx expo install` 安装，不添加自定义原生模块。未引入数据库、状态管理、网络请求、VPN、缓存或凭据第三方封装，避免在接口阶段提前实现后续功能。
 
-| 功能 | 现有文件 | 调研结果 |
-| --- | --- | --- |
-| 教务登录 | 无 | 未发现登录、验证码、会话或 Cookie 管理代码 |
-| 数据抓取 | 无 | 未发现课表、考试、成绩接口、HTML 解析器或响应样本 |
-| 数据存储 | 无 | 未发现 JSON、SQLite、Core Data、SwiftData 等实现 |
-| 界面刷新 | 无 | 未发现应用入口、页面、状态管理或通知代码 |
-| 配置 | 无 | 未发现 Info.plist、配置文件、环境变量说明或默认配置 |
+| 直接运行时依赖 | 理由 |
+| --- | --- |
+| `expo` | SDK 与开发服务器基础 |
+| `react`、`react-native` | 跨平台组件与运行时 |
+| `expo-router` | 文件路由与底部标签导航 |
+| `expo-constants`、`expo-linking` | Router 所需应用配置、深链接能力 |
+| `expo-font` | 模板/Router 的字体依赖基础；当前页面使用系统字体 |
+| `expo-splash-screen` | app.json 的启动屏配置插件 |
+| `expo-status-bar` | 系统状态栏明暗样式 |
+| `expo-symbols` | 模板自带、Expo Go 可用的标签图标 |
+| `react-native-safe-area-context` | 刘海、边缘与底部安全区域 |
+| `react-native-screens` | 导航屏幕原生支持 |
+| `react-dom`、`react-native-web` | 模板保留的 Web 兼容入口；主验收平台仍是 iOS |
 
-不能直接执行设计中的“复用现有登录和抓取逻辑”。若用户另有原项目，后续需先读取实际源码，再调整此计划；如果确实从零开发，则需要另行完成登录与抓取能力。
+删除了未使用的模板依赖 `expo-web-browser`、`react-native-reanimated`、`react-native-worklets`，页面没有外部网页跳转或动画需求。
 
-## 3. 各模块拟放置的文件及实现边界
+| 开发依赖 | 理由 |
+| --- | --- |
+| `typescript`、`@types/react` | strict 类型检查与 React 类型 |
+| `jest`、`jest-expo`、`@types/jest` | 测试运行、Expo 原生模块替身、测试类型 |
+| `@testing-library/react-native` | 渲染组件、触发标签点击并核验内容；SDK 58 Router 测试要求 14 或更新版本 |
+| `eslint`、`eslint-config-expo` | 官方模板 AGENTS.md 要求的 lint；仅允许接口空实现的下划线参数未使用 |
 
-以下以 `XiCampus` 为暂定工程目录名；所有业务文件均为**拟新建**，本次没有创建。当前没有可修改的已有业务文件。
+参考：[Expo SDK 58 文档](https://docs.expo.dev/versions/v58.0.0/)、[Jest 配置](https://docs.expo.dev/develop/unit-testing/)、[Router 测试](https://docs.expo.dev/router/reference/testing/)。模板许可证保留在 `EXPO_TEMPLATE_LICENSE`。
 
-| 设计模块 / 配套内容 | 拟定文件 | 新建或修改 | 职责及对应规则 |
-| --- | --- | --- | --- |
-| CacheStore | `XiCampus/Storage/CacheStore.swift` | 新建 | R1：读取、校验、备份损坏文件、写入同目录临时文件后原子替换；失败保留上一份有效缓存 |
-| 缓存与教务数据模型 | `XiCampus/Models/AcademicSnapshot.swift` | 新建 | 定义课表、考试、成绩及数据包；保存 `last_sync_at`、学期标识、`schema_version`；按账号和学期隔离 |
-| ReachabilityProbe | `XiCampus/Networking/ReachabilityProbe.swift` | 新建 | R2：HEAD，失败回退 GET，超时控制，核对最终 URL 主机；异常返回 false；禁止用系统响应缓存冒充可达性 |
-| NetworkWatcher | `XiCampus/Networking/NetworkWatcher.swift` | 新建 | R3：NWPathMonitor 监听系统网络变化；iOS 按非 Windows 规则跳过 SSID，不执行 netsh，不新增 SSID 权限 |
-| SyncScheduler | `XiCampus/Sync/SyncScheduler.swift` | 新建 | R4：启动延迟、网络事件、回到前台、手动触发统一入口；6 小时节流、10 秒去抖、单任务互斥；所有同步先探测 |
-| SyncService | `XiCampus/Sync/SyncService.swift` | 新建 | 组织一次登录与全量抓取；会话失效仅重登录一次；返回完整且校验通过的数据包，由调度器提交缓存 |
-| 登录与会话 | `XiCampus/Networking/JiaowuClient.swift` | 新建 | 对接真实教务协议，管理会话及登录失效识别；目前没有协议样本，不能编造接口、表单参数或验证码流程 |
-| 数据抓取与解析 | `XiCampus/Networking/JiaowuParser.swift` | 新建 | 从实际响应解析课表、考试和成绩；JSON 或 HTML 的具体方式待响应样本核实 |
-| CredentialStore | `XiCampus/Security/CredentialStore.swift` | 新建 | R7：用 Keychain 保存、读取和删除账号密码；不写入普通 JSON 或 UserDefaults；限制凭据访问范围 |
-| 同步状态模型 | `XiCampus/Models/SyncState.swift` | 新建 | 表达首次使用、离线使用缓存、同步中、已是最新、同步失败，以及上次成功时间和需要重新登录状态 |
-| 状态及界面刷新 | `XiCampus/ViewModels/SyncViewModel.swift` | 新建 | 主线程发布状态；启动先加载缓存；同步并成功落盘后再展示新快照；手动失败显示指定提示 |
-| SyncStatus 界面 | `XiCampus/Views/SyncStatusView.swift` | 新建 | 显示状态、上次成功时间、手动同步按钮；同步中避免重复操作；自动失败不弹窗 |
-| 首屏与入口接线 | `XiCampus/Views/ContentView.swift`、`XiCampus/App/XiCampusApp.swift` | 新建 | 先展示缓存，再安排启动检查；把网络、生命周期、手动操作接入同一个调度器 |
-| 系统后台刷新接线 | `XiCampus/Sync/BackgroundRefreshCoordinator.swift` | 新建 | 注册及请求 BGAppRefreshTask；处理系统到期取消并报告任务完成；复用同一个互斥调度入口 |
-| 默认配置和偏好 | `XiCampus/Configuration/SyncConfiguration.swift` | 新建 | R6：集中定义默认值；UserDefaults 仅保存非敏感用户设置；校验超时、间隔和 URL |
-| 平台配置 | `XiCampus/Resources/Info.plist`、`XiCampus.xcodeproj/project.pbxproj` | 新建 | 配置应用与测试 target、后台刷新能力和任务标识；核实 HTTPS 后再决定是否需要单域 HTTP ATS 例外 |
-| 脱敏日志 | `XiCampus/Logging/SyncLogger.swift` | 新建 | R5/R7：记录触发原因、结果和错误类别，不记录密码、Cookie、Token、请求体或敏感页面内容 |
-| 网络测试替身 | `XiCampusTests/Support/MockURLProtocol.swift` | 新建 | R8：拦截测试网络请求，返回固定响应、重定向和错误，禁止测试访问真实校园网 |
-| 模块测试 | `XiCampusTests/CacheStoreTests.swift`、`ReachabilityProbeTests.swift`、`SyncSchedulerTests.swift`、`SyncServiceTests.swift`、`CredentialStoreTests.swift`、`SyncViewModelTests.swift`（均在 `XiCampusTests/` 下） | 新建 | 覆盖缓存失败、探测回退、节流互斥、重新登录、凭据错误和界面状态 |
+## Mac 开发、预览与最终安装
 
-### iOS 下的执行约定
+用户使用 **Mac**。开发阶段使用 **Expo Go 和 iOS 模拟器** 查看，不需要云端构建。
 
-- 缓存放在应用沙盒的 Application Support 子目录，通过系统 API 获取路径；不要套用 `%APPDATA%` 或硬编码设备路径。该目录适合应用必需的持久文件，参见 [Apple 文件系统说明](https://developer.apple.com/documentation/foundation/using-the-file-system-effectively)。账号密码不属于缓存数据。
-- 冷启动先读本地快照并展示，之后在 2～5 秒安排首轮检查。采用首个事件触发、随后 10 秒合并重复事件的策略，避免再叠加 10 秒启动等待；所有入口共享互斥保护。6 小时仅限制自动同步，时间以成功落盘的 `last_sync_at` 为准。
-- 使用 [NWPathMonitor](https://developer.apple.com/documentation/network/nwpathmonitor/) 接收网络变化；网络可用只能作为触发信号，不能代替对教务域名的实际探测。VPN 接通也必须以探测结果为准。
-- iOS 不读取 SSID，`campus_ssids` 保留为空，不参与 iOS 的允许同步判断。`network_poll_sec = 60` 保留为配置，但有系统网络事件时不启用轮询；不能承诺锁屏或挂起后每 60 秒运行。
-- 前台运行期间，网络请求和解析异步执行，不阻塞 UI。应用挂起后，自动刷新依赖系统分配的后台机会；[后台任务的 earliestBeginDate](https://developer.apple.com/documentation/backgroundtasks/bgtaskrequest/earliestbegindate) 不是保证执行时间。回到前台时补做符合节流规则的检查。
-- BGAppRefreshTask 的注册、再次调度、到期取消和任务完成回报，按 [Apple 后台刷新示例](https://developer.apple.com/documentation/uikit/using-background-tasks-to-update-your-app) 接入。后台被终止时不提交不完整快照。
-- 任何模块失败都不清空缓存；仅在所需数据全部成功且落盘成功后发布新状态和成功时间。无缓存且不可达时展示设计指定的首次使用提示。
-- 自动失败仅记录脱敏日志和更新状态；登录重试失败通过非弹窗状态提示需要重新登录，避免与“自动失败不弹窗”冲突。手动触发再给出相应提示。
-- 配置默认值保持原设计：`probe_url = http://jiaowu.tjutcm.edu.cn/`，`probe_timeout_ms = 3000`，`campus_ssids = []`，`min_sync_interval = 21600` 秒，`network_poll_sec = 60`，`auto_sync_enabled = true`。
+首次或依赖变更后，在仓库根目录运行 `npm install`。
 
-## 4. 需要新增的依赖和理由
+- iPhone：安装或更新 App Store 的 Expo Go；运行 `npx expo start --tunnel`；如提示安装 `@expo/ngrok` 则确认；用相机扫终端二维码打开。普通局域网模式也可使用，但手机和 Mac 必须互通。
+- Mac 模拟器：已安装 Xcode 和 iOS 运行时；运行 `npx expo start`，在终端按 `i`。快捷命令 `npm run ios` 的含义是启动 Expo Go 模拟器预览，不是生成并安装 Release 原生工程。
+- 最后用 **Xcode + 免费 Apple ID**：在 Xcode Accounts 登录，连接并信任 iPhone、开启开发者模式后运行 `npx expo run:ios --device --configuration Release`。需要签名时，在生成的 `ios/` 工程中选择自己的 Personal Team，按 Xcode 提示处理；无需购买账号或使用 EAS 才能完成此本地工作流。
+- `ios/` 和 `android/` 是按需生成的产物，`.gitignore` 已明确包含 `/ios`、`/android`，不手工创建或提交。
 
-**目前建议新增第三方运行时依赖：0 个；本次实际安装：0 个。**
+## 风险与后续边界
 
-| 系统能力 / 工具 | 用途 | 是否第三方依赖 |
-| --- | --- | --- |
-| SwiftUI、Foundation | 界面、异步 HTTP、JSON、文件和配置 | 否，Apple SDK 自带 |
-| Network | 网络变化通知 | 否，Apple SDK 自带 |
-| Security / Keychain Services | 加密保存账号密码，参见 [Keychain 官方说明](https://developer.apple.com/documentation/security/keychain-services) | 否，Apple SDK 自带 |
-| BackgroundTasks | 申请系统允许的后台刷新时机 | 否，Apple SDK 自带 |
-| OSLog | 统一脱敏日志 | 否，Apple SDK 自带 |
-| XCTest、URLProtocol | 测试和可替换网络层，参见 [URLProtocol 官方说明](https://developer.apple.com/documentation/foundation/urlprotocol) | 否，Apple SDK 自带 |
-| 完整 Xcode + iOS SDK / 模拟器 | 后续创建工程、编译和模拟器验证；当前选中的仅是命令行工具路径 | 开发工具，届时核实是否需要安装 |
+1. Expo Go 在 App Store 更新后支持范围会变化；当前选择已经核对的 SDK 58，后续升级前重新核实，不能只升级 JavaScript 包。官方页面中 React Native 的描述可能滞后，应以明确的 SDK 支持说明及 Expo 依赖检查为准。
+2. 四页为占位内容；Mock 的考试、成绩虽属于同一演示学期，但为独立示例，不表示真实数据已发布，也不构成真实登录。没有真实用户数据或密码写入测试样本。
+3. 教务协议、验证码、校园网/VPN 和响应样本仍未知。阶段 0 不请求学校服务，不做录制，也不编造接口；真实模块需要后续阶段实现。
+4. 缓存原子写入、损坏备份、凭据 Keychain、登录重试、节流去抖和互斥均未实现。原设计默认自动同步开关虽然为 true，但本阶段没有调度器实例，因此不会自动联网。
+5. iOS 后台执行受系统限制；Expo Go 也不能代表最终后台刷新、VPN、自定义原生能力或 Release 签名验收。未来添加能力时先确认 Expo Go 支持，再决定是否需要开发构建。
+6. 原设计教务地址是 HTTP。后续接入前需核实 HTTPS、ATS 与传输安全；本阶段不放宽 ATS，也不向该地址发送凭据。
+7. 本地网络、防火墙和 tunnel 服务可影响扫码连接；SDK 匹配并不保证任意网络下 tunnel 可用。必要时使用同一网络的 LAN 或模拟器。
+8. 免费 Apple ID 的签名有效期和设备限制由 Apple 决定；真机安装仍需用户完成账号、信任、开发者模式及签名配置，本阶段不代替真机验收。
+9. 仓库里历史 Swift 文档继续保留，README 的“当前 Expo 开发入口”和本计划优先描述现阶段工作流，旧 Swift 的 138 项测试不作为 Expo 测试结果。
+10. 安装后 `npm audit` 报告 22 项 moderate（包含传递与开发依赖），没有 high/critical。自动建议包含 Expo/Jest 的跨版本降级，会破坏当前 SDK 或测试兼容性，因此本阶段没有运行 `npm audit fix --force`；后续升级需重新检查 Expo Go、依赖匹配及完整测试。
 
-仅当真实教务页面确认为复杂 HTML、且系统能力无法可靠解析时，再评估一个 HTML 解析库（例如 SwiftSoup）。本次不确定版本、不加入依赖；不能在未见页面结构前假定必须引入。暂不引入 Alamofire、数据库、跨平台框架、Keychain 封装库或常驻后台服务。
+## 本阶段验收
 
-## 5. 风险与待核实事项
+| 检查 | 执行结果 |
+| --- | --- |
+| `npm test` | 2 组、6 项测试全部通过，含实际四标签切换、Mock 无网络、数据隔离和未知学期 |
+| `npx tsc --noEmit` | 通过；包含应用、测试和 Jest setup 的 strict 类型检查 |
+| `npm run lint` | 通过，无错误或警告 |
+| `CI=1 npx expo install --check` | Dependencies are up to date |
+| `npx --yes expo-doctor` | 20/20 checks passed |
+| `CI=1 npx expo export --platform ios --output-dir .build/expo-stage0` | iOS Hermes JavaScript 包生成成功，1138 个模块；产物已忽略 |
+| `git check-ignore` | 确认 `/ios`、`/android`、`node_modules/`、`.expo/` 和打包产物被忽略 |
+| `git diff --check` | 通过 |
 
-1. **缺少项目基础。** 当前是空文件夹，任务实际涉及新建 iOS 工程而非改造现有应用；所有“已有逻辑复用”和现有测试、构建验证均无法完成。若之后提供源码，需重新核对技术栈和文件映射。
-2. **iOS 无法保证连上校园网就立即在挂起状态同步。** 网络监听不是常驻服务，后台任务也不是定时器。可承诺前台异步同步、回到前台补查以及系统允许时尝试后台刷新；不能承诺锁屏后精确轮询或每 6 小时必定更新。该差异需要在后续实施范围中明确。
-3. **教务协议未知。** 登录地址、验证码、统一身份认证、Cookie 生命周期、接口格式、页面编码和学期参数均未核实。真实开发需要学校网络或 VPN 下取得脱敏的协议说明/响应样本；测试仍使用 mock。不能把可达性成功视为登录成功。
-4. **原设计使用 HTTP。** [Apple ATS 默认要求安全连接](https://developer.apple.com/documentation/security/preventing-insecure-network-connections)。需先确认教务是否支持可用 HTTPS；若确实只有 HTTP，再考虑仅针对该域名的 ATS 例外及上架说明。Keychain 只解决落盘凭据保护，无法保护明文 HTTP 传输中的密码和会话；校园网或 VPN 也不能代替这一核实。
-5. **可达性可能误判。** 跨域认证重定向按 R2 返回 false，但同域错误页或维护页仍可能满足 R2；收到同域 HTTP 错误响应按原规则表示“可达”，不表示能抓取数据。探测避免附带账号密码和业务会话，登录由 SyncService 单独判断。
-6. **超时与 HEAD 回退边界。** 原文未明确 3 秒是单次请求还是整次探测总预算，也未定义 HEAD 的哪些 HTTP 状态需要回退。建议探测总预算 3 秒、HEAD 使用部分预算并留时间给 GET；HEAD 被拒绝（如 405/501）或传输失败时回退。具体预算分配在实现前明确并用 mock 验证，避免实际耗时变成 6 秒或重定向后无限延长。
-7. **去抖、节流和手动同步的交互。** 启动延迟不应被重复事件不断延长；手动触发绕过 6 小时间隔，但仍遵守单任务互斥并合并重复点击。自动同步关闭后，手动入口仍保留。需注入时钟验证边界，防止设备时间变化造成长期跳过。
-8. **缓存一致性与账号隔离。** 课表、考试、成绩中任一部分失败不能把另一部分新数据拼成“完整成功”；切换账号后不得显示上个账号的内容；换学期、版本迁移、磁盘满、原子替换失败和损坏文件备份失败均需降级处理，不能丢弃仍可读的旧缓存。
-9. **锁屏数据访问。** Keychain 与缓存文件的保护等级会影响后台读取；应在安全性与后台需求之间选择适当等级。设备尚未首次解锁、凭据不可用或系统取消任务时，保留缓存并等待下次机会，不反复弹窗或重试。
-10. **日志与隐私。** URL 查询参数、响应页面、学号和分数也可能泄露个人信息；日志优先记录错误类别，不输出原始请求和响应。缓存应采用系统文件保护，并明确用户退出/切换账号时的处理方式。
-11. **真机与分发环境未核实。** 模拟器无法替代校园网/VPN、锁屏与系统后台调度的真机验收。尚无签名团队、Bundle ID、最低 iOS 版本或发布目标，也未验证完整 Xcode 环境。
-12. **Git 提交暂不可执行。** 当前没有 `.git`，之前的备份提交及 `feature/offline-sync` 分支未建立。本次不初始化 Git，也未声称已提交。后续建立仓库或接入实际仓库后，再按原设计每阶段使用中文提交说明。
+Jest 只替换原生安全区域和图标渲染，保留真实 Expo Router 底部导航与页面组件。没有访问学校服务，也未运行真机 Release 构建；iOS JavaScript 打包成功不等于实体 iPhone 安装成功。
 
-### 后续验证安排（本次不执行）
-
-- 缓存：离线启动、首次无缓存、损坏备份、版本不兼容、写入失败保留旧数据、账号和学期隔离。
-- 探测：HEAD 成功、拒绝后 GET 回退、超时、DNS 错误、跨域重定向、同域错误响应；请求不使用旧响应缓存。
-- 调度：启动延迟、10 秒事件合并、6 小时边界、手动绕过节流、VPN 场景、自动同步关闭、后台到期取消、同时触发只执行一次。
-- 同步：登录失效只重试一次、解析失败、部分抓取失败、落盘失败不更新成功时间；自动失败无弹窗，手动失败和首次使用显示指定中文提示。
-- 凭据：使用可替换接口测试错误处理；后续在隔离测试条目上验证 Keychain，不触碰真实账号。
-- 工程具备后执行全部测试和模拟器构建；签名配置具备后验证真机归档。当前没有任何现有测试或构建可运行，不能标记“全部通过”。
-
-本次调研到此停止，等待用户下一条消息，不启动实现。
+完成后使用指定提交说明 `阶段0：项目框架`，不继续后续阶段。

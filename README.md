@@ -1,4 +1,24 @@
-# 希校园
+# 教务助手：当前 Expo 开发入口
+
+根目录现为 **Expo SDK 58 + TypeScript** 项目，应用名称为“教务助手”，有课表、考试、成绩、我的四个底部标签页。阶段 0 只展示占位内容；`src/clients/MockEduClient.ts` 提供虚构的一个学期课表、考试、成绩，真实教务登录、缓存、凭据和同步仍是接口骨架。
+
+```sh
+cd '/Users/zhuoan/Documents/项目——希校园'
+npm install
+```
+
+- iPhone：安装/更新 App Store 的 Expo Go，运行 `npx expo start --tunnel`，用相机扫描终端二维码。如果首次提示安装 `@expo/ngrok`，按提示确认。
+- Mac 的 iOS 模拟器：运行 `npx expo start`，然后按 `i`；也可以运行 `npm run ios`。
+- 验证：`npm test`、`npx tsc --noEmit`、`npm run lint`。
+- 最后真机安装：配置 Xcode 的 Apple ID 签名、连接并信任 iPhone、开启开发者模式后，运行 `npx expo run:ios --device --configuration Release`。
+
+`ios/`、`android/` 由 Expo 自动生成，已加入忽略规则，不提交。技术选型、文件映射、依赖和风险见 [阶段 0 计划](docs/codex/PLAN.md)。
+
+## 以下为历史 Swift 工程说明
+
+以下构建命令、配置路径和阶段 1—5 记录仅适用于保留的 Swift 工程，不代表已移植到 Expo。当前开发请使用上面的 Expo 入口。
+
+# 希校园（历史 Swift 实现）
 
 iOS 优先的教务离线客户端。当前已实现本地缓存、可达性检测、网络通知、自动同步调度、状态界面和 Keychain 凭据存储；真实教务登录/抓取客户端及应用内 VPN 尚未接入。
 
