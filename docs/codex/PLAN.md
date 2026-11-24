@@ -101,7 +101,7 @@ docs/codex/
 
 首次或依赖变更后，在仓库根目录运行 `npm install`。
 
-- iPhone：安装或更新 App Store 的 Expo Go；运行 `npx expo start --tunnel`；如提示安装 `@expo/ngrok` 则确认；用相机扫终端二维码打开。普通局域网模式也可使用，但手机和 Mac 必须互通。
+- iPhone：安装或更新 App Store 的 Expo Go；运行 `npx expo start --tunnel ngrok`；如提示安装 `@expo/ngrok` 则确认；用相机扫终端二维码打开。普通局域网模式也可使用，但手机和 Mac 必须互通。
 - Mac 模拟器：已安装 Xcode 和 iOS 运行时；运行 `npx expo start`，在终端按 `i`。快捷命令 `npm run ios` 的含义是启动 Expo Go 模拟器预览，不是生成并安装 Release 原生工程。
 - 最后用 **Xcode + 免费 Apple ID**：在 Xcode Accounts 登录，连接并信任 iPhone、开启开发者模式后运行 `npx expo run:ios --device --configuration Release`。需要签名时，在生成的 `ios/` 工程中选择自己的 Personal Team，按 Xcode 提示处理；无需购买账号或使用 EAS 才能完成此本地工作流。
 - `ios/` 和 `android/` 是按需生成的产物，`.gitignore` 已明确包含 `/ios`、`/android`，不手工创建或提交。

@@ -7,7 +7,7 @@ cd '/Users/zhuoan/Documents/项目——希校园'
 npm install
 ```
 
-- iPhone：安装/更新 App Store 的 Expo Go，运行 `npx expo start --tunnel`，用相机扫描终端二维码。如果首次提示安装 `@expo/ngrok`，按提示确认。
+- iPhone：安装/更新 App Store 的 Expo Go，运行 `npx expo start --tunnel ngrok`，用相机扫描终端二维码。如果首次提示安装 `@expo/ngrok`，按提示确认。
 - Mac 的 iOS 模拟器：运行 `npx expo start`，然后按 `i`；也可以运行 `npm run ios`。
 - 验证：`npm test`、`npx tsc --noEmit`、`npm run lint`。
 - 最后真机安装：配置 Xcode 的 Apple ID 签名、连接并信任 iPhone、开启开发者模式后，运行 `npx expo run:ios --device --configuration Release`。

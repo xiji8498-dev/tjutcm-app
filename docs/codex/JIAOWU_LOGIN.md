@@ -50,7 +50,7 @@
 
 ## 在 iPhone 或模拟器试登录
 
-在项目根目录运行 `npm install`，再运行 `npx expo start --tunnel`，在 Expo Go 中打开项目；Mac 模拟器也可以运行 `npm run ios`。
+在项目根目录运行 `npm install`，再运行 `npx expo start --tunnel ngrok`，在 Expo Go 中打开项目；Mac 模拟器也可以运行 `npm run ios`。
 
 进入“我的”，填写学号、密码，点击“获取验证码”，照图片填写后点击“登录”。成功后会显示本人姓名和账号；如果失败，按固定提示重新获取验证码再试，不要把密码或原始错误页面发给开发者。
 
