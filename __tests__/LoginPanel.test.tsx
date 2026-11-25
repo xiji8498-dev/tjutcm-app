@@ -63,3 +63,17 @@ it('网络不可用时显示固定提示，并允许重新获取验证码', asyn
   await fireEvent.press(screen.getByRole('button', { name: '获取验证码' }));
   expect(await screen.findByLabelText('验证码图片')).toBeTruthy();
 });
+
+it('验证码请求挂起时可以取消，晚到图片不会重新出现', async () => {
+  const client = mockClient();
+  let finish!: (value: typeof challenge) => void;
+  client.prepareLogin.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+  await render(<LoginPanel client={client} />);
+  await fireEvent.press(screen.getByRole('button', { name: '获取验证码' }));
+  await fireEvent.press(screen.getByRole('button', { name: '取消本次登录' }));
+  expect(client.logout).toHaveBeenCalled();
+  expect(screen.getByRole('button', { name: '获取验证码' })).not.toBeDisabled();
+  finish(challenge);
+  await Promise.resolve();
+  expect(screen.queryByLabelText('验证码图片')).toBeNull();
+});

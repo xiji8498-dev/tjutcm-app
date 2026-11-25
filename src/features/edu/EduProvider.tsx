@@ -15,7 +15,7 @@ interface EduState {
   client: Client; isMock: boolean; session?: EduSession; semesters: Semester[]; semesterId: string;
   loading: boolean; message: string; revision: number;
   signedIn(session: EduSession): void; clear(): void; setMock(value: boolean): void;
-  setSemesterId(value: string): void; refreshSemesters(): Promise<void>;
+  setSemesterId(value: string): void; refreshSemesters(): Promise<void>; cancelSemesters(): void;
 }
 const Context = createContext<EduState | null>(null);
 export function EduProvider({ children, initialClient, initialMock = useMockClient }: PropsWithChildren<{ initialClient?: Client; initialMock?: boolean }>) {
@@ -29,10 +29,19 @@ export function EduProvider({ children, initialClient, initialMock = useMockClie
   const [revision, setRevision] = useState(0);
   const generation = useRef(0);
   const semesterRequest = useRef(0);
+  const activeSemester = useRef<AbortController | undefined>(undefined);
+  const abortSemesters = useCallback(() => {
+    activeSemester.current?.abort(); activeSemester.current = undefined;
+  }, []);
 
   function clear() {
+    abortSemesters();
     generation.current++; semesterRequest.current++;
     setSession(undefined); setSemesters([]); setSemesterId(''); setMessage(''); setLoading(false); setRevision((value) => value + 1);
+  }
+  function cancelSemesters() {
+    abortSemesters();
+    semesterRequest.current++; setLoading(false); setMessage('已取消学期读取，可稍后重试。');
   }
   function signedIn(value: EduSession) { clear(); setSession(value); }
   function setMock(value: boolean) {
@@ -42,18 +51,19 @@ export function EduProvider({ children, initialClient, initialMock = useMockClie
     if (value) setSession({ accountId: 'demo-student', displayName: '演示同学' });
   }
   const refreshSemesters = useCallback(async () => {
-    if (!session) return;
+    if (!session || activeSemester.current) return;
     const current = generation.current, request = ++semesterRequest.current;
+    const controller = new AbortController(); activeSemester.current = controller;
     setLoading(true); setMessage('');
     try {
-      const values = await client.getSemesters();
+      const values = await client.getSemesters(controller.signal);
       if (current !== generation.current || request !== semesterRequest.current) return;
       setSemesters(values);
       setSemesterId((previous) => values.some((s) => s.id === previous) ? previous : (values.find((s) => s.current) ?? values[0])?.id ?? '');
     } catch (error) {
       if (current === generation.current && request === semesterRequest.current) setMessage(eduMessage(error));
     } finally {
-      if (current === generation.current && request === semesterRequest.current) setLoading(false);
+      if (current === generation.current && request === semesterRequest.current) { activeSemester.current = undefined; setLoading(false); }
     }
   }, [client, session]);
   useEffect(() => {
@@ -61,9 +71,9 @@ export function EduProvider({ children, initialClient, initialMock = useMockClie
     void Promise.resolve().then(() => { if (active) void refreshSemesters(); });
     return () => { active = false; };
   }, [refreshSemesters]);
-  useEffect(() => () => { generation.current++; void client.logout().catch(() => {}); }, [client]);
+  useEffect(() => () => { generation.current++; abortSemesters(); void client.logout().catch(() => {}); }, [client, abortSemesters]);
   return <Context.Provider value={{ client, isMock, session, semesters, semesterId, loading, message, revision,
-    signedIn, clear, setMock, setSemesterId, refreshSemesters }}>{children}</Context.Provider>;
+    signedIn, clear, setMock, setSemesterId, refreshSemesters, cancelSemesters }}>{children}</Context.Provider>;
 }
 export function useEdu(): EduState {
   const state = useContext(Context);

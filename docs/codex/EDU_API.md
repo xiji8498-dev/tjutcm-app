@@ -1,5 +1,7 @@
 # 阶段 5：真实教务接口与解析
 
+后续启动/性能修复：Mac 日常使用 `npm run ios:preview`，需要开发者开关时使用 `npm run ios`。无校园网仍可打开页面，单次 HTTP 截止时间为 8 秒，查询可取消，列表按需渲染。完整操作与验证见 `PERFORMANCE.md`；下文为阶段 5 的协议依据和验收记录。
+
 ## 方案与证据
 
 采用方案 A：Expo SDK 58 的 `expo/fetch` 直接 HTTP 请求，沿用手动 Cookie、重定向、人工验证码与纯 TypeScript 密码编码，HTML 使用已有纯 JavaScript `htmlparser2`。不新增原生模块，兼容 Expo Go。用户已在模拟器人工验证登录成功；录制中数据直接包含在 HTML，无需执行页面脚本或 WebView。没有遇到需要方案 B 的反爬验证。

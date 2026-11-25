@@ -30,8 +30,8 @@ export class RealEduClient extends JiaowuEduClient {
 
   override async logout(): Promise<void> { this.semesters = []; await super.logout(); }
 
-  override async getSemesters(): Promise<Semester[]> {
-    const values = await this.readAuthenticated(async (http, signal) => parseSemesters(await get(http, signal, EDU_PATHS.timetable)));
+  override async getSemesters(signal?: AbortSignal): Promise<Semester[]> {
+    const values = await this.readAuthenticated(async (http, signal) => parseSemesters(await get(http, signal, EDU_PATHS.timetable)), signal);
     this.semesters = values;
     return values.map((value) => ({ ...value }));
   }
@@ -40,7 +40,7 @@ export class RealEduClient extends JiaowuEduClient {
     if (!value) throw new EduDataError('semester');
     return value;
   }
-  override async getTimetable(semesterId: string) {
+  override async getTimetable(semesterId: string, signal?: AbortSignal) {
     return this.readAuthenticated(async (http, signal) => {
       const semester = this.semester(semesterId);
       let page = await get(http, signal, EDU_PATHS.timetable);
@@ -49,20 +49,20 @@ export class RealEduClient extends JiaowuEduClient {
       }
       if (selectedSemester(page) !== semesterId || !timetableShowsAllWeeks(page)) throw new EduDataError('semester');
       return parseTimetable(page, semesterId);
-    });
+    }, signal);
   }
-  override async getExams(semesterId: string) {
+  override async getExams(semesterId: string, signal?: AbortSignal) {
     return this.readAuthenticated(async (http, signal) => {
       const semester = this.semester(semesterId);
       const query = examQuery(await get(http, signal, EDU_PATHS.examQuery), semester);
       return parseExams(await post(http, signal, EDU_PATHS.exams, query), semesterId);
-    });
+    }, signal);
   }
-  override async getGrades(semesterId: string) {
+  override async getGrades(semesterId: string, signal?: AbortSignal) {
     return this.readAuthenticated(async (http, signal) => {
       const semester = this.semester(semesterId);
       const query = gradeQuery(await get(http, signal, EDU_PATHS.gradeQuery), semester);
       return parseGrades(await post(http, signal, EDU_PATHS.grades, query), semester);
-    });
+    }, signal);
   }
 }

@@ -33,7 +33,8 @@
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
-    "ios": "expo start --ios",
+    "ios": "EXPO_OFFLINE=1 expo start --ios --localhost --go",
+    "ios:preview": "EXPO_OFFLINE=1 EXPO_NO_DEV_MENU=1 expo start --ios --localhost --go --no-dev --minify",
     "web": "expo start --web",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",

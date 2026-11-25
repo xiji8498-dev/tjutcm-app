@@ -4,8 +4,8 @@ import type { Course, Credentials, EduSession, Exam, Grade, LoginAnswer, Semeste
 export interface EduClient {
   login(credentials: Credentials, answer?: LoginAnswer): Promise<EduSession>;
   logout(): Promise<void>;
-  getSemesters(): Promise<Semester[]>;
-  getTimetable(semesterId: string): Promise<Course[]>;
-  getExams(semesterId: string): Promise<Exam[]>;
-  getGrades(semesterId: string): Promise<Grade[]>;
+  getSemesters(signal?: AbortSignal): Promise<Semester[]>;
+  getTimetable(semesterId: string, signal?: AbortSignal): Promise<Course[]>;
+  getExams(semesterId: string, signal?: AbortSignal): Promise<Exam[]>;
+  getGrades(semesterId: string, signal?: AbortSignal): Promise<Grade[]>;
 }

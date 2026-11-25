@@ -68,3 +68,52 @@ it('学期读取失败显示固定网络提示，可重试', async () => {
   await fireEvent.press(screen.getByRole('button', { name: '刷新学期' }));
   expect(await screen.findByRole('button', { name: `选择学期：${TERM.name}` })).toBeTruthy();
 });
+
+it('学期请求挂起时仍可取消，重复刷新只保留一次请求', async () => {
+  const client = new RealEduClient();
+  let receivedSignal: AbortSignal | undefined;
+  const semesters = jest.spyOn(client, 'getSemesters').mockImplementation((signal) => {
+    receivedSignal = signal; return new Promise(() => {});
+  });
+  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
+  await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
+  const cancel = await screen.findByRole('button', { name: '取消学期读取' });
+  await fireEvent.press(screen.getByRole('button', { name: '刷新学期' }));
+  expect(semesters).toHaveBeenCalledTimes(1);
+  await fireEvent.press(cancel);
+  expect(receivedSignal?.aborted).toBe(true);
+  expect(screen.getByRole('button', { name: '刷新学期' })).not.toBeDisabled();
+});
+
+it('取消数据读取会传到客户端，晚到结果不覆盖保留数据', async () => {
+  const client = new RealEduClient();
+  jest.spyOn(client, 'getSemesters').mockResolvedValue([TERM]);
+  let receivedSignal: AbortSignal | undefined, finish!: (exams: Exam[]) => void;
+  jest.spyOn(client, 'getExams').mockImplementation((_term, signal) => {
+    receivedSignal = signal; return new Promise((resolve) => { finish = resolve; });
+  });
+  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="exams" /></EduProvider>);
+  await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
+  await screen.findByRole('button', { name: `选择学期：${TERM.name}` });
+  await fireEvent.press(screen.getByRole('button', { name: '读取考试' }));
+  await fireEvent.press(screen.getByRole('button', { name: '取消读取' }));
+  expect(receivedSignal?.aborted).toBe(true);
+  expect(screen.getByRole('button', { name: '读取考试' })).not.toBeDisabled();
+  await act(async () => finish([{ id: 'late', semesterId: TERM.id, courseName: '取消后的考试', date: null, startTime: null, endTime: null, location: '', seat: null }]));
+  expect(screen.queryByText('取消后的考试')).toBeNull();
+});
+
+it('大量成绩只挂载可见窗口，避免一次创建整学期全部卡片', async () => {
+  const client = new RealEduClient();
+  jest.spyOn(client, 'getSemesters').mockResolvedValue([TERM]);
+  jest.spyOn(client, 'getGrades').mockResolvedValue(Array.from({ length: 500 }, (_, index) => ({
+    id: `grade-${index}`, semesterId: TERM.id, courseName: `合成成绩${index}`, credits: 1, score: 80, gradePoint: 3,
+  })));
+  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
+  await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
+  await screen.findByRole('button', { name: `选择学期：${TERM.name}` });
+  await fireEvent.press(screen.getByRole('button', { name: '读取成绩' }));
+  expect(await screen.findByText('合成成绩0')).toBeTruthy();
+  expect(screen.getAllByText(/^合成成绩\d+$/).length).toBeLessThan(30);
+  expect(screen.queryByText('合成成绩499')).toBeNull();
+});

@@ -23,10 +23,13 @@ export class JiaowuEduClient implements EduClient {
   private readonly readers = new Set<AbortController>();
 
   /** 数据查询与登录共享同一内存 Cookie；注销使所有在途结果作废。 */
-  protected async readAuthenticated<T>(read: (http: SessionHttp, signal: AbortSignal) => Promise<T>): Promise<T> {
+  protected async readAuthenticated<T>(read: (http: SessionHttp, signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T> {
+    if (signal?.aborted) throw new EduDataError('cancelled');
     const http = this.authenticatedHttp;
     if (!http) throw new EduDataError('not-authenticated');
     const controller = new AbortController();
+    const cancel = () => controller.abort();
+    signal?.addEventListener('abort', cancel, { once: true });
     this.readers.add(controller);
     try {
       const value = await read(http, controller.signal);
@@ -36,7 +39,7 @@ export class JiaowuEduClient implements EduClient {
       if (controller.signal.aborted || this.authenticatedHttp !== http) throw new EduDataError('cancelled');
       if (error instanceof EduDataError && error.code === 'expired') await this.logout();
       throw error instanceof AuthError || error instanceof EduDataError ? error : new EduDataError('schema');
-    } finally { this.readers.delete(controller); }
+    } finally { this.readers.delete(controller); signal?.removeEventListener('abort', cancel); }
   }
 
   constructor(private readonly transport: HttpTransport = new ExpoHttpTransport()) {}

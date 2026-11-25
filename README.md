@@ -8,7 +8,7 @@ npm install
 ```
 
 - iPhone：安装/更新 App Store 的 Expo Go，运行 `npx expo start --tunnel ngrok`，用相机扫描终端二维码。如果首次提示安装 `@expo/ngrok`，按提示确认。
-- Mac 的 iOS 模拟器：运行 `npx expo start`，然后按 `i`；也可以运行 `npm run ios`。
+- Mac 日常模拟预览：运行 `npm run ios:preview`（本机连接、跳过 Expo CLI 联网、生产 JavaScript）。需要开发调试和演示开关时运行 `npm run ios`。切换前先在原终端按 Control+C，启动后保持终端开启。
 - 验证：`npm test`、`npx tsc --noEmit`、`npm run lint`。
 - 最后真机安装：配置 Xcode 的 Apple ID 签名、连接并信任 iPhone、开启开发者模式后，运行 `npx expo run:ios --device --configuration Release`。
 
@@ -16,7 +16,7 @@ npm install
 
 登录时，设备本身需要接入校园网或学校 VPN。在“我的”填写学号、密码，获取并填写验证码后登录；密码不在本机保存。协议证据、单域 HTTP 配置与验证限制见 [真实登录说明](docs/codex/JIAOWU_LOGIN.md)。
 
-登录后，在课表、考试、成绩页选择学期，再点“读取课表 / 读取考试 / 读取成绩”。数据只留在本次内存，刷新应用需要重新登录。方案 A、请求字段、解析规则、测试边界和校园网操作步骤见 [阶段 5 接口说明](docs/codex/EDU_API.md)。Mac 模拟器可直接运行 `npm run ios -- --localhost --go`，不需要 Expo 账号或 ngrok。
+登录后，在课表、考试、成绩页选择学期，再点“读取课表 / 读取考试 / 读取成绩”。数据只留在本次内存，刷新应用需要重新登录。方案 A、请求字段、解析规则、测试边界和校园网操作步骤见 [阶段 5 接口说明](docs/codex/EDU_API.md)。没有校园网也能打开应用、切换页面；获取验证码和读取教务才需要校园网/VPN。请求可取消，单次 HTTP 最多等待 8 秒。启动和卡顿排查见 [性能说明](docs/codex/PERFORMANCE.md)。
 
 ## 以下为历史 Swift 工程说明
 

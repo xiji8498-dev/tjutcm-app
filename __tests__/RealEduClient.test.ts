@@ -102,3 +102,18 @@ it('注销取消在途数据请求，晚到结果不返回到另一个账号', a
   await client.logout(); done(response(last, capture('exams.html')));
   await expect(pending).rejects.toMatchObject({ code: 'cancelled' }); expect(last.signal.aborted).toBe(true);
 });
+
+it('页面的取消信号会传到请求，并且不会清除仍有效的登录', async () => {
+  let done!: (reply: HttpReply) => void;
+  const { client, calls } = fixture((request) => request.url.endsWith(EDU_PATHS.exams)
+    ? new Promise((resolve) => { done = resolve; }) : undefined);
+  await signIn(client); await client.getSemesters();
+  const controller = new AbortController();
+  const pending = client.getExams(TERM.id, controller.signal);
+  for (let i = 0; !done && i < 20; i++) await Promise.resolve();
+  const last = calls.at(-1)!; controller.abort();
+  expect(last.signal.aborted).toBe(true);
+  done(response(last, capture('exams.html')));
+  await expect(pending).rejects.toMatchObject({ code: 'cancelled' });
+  await expect(client.getSemesters()).resolves.toHaveLength(2);
+});

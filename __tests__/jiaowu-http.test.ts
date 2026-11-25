@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import { fetch as nativeFetch } from 'expo/fetch';
-import { ExpoHttpTransport, SessionHttp, type HttpRequest, type HttpReply, type HttpTransport } from '@/clients/jiaowu/http';
+import { ExpoHttpTransport, HTTP_TIMEOUT_MS, SessionHttp, type HttpRequest, type HttpReply, type HttpTransport } from '@/clients/jiaowu/http';
 import { JIAOWU_BASE } from '@/clients/jiaowu/protocol';
 
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
@@ -17,7 +17,7 @@ function nativeReply(extra: Record<string, unknown> = {}) {
   } as unknown as Awaited<ReturnType<typeof nativeFetch>>;
 }
 
-afterEach(() => { jest.restoreAllMocks(); fetchMock.mockReset(); });
+afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks(); fetchMock.mockReset(); });
 
 describe('Expo 原生 HTTP 适配', () => {
   it('显式禁用系统 Cookie 和自动跳转，只传本实例的 Cookie', async () => {
@@ -55,6 +55,28 @@ describe('Expo 原生 HTTP 适配', () => {
     controller.abort();
     await expect(new ExpoHttpTransport(fetchMock).request(request(controller.signal))).rejects.toMatchObject({ code: 'cancelled' });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each(['fetch', 'body'])('底层 %s 永不返回且忽略 abort，也会在截止时间结束等待', async (stage) => {
+    jest.useFakeTimers();
+    if (stage === 'fetch') fetchMock.mockImplementationOnce(() => new Promise(() => {}));
+    else fetchMock.mockResolvedValueOnce(nativeReply({ arrayBuffer: () => new Promise(() => {}) }));
+    const pending = new ExpoHttpTransport(fetchMock).request(request());
+    const checked = expect(pending).rejects.toMatchObject({ code: 'network' });
+    await jest.advanceTimersByTimeAsync(HTTP_TIMEOUT_MS);
+    await checked;
+    expect(fetchMock.mock.calls[0][1]?.signal?.aborted).toBe(true);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('取消立即结束等待，不依赖底层 fetch 响应，并清除超时定时器', async () => {
+    jest.useFakeTimers();
+    fetchMock.mockImplementationOnce(() => new Promise(() => {}));
+    const controller = new AbortController();
+    const pending = new ExpoHttpTransport(fetchMock).request(request(controller.signal));
+    const checked = expect(pending).rejects.toMatchObject({ code: 'cancelled' });
+    controller.abort(); await checked;
+    expect(jest.getTimerCount()).toBe(0);
   });
 });
 

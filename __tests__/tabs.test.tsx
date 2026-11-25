@@ -6,10 +6,12 @@ import TimetableScreen from '@/app/(tabs)/index';
 import ExamsScreen from '@/app/(tabs)/exams';
 import GradesScreen from '@/app/(tabs)/grades';
 import ProfileScreen from '@/app/(tabs)/profile';
+import { ExpoHttpTransport } from '@/clients/jiaowu/http';
 
 jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
 
 it('四个标签共享真实模式，未登录不发数据请求且保留人工验证码入口', async () => {
+  const requests = jest.spyOn(ExpoHttpTransport.prototype, 'request').mockRejectedValue(new Error('离线测试禁止联网'));
   await renderRouter({
     '(tabs)/_layout': TabLayout,
     '(tabs)/index': TimetableScreen,
@@ -33,4 +35,6 @@ it('四个标签共享真实模式，未登录不发数据请求且保留人工�
       expect(screen.getByLabelText('密码')).toBeTruthy();
     } else expect(screen.getByText('真实教务 · 数据仅保留在本次应用内存')).toBeTruthy();
   }
+  expect(requests).not.toHaveBeenCalled();
+  requests.mockRestore();
 });

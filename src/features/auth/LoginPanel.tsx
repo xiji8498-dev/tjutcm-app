@@ -148,6 +148,9 @@ export function LoginPanel({ client: providedClient, onSignedIn, onCleared, sign
                 {phase === 'submitting' ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>登录</Text>}
               </Pressable>
               <Text style={styles.note}>登录失败后请重新获取验证码，不会自动重试密码。</Text>
+              {pending ? <Pressable accessibilityRole="button" accessibilityLabel="取消本次登录" onPress={() => { void clearLogin(); }} style={styles.secondary}>
+                <Text style={styles.link}>取消本次登录</Text>
+              </Pressable> : null}
             </>
           )}
           {footer}

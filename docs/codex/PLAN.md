@@ -151,3 +151,7 @@ Jest 只替换原生安全区域和图标渲染，保留真实 Expo Router 底�
 方案 A：新增 `src/clients/RealEduClient.ts`，复用已验证登录；`jiaowu/academic.ts` 处理学期、查询表单、课表/考试/成绩 HTML，`EduDataError.ts` 隔离原始错误。新增 `src/config.ts`（默认 useMockClient=false）及 `src/features/edu/EduProvider.tsx`、`AcademicScreen.tsx`，四页共享内存登录和所选学期。开发者开关切换时清空旧登录和结果。没有新增依赖；复用 Expo fetch、htmlparser2 和纯 JS 中文解码。
 
 领域类型支持未知校历、待定考试和文字成绩/空绩点，避免虚构日期或把“通过”换算为数字。测试样本为录制 DOM 节选，登录秘密和缺失的查询元数据使用合成值。风险集中在学校页面改版、学期切换 POST 的现场兼容性、网络与会话过期；具体请求证据、解析约束、验收步骤及测试结果见 `EDU_API.md`。本阶段仍不实现磁盘缓存、后台同步或保存密码；Mac、Expo Go/模拟器、Xcode 免费签名真机的工作流保持一致。
+
+## 启动与卡顿修复
+
+用户反馈项目加载慢和界面卡顿后，新增本机离线启动及生产 JavaScript 预览命令；数据页改为 FlatList 和 memo 卡片，GBK 映射表移到 `src/clients/jiaowu/legacyText.ts` 按需初始化。`EduClient` 和 `RealEduClient` 的数据方法支持可选取消信号，`JiaowuEduClient` 把信号传到会话，`http.ts` 增加 8 秒硬截止时间。学期刷新去重，登录准备、学期和数据读取提供取消入口。无新依赖，未改动全局网络设置，也未新增凭据或数据持久化。92 项测试、类型检查、lint 和 iOS 导出通过；详细证据、模拟器验证范围和使用方法见 `PERFORMANCE.md`。

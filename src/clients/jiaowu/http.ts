@@ -1,7 +1,4 @@
 import { Platform } from 'react-native';
-import { TextDecoder as LegacyTextDecoder } from '@kayahr/text-encoding/no-encodings';
-import '@kayahr/text-encoding/encodings/gbk';
-import '@kayahr/text-encoding/encodings/gb18030';
 import { AuthError } from './AuthError';
 import { schoolUrl } from './protocol';
 
@@ -27,6 +24,7 @@ export interface HttpTransport {
 }
 
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+export const HTTP_TIMEOUT_MS = 8000;
 
 /** SDK 58 expo/fetch：禁用系统 Cookie 处理，手动控制跳转，原始异常不离开此层。 */
 export class ExpoHttpTransport implements HttpTransport {
@@ -36,31 +34,44 @@ export class ExpoHttpTransport implements HttpTransport {
     if (Platform.OS === 'web') throw new AuthError('unsupported');
     if (request.signal.aborted) throw new AuthError('cancelled');
     const controller = new AbortController();
-    const cancel = () => controller.abort();
+    let rejectStopped!: (error: AuthError) => void;
+    const stopped = new Promise<never>((_, reject) => { rejectStopped = reject; });
+    const cancel = () => {
+      controller.abort();
+      rejectStopped(new AuthError(request.signal.aborted ? 'cancelled' : 'network'));
+    };
     request.signal.addEventListener('abort', cancel, { once: true });
-    const timer = setTimeout(cancel, 15000);
+    const timer = setTimeout(cancel, HTTP_TIMEOUT_MS);
+    const checkCancelled = () => { if (controller.signal.aborted) throw new AuthError(request.signal.aborted ? 'cancelled' : 'network'); };
     try {
-      const fetch = this.fetcher ?? (await import('expo/fetch')).fetch;
-      const response = await fetch(request.url, {
-        method: request.method,
-        headers: request.headers,
-        body: request.body,
-        signal: controller.signal,
-        credentials: 'omit',
-        redirect: 'manual',
-      });
-      if (response.redirected || new URL(response.url || request.url).href !== new URL(request.url).href) throw new AuthError('protocol', 'redirect');
-      if (Number(response.headers.get('content-length') || 0) > MAX_RESPONSE_BYTES) throw new AuthError('protocol');
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes.length > MAX_RESPONSE_BYTES) throw new AuthError('protocol');
-      const headers = response.headers as Headers & { getSetCookie?: () => string[] };
-      const setCookies = typeof headers.getSetCookie === 'function' ? headers.getSetCookie() : [headers.get('set-cookie') || ''];
-      return {
-        status: response.status, url: response.url || request.url,
-        contentType: headers.get('content-type') || '',
-        location: headers.get('location') || undefined,
-        setCookies, bytes,
+      const operation = async (): Promise<HttpReply> => {
+        const fetch = this.fetcher ?? (await import('expo/fetch')).fetch;
+        checkCancelled();
+        const response = await fetch(request.url, {
+          method: request.method,
+          headers: request.headers,
+          body: request.body,
+          signal: controller.signal,
+          credentials: 'omit',
+          redirect: 'manual',
+        });
+        checkCancelled();
+        if (response.redirected || new URL(response.url || request.url).href !== new URL(request.url).href) throw new AuthError('protocol', 'redirect');
+        if (Number(response.headers.get('content-length') || 0) > MAX_RESPONSE_BYTES) throw new AuthError('protocol');
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        checkCancelled();
+        if (bytes.length > MAX_RESPONSE_BYTES) throw new AuthError('protocol');
+        const headers = response.headers as Headers & { getSetCookie?: () => string[] };
+        const setCookies = typeof headers.getSetCookie === 'function' ? headers.getSetCookie() : [headers.get('set-cookie') || ''];
+        return {
+          status: response.status, url: response.url || request.url,
+          contentType: headers.get('content-type') || '',
+          location: headers.get('location') || undefined,
+          setCookies, bytes,
+        };
       };
+      // DNS、下载正文或底层 fetch 忽略 abort 时，调用方也不会无限等待。
+      return await Promise.race([operation(), stopped]);
     } catch (error) {
       if (request.signal.aborted) throw new AuthError('cancelled');
       if (error instanceof AuthError) throw error;
@@ -174,7 +185,10 @@ export function replyText(reply: HttpReply): string {
     const charset = (headerCharset ?? metaCharset ?? 'utf-8').toLowerCase();
     if (['gbk', 'gb2312', 'gb_2312-80', 'x-gbk', 'gb18030'].includes(charset)) {
       // Hermes 的 TextDecoder 仅支持 UTF-8，不能依赖 Mac/Node 的 GBK 支持。
-      return new LegacyTextDecoder(charset, { fatal: true }).decode(reply.bytes);
+      // 字符映射表延迟到首次 GBK 响应再初始化，离线首屏不加载它。
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { decodeLegacyText } = require('./legacyText') as typeof import('./legacyText');
+      return decodeLegacyText(reply.bytes, charset);
     }
     if (!['utf-8', 'utf8', 'us-ascii', 'ascii'].includes(charset)) throw new AuthError('protocol', 'text');
     return new TextDecoder('utf-8', { fatal: true }).decode(reply.bytes);
