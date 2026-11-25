@@ -271,3 +271,13 @@ npx expo start -c
 5. 按学校真实作息核对并修改 `src/config/periodTimes.ts`，不要把当前配置示例当成学校钟点。
 
 本阶段提交信息：`阶段5.2：课表周视图`。原有 `login_capture` 暂存文件保持不变，本阶段仅提交提取出的无个人信息周次节选。完成提交与 PR 后停止，等待下一条消息。
+
+## 阶段 5.3：扩展登录录制工具
+
+日期：2026-11-25。在 `tools/login-recorder/` 中扩展三种交互式录制模式，供用户分别在校园网/VPN 和家庭公网环境下采集真实页面与接口样本，不改动主应用运行时依赖。
+
+- 新增 `tools/login-recorder/src/modes.mjs`，支持启动时选择三种模式：**教务补充**（`jiaowu_extra`，打开 `http://jiaowu.tjutcm.edu.cn/jsxsd/`）、**图书馆预约**（`library`，打开 `http://yuyue.tjutcm.edu.cn/`）、**学习通**（`chaoxing`，打开 `https://passport2.chaoxing.com/`，覆盖 `chaoxing.com` 及其所有子域名）。
+- 沿用阶段 4 脱敏规则，将手机号（原文、`+86`、中间打码、URL 编码、Unicode、HTML 实体、Base64）统一替换为 `<手机号>`，并显式保留图书馆预约请求与记录中的座位号及阅览室名称。
+- 保存学习通登录页引用的全部外部与内嵌 JS（含结束前对未命中响应流的 `<script src>` 补抓，并在 `SUMMARY.md` 单独列出登录关联脚本），保留加密函数结构以便核实真实密码加密方式。
+- 结果分别保存到 `docs/codex/login_capture/jiaowu_extra/`、`library/`、`chaoxing/`，每个目录采用临时目录写入后原子替换并各生成一份 `SUMMARY.md`。
+- 新增 `tools/login-recorder/test/modes.test.mjs`（共 19 项录制工具测试全部通过），更新 `tools/login-recorder/README.md` 操作步骤与密码/手机号 `grep` 检查命令。提交说明：`阶段5.3：录制工具扩展`。

@@ -5,23 +5,61 @@ import { simple } from 'acorn-walk';
 export const HIDDEN = '<已隐藏>';
 export const STUDENT = '<学号>';
 export const NAME = '<姓名>';
+export const PHONE = '<手机号>';
 
-export function isSchoolUrl(value) {
+export function isAllowedDomainUrl(value, domains = ['tjutcm.edu.cn']) {
   try {
     const url = new URL(value);
-    return ['http:', 'https:'].includes(url.protocol)
-      && (url.hostname === 'tjutcm.edu.cn' || url.hostname.endsWith('.tjutcm.edu.cn'));
+    if (!['http:', 'https:'].includes(url.protocol)) return false;
+    const host = url.hostname.toLowerCase();
+    return domains.some((domain) => {
+      const target = String(domain).toLowerCase();
+      return host === target || host.endsWith(`.${target}`);
+    });
   } catch {
     return false;
   }
 }
 
+export function isSchoolUrl(value) {
+  return isAllowedDomainUrl(value, ['tjutcm.edu.cn']);
+}
+
+export function isChaoxingUrl(value) {
+  return isAllowedDomainUrl(value, ['chaoxing.com']);
+}
+
+export function isMobilePhone(value) {
+  const raw = String(value ?? '').trim();
+  return /^(?:\+?86[-\s]?)?1[3-9]\d(?:[-\s]?\d{4}){2}$/.test(raw)
+    || /^1[3-9]\d\*{4}\d{4}$/.test(raw);
+}
+
+function extractElevenDigitMobile(value) {
+  const raw = String(value ?? '').trim();
+  if (!isMobilePhone(raw) || raw.includes('*')) return null;
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length === 11 && /^1[3-9]\d{9}$/.test(digits)) return digits;
+  if (digits.length === 13 && digits.startsWith('86') && /^1[3-9]\d{9}$/.test(digits.slice(2))) return digits.slice(2);
+  return null;
+}
+
+const normalizeKey = (key) => String(key ?? '').toLowerCase().replace(/[-_.\s]/g, '');
+
+/** 图书馆选座/预约记录里的座位号、阅览室名称允许保留，不作为未知秘密屏蔽。 */
+export function isPreservedSeatKey(key) {
+  const normalized = normalizeKey(key);
+  return /^(seat|seatno|seatnum|seatnumber|seatname|seatcode|seatlabel|seatinfo|devname|roomname|spacename|areaname|floorname|buildname|座位|座位号|座位名称|座位编号|阅览室)$/.test(normalized);
+}
+
 const keyKind = (key) => {
-  const normalized = String(key).toLowerCase().replace(/[-_.\s]/g, '');
-  if (/^(xh|studentid|studentno|stuid|stuno|学号)$/.test(normalized)) return STUDENT;
-  if (/^(xm|realname|studentname|姓名)$/.test(normalized)) return NAME;
+  if (isPreservedSeatKey(key)) return null;
+  const normalized = normalizeKey(key);
+  if (/^(xh|studentid|studentno|stuid|stuno|studentcode|usernumber|学号)$/.test(normalized)) return STUDENT;
+  if (/^(xm|realname|studentname|truename|姓名)$/.test(normalized)) return NAME;
+  if (/^(phone|mobile|tel|telephone|cellphone|phonenum|phonenumber|mobilenum|mobilenumber|userphone|bindphone|sjh|sjhm|lxdh|手机号|手机|手机号码|联系电话)$/.test(normalized)) return PHONE;
   if (/pass(word|wd|code)?|pwd|mima|secret|token|ticket|session|authorization|credential|csrf|xsrf|nonce|captcha|verifycode|validatecode|vcode|checkcode|randomcode|authcode|imagecode|execution|密码|口令|验证码|令牌|会话/i.test(normalized)
-    || /^(mm|yzm|code|lt|sid|auth|authorization|cookie|setcookie|username|account|useraccount)$/.test(normalized)) return HIDDEN;
+    || /^(mm|yzm|code|lt|sid|auth|authorization|cookie|setcookie|username|uname|account|useraccount)$/.test(normalized)) return HIDDEN;
   return null;
 };
 
@@ -71,19 +109,53 @@ function variants(value) {
   ])].filter(Boolean);
 }
 
+function redactPhonePatterns(value) {
+  return String(value)
+    .replace(/((?:phone|mobile|tel|手机号|手机号码|联系电话)\s*[:=：]\s*)(["']?)(?:\+?86[-\s]?)?1[3-9][\d*\s-]{9,13}\2/gi, `$1${PHONE}`)
+    .replace(/(?<![\dA-Za-z_])1[3-9]\d\*{4}\d{4}(?![\dA-Za-z_])/g, PHONE)
+    .replace(/(?<![\dA-Za-z_])(?:\+?86[-\s]?)?1[3-9]\d(?:-\d{4}-\d{4}|\s\d{4}\s\d{4}|\d{8})(?![\dA-Za-z_])/g, PHONE);
+}
+
 /** 所有原始身份和动态秘密仅存在此实例内存中，不序列化该实例。 */
 export class Redactor {
-  constructor({ studentId, name }) {
-    this.identities = [[String(studentId), STUDENT], [String(name), NAME]];
+  constructor({ studentId = '', name = '', phone = '' } = {}) {
+    this.identities = [];
     this.secrets = new Set();
     this.replacements = null;
+    if (studentId) this.addIdentity(studentId, STUDENT);
+    if (name) this.addIdentity(name, NAME);
+    if (phone) this.registerPhone(phone);
+  }
+
+  addIdentity(value, placeholder) {
+    const raw = String(value ?? '').trim();
+    if (!raw || [HIDDEN, STUDENT, NAME, PHONE].includes(raw)) return;
+    if (!this.identities.some(([item]) => item === raw)) {
+      this.identities.push([raw, placeholder]);
+      this.replacements = null;
+    }
+  }
+
+  registerPhone(value) {
+    const raw = String(value ?? '').trim();
+    if (!raw) return;
+    this.addIdentity(raw, PHONE);
+    const eleven = extractElevenDigitMobile(raw);
+    if (eleven) {
+      this.addIdentity(eleven, PHONE);
+      this.addIdentity(`${eleven.slice(0, 3)}****${eleven.slice(7)}`, PHONE);
+    }
   }
 
   remember(value) {
     if (typeof value !== 'string' && typeof value !== 'number') return;
     const text = String(value);
-    if (!text || [HIDDEN, STUDENT, NAME].includes(text)) return;
+    if (!text || [HIDDEN, STUDENT, NAME, PHONE].includes(text)) return;
     if (this.identities.some(([identity]) => identity === text)) return;
+    if (isMobilePhone(text)) {
+      this.registerPhone(text);
+      return;
+    }
     if (!this.secrets.has(text)) {
       this.secrets.add(text);
       this.replacements = null;
@@ -98,10 +170,10 @@ export class Redactor {
     let text = String(value);
     if (!this.replacements) {
       const replacements = [
-      ...this.identities.flatMap(([identity, placeholder]) => variants(identity).map((item) => [item, placeholder])),
-      ...[...this.secrets].flatMap((secret) => variants(secret).map((item) => [item, HIDDEN])),
+        ...this.identities.flatMap(([identity, placeholder]) => variants(identity).map((item) => [item, placeholder])),
+        ...[...this.secrets].flatMap((secret) => variants(secret).map((item) => [item, HIDDEN])),
       ].sort((a, b) => b[0].length - a[0].length);
-    // 一次扫描原文，避免较短秘密把已经写入的占位符再次破坏。
+      // 一次扫描原文，避免较短秘密把已经写入的占位符再次破坏。
       const mapping = new Map(replacements);
       const pattern = [...mapping.keys()].map((item) => item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
       this.replacements = { mapping, pattern: pattern ? new RegExp(pattern, 'g') : null };
@@ -113,7 +185,7 @@ export class Redactor {
 
   text(value, { assignments = true } = {}) {
     if (/^\s*[\[{]/.test(value)) return this.json(String(value));
-    let text = this.replaceKnown(value);
+    let text = redactPhonePatterns(this.replaceKnown(value));
     text = text
       .replace(/\bBearer\s+[A-Za-z0-9._~+/-]+=*/gi, `Bearer ${HIDDEN}`)
       .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, HIDDEN)
@@ -130,19 +202,23 @@ export class Redactor {
     try {
       const url = new URL(value);
       if (!['http:', 'https:'].includes(url.protocol)) return HIDDEN;
-      let path;
-      try { path = decodeURIComponent(url.pathname); } catch { path = url.pathname; }
-      path = this.replaceKnown(path)
+      let pathname;
+      try { pathname = decodeURIComponent(url.pathname); } catch { pathname = url.pathname; }
+      pathname = redactPhonePatterns(this.replaceKnown(pathname))
         .replace(/(;[^=/;]+)=([^/;]*)/g, `$1=${HIDDEN}`)
         .replace(/\b(?:[a-f0-9]{24,}|[A-Za-z0-9_-]{40,})\b/gi, HIDDEN)
         .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, HIDDEN);
-      const query = [...url.searchParams].map(([key, value]) => {
-        const known = this.replaceKnown(value);
-        const identity = [STUDENT, NAME].includes(known) ? known : [STUDENT, NAME].includes(keyKind(key)) ? keyKind(key) : HIDDEN;
-        return `${this.replaceKnown(key)}=${identity}`;
+      const query = [...url.searchParams].map(([key, item]) => {
+        const known = this.replaceKnown(item);
+        const kind = keyKind(key);
+        const identity = [STUDENT, NAME, PHONE].includes(known) ? known
+          : isMobilePhone(item) ? PHONE
+          : [STUDENT, NAME, PHONE].includes(kind) ? kind
+          : HIDDEN;
+        return `${redactPhonePatterns(this.replaceKnown(key))}=${identity}`;
       }).join('&');
       // username/password 和 fragment 均不输出；保留协议、主机、路径与参数名。
-      return `${url.protocol}//${url.host}${path}${query ? `?${query}` : ''}${url.hash ? `#${HIDDEN}` : ''}`;
+      return `${url.protocol}//${url.host}${pathname}${query ? `?${query}` : ''}${url.hash ? `#${HIDDEN}` : ''}`;
     } catch {
       return HIDDEN;
     }
@@ -151,13 +227,24 @@ export class Redactor {
   learnRequestBody(body, contentType = '') {
     if (!body) return [];
     const fields = new Set();
+    const learnFieldValue = (fieldKey, value) => {
+      if (isPreservedSeatKey(fieldKey)) {
+        if (isMobilePhone(value)) this.registerPhone(value);
+        return;
+      }
+      if (isMobilePhone(value)) {
+        this.registerPhone(value);
+        return;
+      }
+      if (keyKind(fieldKey) || String(value ?? '').length >= 8) this.remember(value);
+    };
     const visit = (value, path = '') => {
       if (value && typeof value === 'object') {
         for (const [key, child] of Object.entries(value)) visit(child, path ? `${path}.${key}` : key);
       } else {
         if (path) fields.add(path);
-        // 表单值没有导出用途，全部作为待屏蔽值学习，包含未知字段中的加密密码。
-        if (keyKind(path.split('.').at(-1)) || String(value ?? '').length >= 8) this.remember(value);
+        const leafKey = path.split('.').at(-1) || '';
+        learnFieldValue(leafKey, value);
       }
     };
     if (contentType.includes('json')) {
@@ -170,13 +257,13 @@ export class Redactor {
           if (!match) continue;
           fields.add(match[1]);
           const start = part.indexOf('\r\n\r\n');
-          if (start >= 0) this.remember(part.slice(start + 4).replace(/\r\n$/, ''));
+          if (start >= 0) learnFieldValue(match[1], part.slice(start + 4).replace(/\r\n$/, ''));
         }
       }
     } else if (contentType.includes('application/x-www-form-urlencoded')) {
       for (const [key, value] of new URLSearchParams(body)) {
         fields.add(key);
-        if (keyKind(key) || value.length >= 8) this.remember(value);
+        learnFieldValue(key, value);
       }
     } else {
       // 不猜测二进制或自定义编码，也不把原始请求体写进结果。
@@ -190,7 +277,11 @@ export class Redactor {
       const url = new URL(value);
       if (url.username) this.remember(decodeURIComponent(url.username));
       if (url.password) this.remember(decodeURIComponent(url.password));
-      for (const [key, item] of url.searchParams) if (keyKind(key) || item.length >= 8) this.remember(item);
+      for (const [key, item] of url.searchParams) {
+        if (isPreservedSeatKey(key)) continue;
+        if (isMobilePhone(item)) this.registerPhone(item);
+        else if (keyKind(key) || item.length >= 8) this.remember(item);
+      }
       for (const match of url.pathname.matchAll(/;[^=/;]+=([^/;]+)/g)) this.remember(match[1]);
     } catch { /* 无法解析的 URL 输出为占位符。 */ }
   }
@@ -212,6 +303,7 @@ export class Redactor {
     if (/^\s*[\[{]/.test(value)) {
       try { this.discoverJson(JSON.parse(value), depth + 1); } catch { /* 无法解析时由导出函数隐藏。 */ }
     }
+    for (const match of value.matchAll(/(?<![\dA-Za-z_])(?:\+?86[-\s]?)?1[3-9]\d(?:-\d{4}-\d{4}|\s\d{4}\s\d{4}|\d{8})(?![\dA-Za-z_])/g)) this.registerPhone(match[0]);
     for (const match of value.matchAll(/https?:\/\/[^\s"'<>]+/gi)) this.learnUrl(match[0]);
     for (const match of value.matchAll(/(?:password|passwd|pwd|token|ticket|captcha|验证码|密码|口令)\s*[:=：]\s*["']?([^\s"'<>&;,]+)/gi)) this.remember(match[1]);
     for (const match of value.matchAll(/\bBearer\s+([A-Za-z0-9._~+/-]+=*)/gi)) this.remember(match[1]);
@@ -223,9 +315,16 @@ export class Redactor {
       this.discoverText(value, depth + 1);
       return;
     }
+    if (typeof value === 'number' && isMobilePhone(String(value))) {
+      this.registerPhone(String(value));
+      return;
+    }
     if (!value || typeof value !== 'object') return;
     for (const [key, child] of Object.entries(value)) {
-      if (keyKind(key)) {
+      const kind = keyKind(key);
+      if (kind === PHONE) {
+        if (typeof child === 'string' || typeof child === 'number') this.registerPhone(String(child));
+      } else if (kind) {
         const collect = (item) => {
           if (item && typeof item === 'object') Object.values(item).forEach(collect);
           else this.remember(item);
@@ -243,13 +342,25 @@ export class Redactor {
       const scrub = (value, depth = 0) => {
         if (depth > 100) throw new Error('JSON nesting limit');
         if (typeof value === 'string') return this.text(value);
-        if (typeof value === 'number' && this.identities.some(([identity]) => identity === String(value))) return STUDENT;
-        if (typeof value === 'number' && this.secrets.has(String(value))) return HIDDEN;
+        if (typeof value === 'number') {
+          const matchedIdentity = this.identities.find(([identity]) => identity === String(value));
+          if (matchedIdentity) return matchedIdentity[1];
+          if (isMobilePhone(String(value))) return PHONE;
+          if (this.secrets.has(String(value))) return HIDDEN;
+          return value;
+        }
         if (Array.isArray(value)) return value.map((item) => scrub(item, depth + 1));
         if (value && typeof value === 'object') {
-          return Object.fromEntries(Object.entries(value).map(([key, child]) => [
-            this.replaceKnown(key), keyKind(key) || scrub(child, depth + 1),
-          ]));
+          return Object.fromEntries(Object.entries(value).map(([key, child]) => {
+            const cleanKey = redactPhonePatterns(this.replaceKnown(key));
+            if (isPreservedSeatKey(key)) return [cleanKey, scrub(child, depth + 1)];
+            const childStr = typeof child === 'string' || typeof child === 'number' ? String(child) : '';
+            if (childStr && (isMobilePhone(childStr) || this.replaceKnown(childStr) === PHONE)) {
+              return [cleanKey, PHONE];
+            }
+            const kind = keyKind(key);
+            return [cleanKey, kind || scrub(child, depth + 1)];
+          }));
         }
         return value;
       };
@@ -287,7 +398,12 @@ export class Redactor {
     const ast = this.discoverJavaScript(source);
     if (!ast) return `// JavaScript 无法安全解析，原文未保存。\n// ${HIDDEN}\n`;
     const ranges = [];
-    const hide = (node, kind) => { if (isDataExpression(node)) ranges.push([node.start, node.end, JSON.stringify(kind)]); };
+    const resolveKind = (kind, node) => {
+      if (kind !== HIDDEN || node?.type !== 'Literal') return kind;
+      const val = String(node.value ?? '');
+      return isMobilePhone(val) || this.replaceKnown(val) === PHONE ? PHONE : kind;
+    };
+    const hide = (node, kind) => { if (isDataExpression(node)) ranges.push([node.start, node.end, JSON.stringify(resolveKind(kind, node))]); };
     simple(ast, {
       VariableDeclarator: (node) => { const kind = keyKind(memberName(node.id)); if (kind) hide(node.init, kind); },
       AssignmentExpression: (node) => { const kind = keyKind(memberName(node.left)); if (kind) hide(node.right, kind); },
@@ -296,6 +412,10 @@ export class Redactor {
       AssignmentPattern: (node) => { const kind = keyKind(memberName(node.left)); if (kind) hide(node.right, kind); },
       CallExpression: (node) => { const entry = sensitiveCall(node); if (entry) hide(entry.value, entry.kind); },
       Literal: (node) => {
+        if (typeof node.value === 'number' && isMobilePhone(String(node.value))) {
+          ranges.push([node.start, node.end, JSON.stringify(PHONE)]);
+          return;
+        }
         if (typeof node.value !== 'string') return;
         const redacted = this.text(node.value);
         if (redacted !== node.value) ranges.push([node.start, node.end, JSON.stringify(redacted)]);
@@ -319,7 +439,7 @@ export class Redactor {
       output += source.slice(end, start) + replacement;
       end = finish;
     }
-    return this.text(output + source.slice(end), { assignments: false });
+    return redactPhonePatterns(this.replaceKnown(output + source.slice(end)));
   }
 
   discoverHtml(source) {
@@ -331,12 +451,16 @@ export class Redactor {
     });
     $('input, textarea, select, option').each((_, element) => {
       const node = $(element);
+      const fieldName = node.attr('name') || node.attr('id') || '';
+      if (isPreservedSeatKey(fieldName)) return;
       const value = node.attr('value');
-      if (keyKind(node.attr('name') || node.attr('id')) || (value?.length || 0) >= 8) this.remember(value);
+      if (isMobilePhone(value)) this.registerPhone(value);
+      else if (keyKind(fieldName) || (value?.length || 0) >= 8) this.remember(value);
       if (element.name === 'textarea') this.remember(node.text());
     });
     $('*').each((_, element) => {
       for (const [key, value] of Object.entries(element.attribs || {})) {
+        if (isPreservedSeatKey(key)) continue;
         if (keyKind(key)) this.remember(value);
         else if (/^\s*[\[{]/.test(value)) {
           try { this.discoverJson(JSON.parse(value)); } catch { /* 导出时隐藏。 */ }
@@ -365,7 +489,15 @@ export class Redactor {
       });
       $('input, textarea, select, option').each((_, element) => {
         const node = $(element);
-        const placeholder = keyKind(node.attr('name') || node.attr('id')) || HIDDEN;
+        const fieldName = node.attr('name') || node.attr('id') || '';
+        if (isPreservedSeatKey(fieldName)) {
+          const val = node.attr('value');
+          if (val !== undefined) node.attr('value', this.text(val));
+          return;
+        }
+        const val = node.attr('value') ?? '';
+        const known = this.replaceKnown(val);
+        const placeholder = isMobilePhone(val) || known === PHONE ? PHONE : (keyKind(fieldName) || HIDDEN);
         if (node.attr('value') !== undefined) node.attr('value', placeholder);
         if (element.name === 'textarea' || node.attr('contenteditable') !== undefined) node.text(placeholder);
       });
@@ -378,7 +510,8 @@ export class Redactor {
         const node = $(element);
         for (const [key, value] of Object.entries(element.attribs || {})) {
           if (key === 'value') continue;
-          if (keyKind(key)) node.attr(key, HIDDEN);
+          if (isPreservedSeatKey(key)) node.attr(key, this.text(value));
+          else if (keyKind(key)) node.attr(key, isMobilePhone(value) || this.replaceKnown(value) === PHONE ? PHONE : keyKind(key));
           else if (/^on/i.test(key)) node.attr(key, this.javascript(value));
           else if (/href|src|action|url|endpoint|redirect/i.test(key) && value && !/^data:/i.test(value)) {
             try { node.attr(key, this.url(new URL(value, baseUrl).href)); } catch { node.attr(key, HIDDEN); }
