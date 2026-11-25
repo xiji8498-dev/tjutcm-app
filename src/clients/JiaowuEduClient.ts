@@ -1,5 +1,5 @@
 import { NotImplementedError } from '@/shared/NotImplementedError';
-import type { Course, Credentials, EduSession, Exam, Grade, LoginAnswer, LoginChallenge, Semester } from '@/types/edu';
+import type { Course, Credentials, EduSession, Exam, Grade, LevelExam, LoginAnswer, LoginChallenge, Semester } from '@/types/edu';
 import type { EduClient } from './EduClient';
 import { AuthError, type AuthProtocolStep } from './jiaowu/AuthError';
 import { bytesToBase64, encodeSchoolValue, extractEncodingAlphabet } from './jiaowu/encoding';
@@ -149,5 +149,9 @@ export class JiaowuEduClient implements EduClient {
 
   async getGrades(_semesterId: string): Promise<Grade[]> {
     throw new NotImplementedError('成绩读取');
+  }
+
+  async getLevelExams(_signal?: AbortSignal): Promise<LevelExam[]> {
+    throw new NotImplementedError('等级考试读取');
   }
 }

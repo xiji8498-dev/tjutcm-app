@@ -1,4 +1,4 @@
-import type { Course, Exam, Grade, Semester } from '@/types/edu';
+import type { Course, Exam, Grade, LevelExam, Semester } from '@/types/edu';
 
 export type AcademicKind = 'timetable' | 'exams' | 'grades';
 export interface AcademicData { timetable?: Course[]; exams?: Exam[]; grades?: Grade[] }
@@ -10,6 +10,7 @@ export interface AccountCache {
   semesters: Semester[];
   semesterId: string;
   data: Record<string, AcademicData>;
+  levelExams?: LevelExam[];
   lastSyncAt: string | null;
   settings: Record<string, TimetableSettings>;
 }
@@ -22,6 +23,8 @@ export interface AccountCacheStore {
   clearAccount(accountId: string): Promise<void>;
 }
 
+const nullableString = (value: unknown) => value === null || typeof value === 'string';
+
 /** 损坏缓存不进入界面。密码、Cookie、学习通手机号不属于缓存结构。 */
 export function validAccountCache(value: unknown, accountId: string): value is AccountCache {
   if (!value || typeof value !== 'object') return false;
@@ -30,6 +33,11 @@ export function validAccountCache(value: unknown, accountId: string): value is A
     || typeof cache.semesterId !== 'string' || !cache.data || typeof cache.data !== 'object' || Array.isArray(cache.data)
     || !cache.settings || typeof cache.settings !== 'object' || Array.isArray(cache.settings)
     || (cache.lastSyncAt !== null && (typeof cache.lastSyncAt !== 'string' || !Number.isFinite(Date.parse(cache.lastSyncAt))))) return false;
+  if (cache.levelExams !== undefined && (!Array.isArray(cache.levelExams) || !cache.levelExams.every((item) => item
+    && typeof item.id === 'string' && typeof item.courseName === 'string'
+    && nullableString(item.writtenScore) && nullableString(item.machineScore) && nullableString(item.totalScore)
+    && nullableString(item.writtenLevel) && nullableString(item.machineLevel) && nullableString(item.totalLevel)
+    && nullableString(item.examDate)))) return false;
   if (!cache.semesters.every((s) => s && typeof s.id === 'string' && typeof s.name === 'string'
     && (s.startDate === null || typeof s.startDate === 'string') && (s.periodTimes === undefined || Array.isArray(s.periodTimes)
       && s.periodTimes.every((p) => p && Number.isInteger(p.period) && p.period >= 1 && p.period <= 20
@@ -47,7 +55,8 @@ export function validAccountCache(value: unknown, accountId: string): value is A
           && 'weekday' in item && Number.isInteger(item.weekday) && item.weekday >= 1 && item.weekday <= 7
           && 'startPeriod' in item && Number.isInteger(item.startPeriod) && item.startPeriod >= 1
           && 'endPeriod' in item && Number.isInteger(item.endPeriod) && item.endPeriod >= item.startPeriod && item.endPeriod <= 20
-          : 'courseName' in item && typeof item.courseName === 'string'))) return false;
+          : 'courseName' in item && typeof item.courseName === 'string'
+            && (kind !== 'grades' || !('courseNature' in item) || item.courseNature === undefined || typeof item.courseNature === 'string')))) return false;
     }
   }
   return Object.values(cache.settings).every((s) => s && typeof s.showOtherWeeks === 'boolean'

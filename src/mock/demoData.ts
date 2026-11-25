@@ -55,6 +55,11 @@ export const demoData: AcademicSnapshot = {
   ],
   exams: [
     {
+      id: 'exam-0', semesterId: 'demo-2026-autumn', courseName: '医古文（期中演示）',
+      date: '2026-11-10', startTime: '09:00', endTime: '11:00',
+      location: '演示教学楼 A103', seat: '16',
+    },
+    {
       id: 'exam-1', semesterId: 'demo-2026-autumn', courseName: '中医基础理论',
       date: '2027-01-11', startTime: '09:00', endTime: '11:00',
       location: '演示教学楼 A101', seat: '12',
@@ -71,9 +76,22 @@ export const demoData: AcademicSnapshot = {
     },
   ],
   grades: [
-    { id: 'grade-1', semesterId: 'demo-2026-autumn', courseName: '中医基础理论', credits: 4, score: 88, gradePoint: 3.8 },
-    { id: 'grade-2', semesterId: 'demo-2026-autumn', courseName: '医古文', credits: 2, score: 91, gradePoint: 4.0 },
-    { id: 'grade-3', semesterId: 'demo-2026-autumn', courseName: '系统解剖学', credits: 4, score: 82, gradePoint: 3.2 },
-    { id: 'grade-4', semesterId: 'demo-2026-autumn', courseName: '大学英语', credits: 3, score: 86, gradePoint: 3.6 },
+    { id: 'grade-1', semesterId: 'demo-2026-autumn', courseName: '中医基础理论', credits: 4, score: 88, gradePoint: 3.8, courseNature: '专业基础课' },
+    { id: 'grade-2', semesterId: 'demo-2026-autumn', courseName: '医古文', credits: 2, score: 91, gradePoint: 4.1, courseNature: '专业基础课' },
+    { id: 'grade-3', semesterId: 'demo-2026-autumn', courseName: '系统解剖学', credits: 4, score: 82, gradePoint: 3.2, courseNature: '专业课' },
+    { id: 'grade-4', semesterId: 'demo-2026-autumn', courseName: '大学英语', credits: 3, score: 86, gradePoint: 3.6, courseNature: '公共课程（1）' },
+    { id: 'grade-5', semesterId: 'demo-2026-autumn', courseName: '创新创业导论（演示）', credits: 1, score: '通过', gradePoint: null, courseNature: '创新创业类' },
+  ],
+  levelExams: [
+    {
+      id: 'demo-level-1', courseName: '全国大学英语四、六级考试（英语四级·演示）',
+      writtenScore: '520', machineScore: '0', totalScore: '520',
+      writtenLevel: null, machineLevel: null, totalLevel: null, examDate: '2026-06-13',
+    },
+    {
+      id: 'demo-level-2', courseName: '全国计算机等级考试（二级·演示）',
+      writtenScore: null, machineScore: null, totalScore: null,
+      writtenLevel: null, machineLevel: '优秀', totalLevel: '优秀', examDate: '2026-03-28',
+    },
   ],
 };

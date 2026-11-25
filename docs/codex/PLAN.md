@@ -281,3 +281,27 @@ npx expo start -c
 - 保存学习通登录页引用的全部外部与内嵌 JS（含结束前对未命中响应流的 `<script src>` 补抓，并在 `SUMMARY.md` 单独列出登录关联脚本），保留加密函数结构以便核实真实密码加密方式。
 - 结果分别保存到 `docs/codex/login_capture/jiaowu_extra/`、`library/`、`chaoxing/`，每个目录采用临时目录写入后原子替换并各生成一份 `SUMMARY.md`。
 - 新增 `tools/login-recorder/test/modes.test.mjs`（共 19 项录制工具测试全部通过），更新 `tools/login-recorder/README.md` 操作步骤与密码/手机号 `grep` 检查命令。提交说明：`阶段5.3：录制工具扩展`。
+- **录制进度备注（2026-11-25）**：已完成 `jiaowu_extra/`（教务等级考试成绩与课表）和 `chaoxing/`（学习通登录、加密脚本、课程、作业与考试）脱敏录制；**图书馆预约（`http://yuyue.tjutcm.edu.cn/`）实测必须连接学校实地校园网 Wi-Fi 才能访问（仅连接学校 VPN 无法打开）**，因此本次暂未录制 `library/`，留待后续连接校园网 Wi-Fi 时补录。后续实现图书馆内嵌网页时，加载失败提示需注明“需连接学校校园网 Wi-Fi”，且在补录前不猜测其统一身份认证自动填充选择器。
+
+## 阶段 5.4：学习页（成绩与等级考试、考试安排、图书馆预约内嵌页）
+
+日期：2026-11-25。严格按照 `DESIGN_V2.md` 第三节与 `docs/codex/login_capture/` 实测证据实现“学习”标签页的三个子页面（`成绩 / 考试 / 图书馆`）。
+
+### 实现说明
+
+1. **成绩与等级考试（`src/features/study/gpa.ts`、`src/features/study/GradesView.tsx`、`src/clients/jiaowu/academic.ts`）**：
+   - `parseGrades` 从教务 `/jsxsd/kscj/cjcx_list` 补充提取 `课程性质` 列；`GradesView` 支持按学期分组（默认在已缓存多学期时展示全部已缓存学期分组，也可切换单学期或一键读取全部学期成绩），每门课展示课程名、学分、成绩、绩点、课程性质。
+   - 每学期卡片展示**学分加权平均绩点**与**总学分**，并在页面内明示公式：`平均绩点 = ∑(课程绩点 × 学分) ÷ ∑计入绩点学分`（仅含教务给出数字绩点且学分 > 0 的课程，“通过”类无绩点课程及 0 学分课程不计入平均绩点分母；总学分统计已通过/及格课程学分之和）。
+   - 根据 `jiaowu_extra/SUMMARY.md` 与 `pages/00021-level-exams.html` 实测结构，接入只读接口 `/jsxsd/kscj/djkscj_list`，实现 `parseLevelExams` 解析双行表头（`rowspan` / `colspan`）下的分数类与等级类成绩，并在成绩页底部展示**“等级考试”**分组（四六级、计算机等级、体测等）。提取脱敏且替换为合成测试分值的 `__tests__/fixtures/jiaowu/level-exams.html` 编写解析器单元测试。
+2. **考试安排（`src/features/study/exams.ts`、`src/features/study/ExamsView.tsx`）**：
+   - 统一按北京时间将未结束考试按开考时间升序排列（时间待定排在已知时间之后），展示课程、日期时间、地点、座位号与实时倒计时标签（如“今天 · 还有 X 小时”、“还有 1 天（明天）”、“还有 N 天”、“考试进行中”）。
+   - 已结束考试按时间归入底部可折叠分组（默认收起，点击可展开/收起）。
+3. **图书馆座位预约内嵌页与保留手动登录的原因说明（`src/features/study/LibraryView.tsx`）**：
+   - 通过 `npx expo install react-native-webview` 安装 Expo SDK 58 内置兼容版本 `react-native-webview@14.0.1`（参考 [Expo WebView 官方文档](https://docs.expo.dev/versions/latest/sdk/webview/) 与 [Expo Linking 官方文档](https://docs.expo.dev/versions/latest/sdk/linking/)），无需自定义原生模块即可在 Expo Go 与本地 Xcode 工程运行。
+   - 嵌入 `http://yuyue.tjutcm.edu.cn/`，顶部提供**返回**、**刷新**、**在 Safari 打开**工具栏（外部打开前自动剥离查询参数以防潜在会话令牌外泄）；开启 `sharedCookiesEnabled`、`thirdPartyCookiesEnabled`、`domStorageEnabled` 且关闭 `incognito` 实现登录状态 Cookie 持久化；加载失败时展示明确提示（需连接学校校园网 Wi-Fi，仅学校 VPN 可能无法访问）及重试入口。
+   - **未实现“自动填写账号”、仅保留手动登录的原因**：核查 `docs/codex/login_capture/library/SUMMARY.md` 可知，7 次 `GET http://yuyue.tjutcm.edu.cn/` 在非实地校园网 Wi-Fi 下均返回 `未收到响应`，捕获到的 HTML 与 JS 数量均为 0，无法证实其是否接入学校统一身份认证、登录跳转域名或输入框选择器结构。若盲猜选择器注入钥匙串密码，存在将教务凭据注入未知页面或跨域泄漏的安全风险，因此按设计补充要求仅保留手动登录并依靠 Cookie 持久化免去重复输入。
+4. **ATS 与同步规则核查**：
+   - 核查 `app.json`：`expo.ios.infoPlist.NSAppTransportSecurity.NSExceptionDomains["tjutcm.edu.cn"]` 已设置 `NSExceptionAllowsInsecureHTTPLoads: true` 与 `NSIncludesSubdomains: true`，完整覆盖子域名 `yuyue.tjutcm.edu.cn`，且未全局开启 `NSAllowsArbitraryLoads`。
+   - 成绩、等级考试与考试安排沿用统一同步策略：校园网可达时自动同步、两次自动同步至少间隔 6 小时（`21600` 秒），同时在“我的”及各子页面支持随时手动同步，失败时保留本地缓存。
+
+提交说明：`阶段5.4：学习页`。原有 `docs/codex/login_capture/` 暂存录制文件保持原状不混入本阶段提交。

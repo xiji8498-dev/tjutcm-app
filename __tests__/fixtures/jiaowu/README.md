@@ -9,6 +9,7 @@
 - exams.html：pages/00036-exams.html 的 #dataList。
 - grade-query.html：pages/00046-grades.html 的 kscjQueryForm。
 - grades.html：pages/00051-exams.html 的 #dataList；录制文件名分类错误，实际为成绩。
+- level-exams.html：jiaowu_extra/pages/00021-level-exams.html 的双表头 #dataList 节选；个人考级分值与日期已替换为合成测试值。
 - week-excerpts.json：pages/00016-timetable.html 中“周次(节次)”的去重周次原文；仅含周次与来源路径，不含课程名或个人数据。
 - conwork.js.txt：scripts/00001-other.js，编码表已被原录制器隐藏。
 

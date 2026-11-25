@@ -48,6 +48,19 @@ export interface Grade {
   credits: number | null;
   score: number | string | null;
   gradePoint: number | null;
+  courseNature?: string;
+}
+
+export interface LevelExam {
+  id: string;
+  courseName: string;
+  writtenScore: string | null;
+  machineScore: string | null;
+  totalScore: string | null;
+  writtenLevel: string | null;
+  machineLevel: string | null;
+  totalLevel: string | null;
+  examDate: string | null;
 }
 
 export interface Credentials {
@@ -82,6 +95,7 @@ export interface AcademicSnapshot {
   courses: Course[];
   exams: Exam[];
   grades: Grade[];
+  levelExams?: LevelExam[];
 }
 
 export interface CachedSnapshot {

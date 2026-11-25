@@ -26,6 +26,7 @@ function fixture(override?: (request: HttpRequest) => HttpReply | Promise<HttpRe
     if (path === EDU_PATHS.exams) return response(request, capture('exams.html'));
     if (path === EDU_PATHS.gradeQuery) return response(request, academicFixture('grade-query'));
     if (path === EDU_PATHS.grades) return response(request, academicFixture('grades'));
+    if (path === EDU_PATHS.levelExams) return response(request, capture('level-exams.html'));
     throw new Error('Unexpected synthetic request');
   } };
   return { client: new RealEduClient(transport), calls };
@@ -34,17 +35,21 @@ async function signIn(client: RealEduClient) {
   const challenge = await client.prepareLogin();
   return client.login({ account: TEST_ACCOUNT, password: TEST_PASSWORD }, { challengeId: challenge.id, captcha: TEST_CAPTCHA });
 }
-it('从录制表单复现验证码登录，再使用同一 Cookie 查询三类 HTML 数据', async () => {
+it('从录制表单复现验证码登录，再使用同一 Cookie 查询四类 HTML 数据（含等级考试）', async () => {
   const { client, calls } = fixture();
   await expect(signIn(client)).resolves.toMatchObject({ accountId: TEST_ACCOUNT });
   const semesters = await client.getSemesters(); expect(semesters).toEqual([TERM, OTHER_TERM]);
   const courses = await client.getTimetable(TERM.id), exams = await client.getExams(TERM.id), grades = await client.getGrades(TERM.id);
+  const levelExams = await client.getLevelExams();
   expect(courses.length).toBeGreaterThan(20); expect(exams).toHaveLength(5); expect(grades).toHaveLength(26);
+  expect(levelExams).toHaveLength(3);
+  expect(levelExams[0]).toMatchObject({ courseName: '全国大学英语四、六级考试（英语四级）', totalScore: '512' });
   const queryCalls = calls.filter((call) => call.method === 'POST' && !call.url.endsWith('LoginToXk'));
   expect(queryCalls.map((call) => [new URL(call.url).pathname, Object.fromEntries(new URLSearchParams(call.body))])).toEqual([
     ['/jsxsd/xsks/xsksap_list', { xnxqid: TERM.id, xqlb: '', xqlbmc: '' }],
     ['/jsxsd/kscj/cjcx_list', { kksj: TERM.id, kcxz: '', kcmc: '', xsfs: 'fixture-all' }],
   ]);
+  expect(calls.some((call) => call.method === 'GET' && new URL(call.url).pathname === '/jsxsd/kscj/djkscj_list')).toBe(true);
   for (const call of calls.slice(1)) expect(call.headers.Cookie).toBe('JSESSIONID=fixture-session');
   expect(queryCalls[0].headers.Referer).toBe(`${JIAOWU_BASE}${EDU_PATHS.examQuery}`);
   expect(queryCalls[1].headers.Referer).toBe(`${JIAOWU_BASE}${EDU_PATHS.gradeQuery}`);
@@ -73,7 +78,9 @@ it('页面只选中某一周时，必须重新查询全部周次', async () => {
 });
 it('没有登录不发查询请求；未知学期不发送猜测的学期值', async () => {
   const { client, calls } = fixture();
-  await expect(client.getSemesters()).rejects.toMatchObject({ code: 'not-authenticated' }); expect(calls).toHaveLength(0);
+  await expect(client.getSemesters()).rejects.toMatchObject({ code: 'not-authenticated' });
+  await expect(client.getLevelExams()).rejects.toMatchObject({ code: 'not-authenticated' });
+  expect(calls).toHaveLength(0);
   await signIn(client); await client.getSemesters(); const count = calls.length;
   await expect(client.getGrades('unknown')).rejects.toMatchObject({ code: 'semester' }); expect(calls).toHaveLength(count);
 });
@@ -124,6 +131,7 @@ it('从钥匙串会话恢复后复用原解析读取，退出销毁 Cookie，过
   const second = fixture(); second.client.restoreSessionCookies(cookies);
   expect(await second.client.getSemesters()).toEqual([TERM, OTHER_TERM]);
   expect(await second.client.getGrades(TERM.id)).toHaveLength(26);
+  expect(await second.client.getLevelExams()).toHaveLength(3);
   expect(second.calls.every((call) => !call.url.endsWith('LoginToXk'))).toBe(true);
   expect(second.calls[0].headers.Cookie).toBe('JSESSIONID=fixture-session');
   await second.client.logout(); expect(second.client.exportSessionCookies()).toBeNull();

@@ -1,5 +1,5 @@
 import { DomUtils as D, parseDocument } from 'htmlparser2';
-import type { Course, Exam, Grade, PeriodTime, Semester, Weekday } from '@/types/edu';
+import type { Course, Exam, Grade, LevelExam, PeriodTime, Semester, Weekday } from '@/types/edu';
 import { EduDataError } from './EduDataError';
 
 type Element = ReturnType<typeof D.getElementsByTagName>[number];
@@ -213,8 +213,52 @@ export function parseGrades(html: string, semester: Semester): Grade[] {
     if (![semester.id, semester.name].some((value) => normalized(value) === normalized(row['开课学期']))) throw new EduDataError('semester');
     if (!row['课程名称']) fail();
     const scoreText = row['成绩'];
-    return { id: `${semester.id}:grade:${index + 1}`, semesterId: semester.id, courseName: row['课程名称'],
+    const courseNature = row['课程性质'];
+    return {
+      id: `${semester.id}:grade:${index + 1}`, semesterId: semester.id, courseName: row['课程名称'],
       score: /^\d+(\.\d+)?$/.test(scoreText) ? number(scoreText) : scoreText || null,
-      credits: number(row['学分']), gradePoint: number(row['绩点']) };
+      credits: number(row['学分']), gradePoint: number(row['绩点']),
+      ...(courseNature ? { courseNature } : {}),
+    };
+  });
+}
+
+function validCalendarDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+/** 解析 /jsxsd/kscj/djkscj_list 双表头（rowspan/colspan）等级考试成绩表。 */
+export function parseLevelExams(html: string): LevelExam[] {
+  const doc = academicDocument(html), grid = table(doc, 'dataList');
+  const rows = D.getElementsByTagName('tr', grid.children, true).map(cells);
+  if (rows.length < 2) fail();
+  if (rows[0].map(text).join('|') !== '序号|考级课程(等级)|分数类成绩|等级类成绩|考级时间') fail();
+  if (rows[1].map(text).join('|') !== '笔试|机试|总成绩|笔试|机试|总成绩') fail();
+  const pageCount = /共\s*(\d+)\s*页/.exec(D.innerText(doc));
+  if ((pageCount && Number(pageCount[1]) > 1) || D.getElementsByTagName('a', doc.children, true).some((el) => /下一页/.test(text(el)))) fail();
+  return rows.slice(2).filter((row) => {
+    if (row.length === 1 && row[0].attribs.colspan && /^(暂无数据|暂无记录|无记录|没有数据|未查询到.*|没有查询到.*)$/.test(text(row[0]))) return false;
+    if (row.length !== 9) fail();
+    return true;
+  }).map((row, index) => {
+    const values = row.map((cell) => checked(text(cell)));
+    const courseName = values[1];
+    if (!courseName) fail();
+    const examDate = values[8] || null;
+    if (examDate && !validCalendarDate(examDate)) fail();
+    const clean = (cellValue: string) => cellValue || null;
+    return {
+      id: `level-exam:${index + 1}`,
+      courseName,
+      writtenScore: clean(values[2]),
+      machineScore: clean(values[3]),
+      totalScore: clean(values[4]),
+      writtenLevel: clean(values[5]),
+      machineLevel: clean(values[6]),
+      totalLevel: clean(values[7]),
+      examDate,
+    };
   });
 }

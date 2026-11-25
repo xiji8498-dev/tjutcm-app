@@ -11,7 +11,7 @@ import { HttpReachabilityProbe, type ReachabilityProbe } from '@/network/Reachab
 import { SecureCredentialStore, type LoginStore } from '@/security/CredentialStore';
 import { FileCacheStore } from '@/storage/CacheStore';
 import { defaultTimetableSettings, emptyAccountCache, type AccountCache, type AccountCacheStore, type AcademicData, type AcademicKind, type TimetableSettings } from '@/storage/accountCache';
-import type { Credentials, EduSession, Semester } from '@/types/edu';
+import type { Credentials, EduSession, LevelExam, Semester } from '@/types/edu';
 
 export function eduMessage(error: unknown): string {
   return error instanceof AuthError || error instanceof EduDataError ? error.message : '教务读取未完成，请重新尝试。（D06）';
@@ -26,6 +26,7 @@ interface EduState {
   setSemesterId(value: string): void; refreshSemesters(): Promise<void>; cancelSemesters(): void;
   sync(manual?: boolean): Promise<void>; clearCache(): Promise<void>;
   cacheData(kind: AcademicKind, semesterId: string, data: NonNullable<AcademicData[AcademicKind]>): Promise<void>;
+  cacheLevelExams(items: LevelExam[]): Promise<void>;
   saveSettings(value: TimetableSettings): Promise<void>;
   bindChaoxing(credentials: Credentials): Promise<void>; unbindChaoxing(): Promise<void>;
 }
@@ -125,13 +126,24 @@ export function EduProvider({ children, initialClient, initialMock = useMockClie
       const values = await client.getSemesters(controller.signal);
       const id = values.some((s) => s.id === previous.semesterId) ? previous.semesterId : (values.find((s) => s.current) ?? values[0])?.id;
       if (!id) throw new EduDataError('semester');
-      const [timetable, exams, grades] = await Promise.all([
-        client.getTimetable(id, controller.signal), client.getExams(id, controller.signal), client.getGrades(id, controller.signal),
+      const [timetable, exams, grades, levelExamOutcome] = await Promise.all([
+        client.getTimetable(id, controller.signal),
+        client.getExams(id, controller.signal),
+        client.getGrades(id, controller.signal),
+        client.getLevelExams(controller.signal).then((items) => ({ ok: true as const, items }), (error) => ({ ok: false as const, error })),
       ]);
+      if (!levelExamOutcome.ok && levelExamOutcome.error instanceof EduDataError && levelExamOutcome.error.code === 'expired') {
+        throw levelExamOutcome.error;
+      }
       if (current !== generation.current || controller.signal.aborted) return;
       const latest = cacheRef.current ?? previous;
-      await persistCache({ ...latest, semesters: values, semesterId: id,
-        data: { ...latest.data, [id]: { timetable, exams, grades } }, lastSyncAt: new Date().toISOString() }, current);
+      const nextLevelExams = levelExamOutcome.ok ? levelExamOutcome.items : latest.levelExams;
+      await persistCache({
+        ...latest, semesters: values, semesterId: id,
+        data: { ...latest.data, [id]: { timetable, exams, grades } },
+        ...(nextLevelExams !== undefined ? { levelExams: nextLevelExams } : {}),
+        lastSyncAt: new Date().toISOString(),
+      }, current);
       if (current !== generation.current) return;
       if (!isMock && client instanceof RealEduClient) await secureWork(async () => {
         if (current !== generation.current) return;
@@ -189,6 +201,12 @@ export function EduProvider({ children, initialClient, initialMock = useMockClie
     const previous = cacheRef.current;
     if (!previous) return;
     await persistCache({ ...previous, data: { ...previous.data, [term]: { ...previous.data[term], [kind]: data } } });
+  }
+  async function cacheLevelExams(items: LevelExam[]) {
+    if (renderedGeneration !== generation.current) return;
+    const previous = cacheRef.current;
+    if (!previous) return;
+    await persistCache({ ...previous, levelExams: items });
   }
   async function saveSettings(value: TimetableSettings) {
     const previous = cacheRef.current;
@@ -252,7 +270,7 @@ export function EduProvider({ children, initialClient, initialMock = useMockClie
   const settings = cache?.settings[semesterId] ?? { ...defaultTimetableSettings, startDate: semester?.startDate ?? null };
   return <Context.Provider value={{ client, isMock, session, restoring, semesters, semesterId, cache, settings, chaoxingPhone,
     loading, syncing, message, revision, signedIn, completeSignIn, clear, signOut, setMock, setSemesterId, refreshSemesters, cancelSemesters,
-    sync: async (manual = true) => { if (session) await synchronize(session, manual); }, clearCache, cacheData, saveSettings, bindChaoxing, unbindChaoxing }}>{children}</Context.Provider>;
+    sync: async (manual = true) => { if (session) await synchronize(session, manual); }, clearCache, cacheData, cacheLevelExams, saveSettings, bindChaoxing, unbindChaoxing }}>{children}</Context.Provider>;
 }
 export function useEdu(): EduState {
   const state = useContext(Context);

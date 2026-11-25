@@ -1,13 +1,13 @@
 import type { Semester } from '@/types/edu';
 import { JiaowuEduClient } from './JiaowuEduClient';
-import { examQuery, gradeQuery, parseExams, parseGrades, parseSemesters, parseTimetable, selectedSemester, timetableQuery, timetableShowsAllWeeks } from './jiaowu/academic';
+import { examQuery, gradeQuery, parseExams, parseGrades, parseLevelExams, parseSemesters, parseTimetable, selectedSemester, timetableQuery, timetableShowsAllWeeks } from './jiaowu/academic';
 import { EduDataError } from './jiaowu/EduDataError';
 import { replyText, type HttpReply, type SessionHttp } from './jiaowu/http';
 import { JIAOWU_BASE } from './jiaowu/protocol';
 
 export const EDU_PATHS = {
   timetable: 'xskb/xskb_list.do', examQuery: 'xsks/xsksap_query', exams: 'xsks/xsksap_list',
-  gradeQuery: 'kscj/cjcx_query', grades: 'kscj/cjcx_list',
+  gradeQuery: 'kscj/cjcx_query', grades: 'kscj/cjcx_list', levelExams: 'kscj/djkscj_list',
 } as const;
 
 function html(reply: HttpReply, path: string): string {
@@ -64,5 +64,8 @@ export class RealEduClient extends JiaowuEduClient {
       const query = gradeQuery(await get(http, signal, EDU_PATHS.gradeQuery), semester);
       return parseGrades(await post(http, signal, EDU_PATHS.grades, query), semester);
     }, signal);
+  }
+  override async getLevelExams(signal?: AbortSignal) {
+    return this.readAuthenticated(async (http, signal) => parseLevelExams(await get(http, signal, EDU_PATHS.levelExams)), signal);
   }
 }

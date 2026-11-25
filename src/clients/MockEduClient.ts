@@ -1,5 +1,5 @@
 import { demoData } from '@/mock/demoData';
-import type { AcademicSnapshot, Course, Credentials, EduSession, Exam, Grade, Semester } from '@/types/edu';
+import type { AcademicSnapshot, Course, Credentials, EduSession, Exam, Grade, LevelExam, Semester } from '@/types/edu';
 import type { EduClient } from './EduClient';
 
 /** 只使用本地虚构数据；不校验、不保存、不记录传入的凭据。 */
@@ -35,6 +35,10 @@ export class MockEduClient implements EduClient {
   async getGrades(semesterId: string): Promise<Grade[]> {
     this.assertSemester(semesterId);
     return this.copy(this.data.grades);
+  }
+
+  async getLevelExams(): Promise<LevelExam[]> {
+    return this.copy(this.data.levelExams ?? []);
   }
 
   private assertSemester(semesterId: string): void {
