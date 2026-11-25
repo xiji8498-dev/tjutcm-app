@@ -1,0 +1,17 @@
+{
+  "name": "tjutcm-login-recorder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.15.0",
+    "acorn-walk": "^8.3.4",
+    "cheerio": "^1.1.2",
+    "playwright": "^1.56.1"
+  }
+}

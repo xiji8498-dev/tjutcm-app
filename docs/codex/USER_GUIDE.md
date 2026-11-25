@@ -109,3 +109,35 @@ iOS 会为每次安装分配不同的沙盒目录，因此手机磁盘绝对路�
 **能否把账号密码、Cookie 或 Token 发给开发者排查？** 不需要。反馈设备、网络类型、状态文字和操作步骤即可，截图注意遮住个人信息。
 
 完整验收情况见 `ACCEPTANCE_CHECKLIST.md`；当前尚未全部通过，真实校园网/VPN 验收要在客户端接入后开展。
+
+## 开发预览与真机安装
+
+当前希校园是原生 SwiftUI 项目，使用 Xcode。此前清单中的 Expo Go、`npm install` 和全部 `npx expo` 命令适用于 Expo 项目，不适用于此工程。
+
+### 在 Mac 的 iPhone 模拟器里看
+
+在终端运行：
+
+```sh
+cd '/Users/zhuoan/Documents/项目——希校园'
+open XiCampus.xcodeproj
+```
+
+在 Xcode 顶部选择 `XiCampus` scheme，运行设备选择 `iPhone 18 Pro` 模拟器，然后按 `Command + R`。本机已安装对应运行时，且已成功构建、安装并启动当前版本。当前版本尚不能登录或获取真实课表。
+
+### 安装到自己的 iPhone
+
+1. 在 Xcode 设置的 Accounts 中登录自己的 Apple ID。
+2. 用数据线连接 iPhone，在手机上完成信任提示，按 Xcode 提示开启开发者模式。
+3. 打开 `XiCampus.xcodeproj`，选择 `XiCampus` target，在 Signing & Capabilities 中启用自动签名，Team 选择自己的团队。若提示 Bundle Identifier 冲突，将 `com.xicampus.app` 改为自己的唯一标识。
+4. 在 Xcode 顶部运行设备列表中选择实体 iPhone，按 `Command + R`。手机若提示开发者信任问题，按系统提示到“设置 → 通用 → VPN 与设备管理”完成信任。
+
+本次未检测到实体 iPhone，也未配置签名团队，因此未执行真机安装。当前工程没有 CocoaPods 依赖，不需要安装 CocoaPods。
+
+### GitHub 状态
+
+已创建私有仓库：<https://github.com/xiji8498-dev/tjutcm-app>，现有五阶段提交历史已上传到 `main`。当前目录已有完整 Git 历史，且 `origin` 已指向该仓库，无需再次 `git clone`。Codex 的 GitHub 连接和本机终端 Git 认证均已验证；本机命令行工具为 `gh 2.105.0`。
+
+以后更新前先确认本地没有未提交修改，再在项目目录运行 `git fetch origin` 查看远程变化。切换到本地 `main` 后使用 `git pull --ff-only origin main` 更新；功能分支应按对应 PR 的开发流程处理。当前项目没有 npm 依赖，更新后直接通过 Xcode 构建运行。
+
+校园登录录制工具和 `docs/codex/login_capture` 尚不存在，应在工具准备完成、实际录制并检查结果后再提交，不能把普通环境准备当作录制完成。
