@@ -5,11 +5,11 @@ import { SymbolView } from 'expo-symbols';
 export default function TabLayout() {
   const theme = useAppTheme();
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: theme.accent, tabBarInactiveTintColor: theme.muted, tabBarStyle: { backgroundColor: theme.surface, borderTopColor: theme.line }, headerStyle: { backgroundColor: theme.surface }, headerTintColor: theme.text }}>
+    <Tabs screenOptions={{ tabBarActiveTintColor: theme.todayAccent, tabBarInactiveTintColor: theme.muted, tabBarStyle: { backgroundColor: theme.surface, borderTopColor: theme.line }, headerStyle: { backgroundColor: theme.surface }, headerTintColor: theme.text }}>
       <Tabs.Screen name="index" options={{
         title: '课表',
         headerShown: false,
-        tabBarIcon: ({ color }) => <SymbolView name={{ ios: 'calendar', android: 'calendar_month', web: 'calendar_month' }} tintColor={color} size={24} />,
+        tabBarIcon: ({ color }) => <SymbolView name={{ ios: 'house', android: 'home', web: 'home' }} tintColor={color} size={24} />,
       }} />
       <Tabs.Screen name="study" options={{
         title: '学习',

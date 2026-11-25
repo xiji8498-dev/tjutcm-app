@@ -7,12 +7,14 @@ import { TERM } from './capture.fixtures';
 import type { Course } from '@/types/edu';
 import type { TimetableSettings } from '@/storage/accountCache';
 
+jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
+
 const today = new Date('2026-09-15T12:00:00+08:00');
 function courses(): Course[] {
   return [
-    { id: 'first', semesterId: TERM.id, name: '合成基础课', teacher: '甲老师', location: 'A101', weekday: 1, startPeriod: 1, endPeriod: 2, weeks: [1, 2] },
-    { id: 'overlap', semesterId: TERM.id, name: '合成重叠课', teacher: '乙老师', location: 'A102', weekday: 1, startPeriod: 2, endPeriod: 3, weeks: [2] },
-    { id: 'odd', semesterId: TERM.id, name: '合成单周课', teacher: '丙老师', location: 'B101', weekday: 2, startPeriod: 9, endPeriod: 11, weeks: [1] },
+    { id: 'first', semesterId: TERM.id, name: '合成基础课', teacher: '甲老师', location: '勤拙园甲101', weekday: 1, startPeriod: 1, endPeriod: 2, weeks: [1, 2] },
+    { id: 'overlap', semesterId: TERM.id, name: '合成重叠课', teacher: '乙老师', location: '勤拙园乙102', weekday: 1, startPeriod: 2, endPeriod: 3, weeks: [2] },
+    { id: 'odd', semesterId: TERM.id, name: '合成单周课', teacher: '丙老师', location: '敏讷园甲102', weekday: 2, startPeriod: 9, endPeriod: 11, weeks: [1] },
     { id: 'sunday', semesterId: TERM.id, name: '合成周末课', teacher: '', location: '', weekday: 7, startPeriod: 5, endPeriod: 6, weeks: [2] },
   ];
 }
@@ -30,16 +32,22 @@ function fixture(data: Course[] | undefined = courses(), startDate: string | nul
   cache.data[TERM.id].timetable = data;
   return memoryStores(SAVED_LOGIN, cache);
 }
-it('显示当周网格和日期；重叠入口展开全部课程，日期和周数可跳转/返回', async () => {
+it('显示当周网格、今天高亮、课程三层信息（课名/教师/完整教室）与更新后的作息时间', async () => {
   await render(<EduProvider {...fixture()} autoSync={false}><TimetableScreen now={today} /></EduProvider>);
   await screen.findByRole('header', { name: /第 2 周/ });
   const grid = within(screen.getByTestId('current-week-grid'));
-  expect(grid.getByText('9/14')).toBeTruthy();
+  expect(grid.getByText('09-14')).toBeTruthy();
+  expect(grid.getByText('今天')).toBeTruthy();
+  expect(grid.getByText('08:30')).toBeTruthy();
+  expect(grid.getByText('17:55')).toBeTruthy();
+  expect(grid.getByText('20:15')).toBeTruthy();
+  expect(grid.getByText('甲老师')).toBeTruthy();
+  expect(grid.getByText('勤拙园甲101')).toBeTruthy();
   await fireEvent.press(grid.getByRole('button', { name: /合成基础课.*包含2门课程/ }));
   expect(screen.getByRole('header', { name: '此时段共 2 门课' })).toBeTruthy();
   expect(screen.getByText('教师：甲老师')).toBeTruthy(); expect(screen.getByText('教师：乙老师')).toBeTruthy();
-  expect(screen.getByText('教室：A102')).toBeTruthy(); expect(screen.getByText('本周存在时间重叠，请核对教务安排。')).toBeTruthy();
-  expect(screen.getByText('钟点：08:00—09:40（含配置时间，待核对）')).toBeTruthy();
+  expect(screen.getByText('教室：勤拙园乙102')).toBeTruthy(); expect(screen.getByText('本周存在时间重叠，请核对教务安排。')).toBeTruthy();
+  expect(screen.getByText('钟点：08:30—10:05（作息时间）')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: '关闭弹窗' }));
   await fireEvent.press(screen.getByRole('button', { name: '选择周数' }));
   await fireEvent.press(screen.getByRole('button', { name: '第3周' }));
@@ -50,7 +58,7 @@ it('显示当周网格和日期；重叠入口展开全部课程，日期和周�
   expect(screen.getByRole('header', { name: /第 20 周/ })).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: '回到本周' }));
   expect(screen.getByRole('header', { name: /第 2 周/ })).toBeTruthy();
-  expect(within(screen.getByTestId('current-week-grid')).getByText('9/14')).toBeTruthy();
+  expect(within(screen.getByTestId('current-week-grid')).getByText('09-14')).toBeTruthy();
 });
 it('设置实时影响灰色课程、周末列、开学日期与当前周', async () => {
   await render(<EduProvider {...fixture()} autoSync={false}><SettingsControls /><TimetableScreen now={today} /></EduProvider>);
@@ -98,7 +106,6 @@ it('跟随系统深色模式，课程块和背景均使用深色主题', async (
     await screen.findByRole('header', { name: /第 2 周/ });
     const block = within(screen.getByTestId('current-week-grid')).getByRole('button', { name: /合成基础课.*包含2门课程/ });
     expect(block).toHaveStyle({ backgroundColor: expect.stringMatching(/^#/) });
-    // 深色状态下灰色背景可读且色板与浅色明确分离，详细对比度见纯函数测试。
     await fireEvent.press(block);
     expect(screen.getByRole('header', { name: '此时段共 2 门课' })).toHaveStyle({ color: '#F0F4FA' });
   } finally { appearance.mockRestore(); }

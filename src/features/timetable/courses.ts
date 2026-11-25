@@ -1,15 +1,15 @@
 import type { Course, Weekday } from '@/types/edu';
 
-/** 独立设计的柔和色板；名称哈希只决定索引，不依赖接口返回顺序或学期 ID。 */
+/** 莫兰迪低饱和课程色板（兼顾深底浅字与浅底深字质感，深浅主题文字对比度均 >= 4.5:1）；名称哈希固定颜色。 */
 export const coursePalette = [
-  { light: { background: '#DCEBFF', text: '#173C6A' }, dark: { background: '#203B5B', text: '#DCEBFF' } },
-  { light: { background: '#DCEFE7', text: '#234E3D' }, dark: { background: '#254439', text: '#DCEFE7' } },
-  { light: { background: '#FBE8D5', text: '#70411B' }, dark: { background: '#533C29', text: '#FBE8D5' } },
-  { light: { background: '#EAE1F5', text: '#50346F' }, dark: { background: '#403250', text: '#EAE1F5' } },
-  { light: { background: '#F6DFE5', text: '#713548' }, dark: { background: '#51313D', text: '#F6DFE5' } },
-  { light: { background: '#D8EEF0', text: '#24515A' }, dark: { background: '#23434B', text: '#D8EEF0' } },
-  { light: { background: '#E9EDCE', text: '#495020' }, dark: { background: '#3F4428', text: '#E9EDCE' } },
-  { light: { background: '#E0E5F5', text: '#354775' }, dark: { background: '#2F3A56', text: '#E0E5F5' } },
+  { light: { background: '#787368', text: '#FFFFFF' }, dark: { background: '#4A463F', text: '#F5F2EC' } },
+  { light: { background: '#D8D7E5', text: '#3F3D4D' }, dark: { background: '#38374A', text: '#E6E5F2' } },
+  { light: { background: '#E5D4CA', text: '#4B3B33' }, dark: { background: '#4B3C35', text: '#F4E6DE' } },
+  { light: { background: '#737086', text: '#FFFFFF' }, dark: { background: '#434054', text: '#ECEAF6' } },
+  { light: { background: '#8F6851', text: '#FFFFFF' }, dark: { background: '#563E30', text: '#F6E7DD' } },
+  { light: { background: '#876B58', text: '#FFFFFF' }, dark: { background: '#4E3D33', text: '#F3E6DD' } },
+  { light: { background: '#5E7863', text: '#FFFFFF' }, dark: { background: '#36493A', text: '#E4EFE6' } },
+  { light: { background: '#D7DDD3', text: '#3A4337' }, dark: { background: '#343D33', text: '#E3EAE0' } },
 ];
 export function courseColorIndex(name: string): number {
   let hash = 0;
