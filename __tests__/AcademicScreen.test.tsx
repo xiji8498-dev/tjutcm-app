@@ -6,6 +6,7 @@ import { AcademicScreen } from '@/features/edu/AcademicScreen';
 import { EduProvider, useEdu } from '@/features/edu/EduProvider';
 import type { Exam } from '@/types/edu';
 import { TERM } from './capture.fixtures';
+import { memoryStores } from './session.fixtures';
 
 function Controls() {
   const state = useEdu();
@@ -16,7 +17,7 @@ function Controls() {
   </>;
 }
 it('演示开关可读虚构数据，切回真实模式清除结果并要求真实登录', async () => {
-  await render(<EduProvider initialMock><Controls /><AcademicScreen kind="timetable" /></EduProvider>);
+  await render(<EduProvider autoSync={false} {...memoryStores()} initialMock><Controls /><AcademicScreen kind="timetable" /></EduProvider>);
   await screen.findByRole('button', { name: '选择学期：2026—2027 学年第一学期（演示）' });
   expect(screen.queryByText('中医基础理论')).toBeNull();
   await fireEvent.press(screen.getByRole('button', { name: '读取课表' }));
@@ -29,7 +30,7 @@ it('共享登录后才读取学期，手动读考试；刷新失败保留成功�
   const client = new RealEduClient();
   const semesters = jest.spyOn(client, 'getSemesters').mockResolvedValue([TERM]);
   const exams = jest.spyOn(client, 'getExams').mockResolvedValue([{ id: 'synthetic-exam', semesterId: TERM.id, courseName: '合成考试', date: null, startTime: null, endTime: null, location: '', seat: null }]);
-  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="exams" /></EduProvider>);
+  await render(<EduProvider autoSync={false} {...memoryStores()} initialClient={client}><Controls /><AcademicScreen kind="exams" /></EduProvider>);
   expect(semesters).not.toHaveBeenCalled(); expect(exams).not.toHaveBeenCalled();
   await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
   await screen.findByRole('button', { name: `选择学期：${TERM.name}` });
@@ -48,7 +49,7 @@ it('清除会话后，晚到结果不重新出现；重复点击不并发查询'
   jest.spyOn(client, 'getSemesters').mockResolvedValue([TERM]);
   let finish!: (value: Exam[]) => void;
   const exams = jest.spyOn(client, 'getExams').mockImplementation(() => new Promise((resolve) => { finish = resolve; }));
-  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="exams" /></EduProvider>);
+  await render(<EduProvider autoSync={false} {...memoryStores()} initialClient={client}><Controls /><AcademicScreen kind="exams" /></EduProvider>);
   await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
   await screen.findByRole('button', { name: `选择学期：${TERM.name}` });
   await fireEvent.press(screen.getByRole('button', { name: '读取考试' }));
@@ -62,7 +63,7 @@ it('清除会话后，晚到结果不重新出现；重复点击不并发查询'
 it('学期读取失败显示固定网络提示，可重试', async () => {
   const client = new RealEduClient();
   jest.spyOn(client, 'getSemesters').mockRejectedValueOnce(new AuthError('network')).mockResolvedValue([TERM]);
-  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
+  await render(<EduProvider autoSync={false} {...memoryStores()} initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
   await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
   expect(await screen.findByRole('alert')).toHaveTextContent(/校园网或学校 VPN/);
   await fireEvent.press(screen.getByRole('button', { name: '刷新学期' }));
@@ -75,7 +76,7 @@ it('学期请求挂起时仍可取消，重复刷新只保留一次请求', asyn
   const semesters = jest.spyOn(client, 'getSemesters').mockImplementation((signal) => {
     receivedSignal = signal; return new Promise(() => {});
   });
-  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
+  await render(<EduProvider autoSync={false} {...memoryStores()} initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
   await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
   const cancel = await screen.findByRole('button', { name: '取消学期读取' });
   await fireEvent.press(screen.getByRole('button', { name: '刷新学期' }));
@@ -92,7 +93,7 @@ it('取消数据读取会传到客户端，晚到结果不覆盖保留数据', a
   jest.spyOn(client, 'getExams').mockImplementation((_term, signal) => {
     receivedSignal = signal; return new Promise((resolve) => { finish = resolve; });
   });
-  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="exams" /></EduProvider>);
+  await render(<EduProvider autoSync={false} {...memoryStores()} initialClient={client}><Controls /><AcademicScreen kind="exams" /></EduProvider>);
   await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
   await screen.findByRole('button', { name: `选择学期：${TERM.name}` });
   await fireEvent.press(screen.getByRole('button', { name: '读取考试' }));
@@ -109,7 +110,7 @@ it('大量成绩只挂载可见窗口，避免一次创建整学期全部卡片'
   jest.spyOn(client, 'getGrades').mockResolvedValue(Array.from({ length: 500 }, (_, index) => ({
     id: `grade-${index}`, semesterId: TERM.id, courseName: `合成成绩${index}`, credits: 1, score: 80, gradePoint: 3,
   })));
-  await render(<EduProvider initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
+  await render(<EduProvider autoSync={false} {...memoryStores()} initialClient={client}><Controls /><AcademicScreen kind="grades" /></EduProvider>);
   await fireEvent.press(screen.getByRole('button', { name: '合成登录' }));
   await screen.findByRole('button', { name: `选择学期：${TERM.name}` });
   await fireEvent.press(screen.getByRole('button', { name: '读取成绩' }));

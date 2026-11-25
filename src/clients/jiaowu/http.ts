@@ -91,13 +91,28 @@ interface Cookie {
   expires?: number;
 }
 
-/** 仅处理录制中出现的两个 Cookie，只保存在本次客户端实例内存。 */
+/** 仅处理录制中出现的两个 Cookie；序列化结果仅允许交给钥匙串。 */
 export class SessionHttp {
   private cookies: Cookie[] = [];
 
   constructor(private readonly transport: HttpTransport) {}
 
   clear(): void { this.cookies = []; }
+
+  exportCookies(): string { return JSON.stringify(this.cookies); }
+
+  restoreCookies(raw: string): void {
+    this.clear();
+    try {
+      const values: unknown = JSON.parse(raw);
+      if (!Array.isArray(values) || values.length > 8) return;
+      if (!values.every((cookie) => cookie && ['JSESSIONID', 'SERVERID'].includes(cookie.name)
+        && typeof cookie.value === 'string' && cookie.value.length <= 8192 && !/[\r\n\x00-\x1f;]/.test(cookie.value)
+        && typeof cookie.path === 'string' && cookie.path.startsWith('/') && !/[\r\n]/.test(cookie.path)
+        && typeof cookie.secure === 'boolean' && (cookie.expires === undefined || Number.isFinite(cookie.expires)))) return;
+      this.cookies = values.filter((cookie) => !cookie.expires || cookie.expires > Date.now());
+    } catch { /* 不信任损坏的持久会话，也不输出原始内容。 */ }
+  }
 
   hasSession(): boolean { return this.cookies.some((cookie) => cookie.name === 'JSESSIONID' && cookie.value && (!cookie.expires || cookie.expires > Date.now())); }
 

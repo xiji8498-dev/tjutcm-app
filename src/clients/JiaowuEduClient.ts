@@ -44,6 +44,16 @@ export class JiaowuEduClient implements EduClient {
 
   constructor(private readonly transport: HttpTransport = new ExpoHttpTransport()) {}
 
+  /** 敏感会话只通过钥匙串持久化，不放入页面状态或磁盘缓存。 */
+  exportSessionCookies(): string | null { return this.authenticatedHttp?.exportCookies() ?? null; }
+
+  restoreSessionCookies(raw: string | null): void {
+    if (!raw) return;
+    const http = new SessionHttp(this.transport);
+    http.restoreCookies(raw);
+    if (http.hasSession()) this.authenticatedHttp = http;
+  }
+
   async prepareLogin(): Promise<LoginChallenge> {
     await this.logout();
     const controller = new AbortController();

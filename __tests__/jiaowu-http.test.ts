@@ -124,3 +124,11 @@ describe('本实例 Cookie 会话', () => {
     expect(calls).toHaveLength(0);
   });
 });
+
+it('持久 Cookie 恢复拒绝损坏、未知名称和换行注入，所有错误均不回显原文', () => {
+  const { http } = memoryTransport([]);
+  for (const value of ['{broken', JSON.stringify([{ name: 'Token', value: 'synthetic', path: '/', secure: false }]),
+    JSON.stringify([{ name: 'JSESSIONID', value: 'synthetic\r\nInjected', path: '/', secure: false }])]) {
+    expect(() => http.restoreCookies(value)).not.toThrow(); expect(http.hasSession()).toBe(false);
+  }
+});

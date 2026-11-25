@@ -155,3 +155,61 @@ Jest 只替换原生安全区域和图标渲染，保留真实 Expo Router 底�
 ## 启动与卡顿修复
 
 用户反馈项目加载慢和界面卡顿后，新增本机离线启动及生产 JavaScript 预览命令；数据页改为 FlatList 和 memo 卡片，GBK 映射表移到 `src/clients/jiaowu/legacyText.ts` 按需初始化。`EduClient` 和 `RealEduClient` 的数据方法支持可选取消信号，`JiaowuEduClient` 把信号传到会话，`http.ts` 增加 8 秒硬截止时间。学期刷新去重，登录准备、学期和数据读取提供取消入口。无新依赖，未改动全局网络设置，也未新增凭据或数据持久化。92 项测试、类型检查、lint 和 iOS 导出通过；详细证据、模拟器验证范围和使用方法见 `PERFORMANCE.md`。
+
+## 阶段 5.1：登录门禁与新标签结构（文件 8、9）
+
+日期：2026-11-25。先保存用户设计补充为 `DESIGN_V2.md`，与 `DESIGN.md` 同时遵守，冲突以 V2 为准。本节更新上述历史阶段关于“仅内存、没有门禁”的行为描述。此批只实施阶段 5.1，完成提交与 PR 后等待用户，后续文件不提前实现。
+
+### 设计与范围
+
+1. 用户与任务：学生使用 iPhone / Expo Go 查看教务与管理本机账号；主检查视口 390×844。
+2. 主角与主动作：登录页以账号表单与登录为中心；“我的”先展示账号、上次同步时间和立即同步，退出使用确认弹窗。
+3. 基线与偏离：复用已有蓝灰配色与表单/列表，按 V2 改为课表、学习、学习通、我的；原成绩/考试组件移入学习顶部切换，不重做数据解析。
+4. 方向：保留现有蓝灰工具界面，以账号状态与可执行操作为中心。压缩学习页重复说明，使成绩更早进入首屏。
+5. 字体与色彩：系统字体，标题 21—28/600—700、正文 16；背景 #F7F8FA、主按钮 #2459A6、主字 #172133、辅助字 #637086；沿用原生控件，不新增图片或图标库。
+6. 动效与状态：按钮忙碌/禁用、加载指示、确认框淡入；恢复账号时保留启动画面，覆盖未登录、离线缓存、同步失败、退出和取消。无装饰动画。
+
+### 实现与已有能力的复用
+
+- 根布局上移共享 `EduProvider`，`AuthNavigator` 用 SDK 58 的 `Stack.Protected` 保护整个 `(tabs)`，未登录只允许 `login`。`preventAutoHideAsync` 与本地恢复完成后的 `hideAsync` 避免登录页闪现；恢复过程不等待学校网络。
+- `LoginPanel` 复用原验证码、一次性提交、身份核对与取消机制，仅增加成功后的异步持久化/首次同步回调。登录成功后尝试一次完整同步再放行；同步失败显示固定提示，保留已验证的本机登录和已有缓存。取消本次登录也撤销已排队的凭据保存。
+- `SecureCredentialStore` 从空实现接入系统钥匙串：同一安全记录保存教务凭据、本人展示信息与受限 Cookie；独立记录保存学习通凭据。退出标记先于删除，安全写入与退出串行化。持久 Cookie 恢复校验名称、路径、有效期和控制字符。没有明文密码文件或 Web localStorage 回退。
+- 原 `CacheStore` 是空实现，本次补齐账号隔离的本地 JSON；其中包含学期、按学期分类的数据、上次完整同步时间和课表设置，不保存 Cookie、密码或学习通手机号。异步 IO、同目录临时文件、全新版本号重命名提交后才清理旧版；因为 Expo 的覆盖移动会先删除目标，不使用覆盖旧文件的方式。只读完整提交，损坏文件重命名备份，退出时清理该账号的缓存、临时文件和坏文件备份。
+- 原 `RealEduClient` 的登录/只读请求和解析不重写，仅增加钥匙串 Cookie 恢复入口。`AcademicScreen` 保留 FlatList、取消与旧结果隔离，成功读取后保存，失败保留缓存。
+- 原 `SyncService`、`SyncScheduler`、`NetworkWatcher` 仍为独立空接口，本次只在共享 provider 补门禁需要的前台协调：恢复后 3 秒、返回前台、前台 60 秒轮询；6 小时成功节流、10 秒触发合并、互斥与退出取消。`HttpReachabilityProbe` 实现 HEAD/GET、3 秒硬截止与最终教务主机校验，探测失败不取数据。首次刚登录成功的同步复用已建立的可达会话。没有系统后台任务，也不读取 iOS SSID。
+- “我的”实现教务账号、同步、确认退出；学习通账号仅钥匙串保存/解绑、手机号打码、尚未同步；课表设置按学期保存（默认采用教务日期，未提供可手填），清缓存及版本。周视图后续使用这些设置。
+- 学习内复用成绩/考试，图书馆和学习通为明确占位，不发相关真实请求。ATS 例外改为 `tjutcm.edu.cn` + `NSIncludesSubdomains=true`，含 `yuyue.tjutcm.edu.cn`；没有全局放开 HTTP。
+
+### 新依赖与官方文档
+
+通过 `npx expo install expo-secure-store expo-file-system` 安装 SDK 匹配版本，两者均在 Expo Go 内置；未新增 WebView、pager、VPN 或其他自定义原生库。
+
+| 依赖 | 版本 | 用途 |
+| --- | --- | --- |
+| expo-secure-store | ~58.0.3 | 系统钥匙串，异步方法，WHEN_UNLOCKED_THIS_DEVICE_ONLY；含配置插件 |
+| expo-file-system | ~58.0.14 | 使用受支持的 `/legacy` 异步 IO，缓存版本提交/读回/删除 |
+
+实现前读取并核对 [SDK 58](https://docs.expo.dev/versions/v58.0.0/)、[Expo 文档索引](https://docs.expo.dev/llms.txt)、[Protected routes](https://docs.expo.dev/router/advanced/protected.md)、[SecureStore](https://docs.expo.dev/versions/v58.0.0/sdk/securestore.md)、[FileSystem legacy](https://docs.expo.dev/versions/v58.0.0/sdk/filesystem-legacy.md)、[SplashScreen](https://docs.expo.dev/versions/v58.0.0/sdk/splash-screen.md)。本机已实际联网安装依赖并访问 GitHub；没有声称代替用户核实了 Codex 设置里的 Internet access 开关。
+
+### 验证与限制
+
+- 最终本机检查：`npm test` 16 组、125 项通过；`npx tsc --noEmit`、`npm run lint`、`git diff --check` 全部通过；`CI=1 EXPO_OFFLINE=1 npx expo export --platform ios --output-dir .build/expo-stage5-1-final` 成功（1223 模块，产物忽略）。
+- 新增实际 Router 门禁测试：各个标签的未登录深链接、钥匙串读取期间无登录页、离线恢复缓存、登录后首次同步结束才进入课表、退出确认/取消、退出后返回/深链接/重启、演示退出回真实登录。
+- 新增凭据跨实例恢复、退出标记和删除异常、缓存账号隔离/版本提交/坏文件备份/写入失败/删除排队、同步期间退出与取消首次登录的竞态测试；账号绑定/读回/解绑、设置保存/无效日期、自动同步节流与启动延迟、HEAD/GET 探测截止测试。
+- 复用录制脱敏节选与合成秘密；新增 Cookie 恢复测试通过原有客户端和脱敏 HTML 验证读回，不尝试学校真实登录。没有更改周次、节次、成绩或学习通解析。
+- 实际界面检查使用本机 Expo Web、390×844。oil-ui 独立视觉评审 `/root/visual_review` 与交互走查 `/root/ux_review` 完成；修复演示退出空白、学习页内容靠后、开关触控范围与 Web 平台提示。Chrome 自动翻译导致的同步时间异常在 IAB 未复现，不当作产品缺陷。评审记录保留于本次工具/子任务消息；原生钥匙串及校园网现场仍需用户实测。
+- 会话过期需用户重新获取验证码登录；未实现自动解验证码或后台重试密码。网页登录仅为预览，不支持真实钥匙串。模拟器/真机的真实冷启动、钥匙串权限与离线持久化仍需现场验收；iOS JS 导出不等于原生真机安装验收。
+
+### 看效果
+
+合并 PR 后在项目根目录运行：
+
+```sh
+git pull
+npm install
+npx expo start -c
+```
+
+按 `i` 打开 iOS 模拟器，或在 iPhone Expo Go 扫码。开发模式可用登录页“开发预览 · 查看虚构演示”检查新导航；真实首次登录需校园网/VPN。成功同步后关闭再打开，断网应直接看到缓存；“我的”退出时先点取消，再确认退出，确认回登录页。学习通本阶段只测试账号本机保存与解绑。
+
+提交信息：`阶段5.1：登录门禁和新标签结构`。原先已暂存的 `docs/codex/login_capture/` 文件保留原暂存状态，不混入本阶段提交或推送。

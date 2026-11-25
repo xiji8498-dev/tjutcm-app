@@ -13,9 +13,9 @@
       "infoPlist": {
         "NSAppTransportSecurity": {
           "NSExceptionDomains": {
-            "jiaowu.tjutcm.edu.cn": {
+            "tjutcm.edu.cn": {
               "NSExceptionAllowsInsecureHTTPLoads": true,
-              "NSIncludesSubdomains": false
+              "NSIncludesSubdomains": true
             }
           }
         }
@@ -44,7 +44,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true

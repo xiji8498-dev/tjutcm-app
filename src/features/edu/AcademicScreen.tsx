@@ -29,7 +29,10 @@ function AcademicContent({ state, kind, identity, title }: { state: ReturnType<t
     try {
       const items = kind === 'timetable' ? await state.client.getTimetable(state.semesterId, request.signal)
         : kind === 'exams' ? await state.client.getExams(state.semesterId, request.signal) : await state.client.getGrades(state.semesterId, request.signal);
-      if (!request.signal.aborted) setResult({ identity, items });
+      if (!request.signal.aborted) {
+        setResult({ identity, items });
+        await state.cacheData(kind, state.semesterId, items);
+      }
     } catch (error) {
       if (!request.signal.aborted) setMessage(eduMessage(error));
     } finally {
@@ -41,32 +44,32 @@ function AcademicContent({ state, kind, identity, title }: { state: ReturnType<t
     for (const request of requests.current) request.abort(); requests.current.clear();
     busy.current = false; setPending(false); setMessage('已取消本次读取，可稍后重试。');
   }
-  const items = result?.identity === identity ? result.items : undefined;
+  const items = result?.identity === identity ? result.items : state.cache?.data[state.semesterId]?.[kind];
   return <SafeAreaView style={styles.screen} edges={['left', 'right']}><FlatList<AcademicItem>
     data={items ?? []} keyExtractor={itemKey} renderItem={renderCard}
     initialNumToRender={6} maxToRenderPerBatch={6} windowSize={5}
     contentContainerStyle={styles.content}
     ListHeaderComponent={<View style={styles.header}>
       <Text accessibilityRole="header" style={styles.title}>{title}</Text>
-      <Text style={styles.note}>{state.isMock ? '演示模式 · 以下均为虚构数据' : '真实教务 · 数据仅保留在本次应用内存'}</Text>
-      <Text style={styles.note}>没有校园网也能打开应用；登录和刷新教务数据时才需要连接。</Text>
+      <Text style={styles.note}>{state.isMock ? '演示模式 · 以下均为虚构数据' : '真实教务 · 优先显示本地缓存'}</Text>
+      {state.syncing ? <Text style={styles.note}>正在同步，仍可查看已有数据。</Text> : null}
       {!state.session ? <Text style={styles.description}>请先到“我的”登录教务系统。</Text> : <>
-        <Text style={styles.description}>选择学期</Text>
         <View style={styles.terms}>{state.semesters.filter((semester) => showTerms || semester.id === state.semesterId).map((semester) => <Pressable key={semester.id} accessibilityRole="button" accessibilityLabel={`选择学期：${semester.name}`}
           accessibilityState={{ selected: semester.id === state.semesterId }} onPress={() => { state.setSemesterId(semester.id); setShowTerms(false); }}
           style={[styles.term, semester.id === state.semesterId && styles.selected]}><Text style={styles.description}>{semester.name}</Text></Pressable>)}</View>
-        {state.semesters.length > 1 ? <Pressable accessibilityRole="button" accessibilityLabel="切换学期" onPress={() => setShowTerms((value) => !value)} style={styles.term}><Text style={styles.link}>{showTerms ? '收起学期列表' : '切换学期'}</Text></Pressable> : null}
-        <Pressable accessibilityRole="button" accessibilityLabel="刷新学期" disabled={state.loading} onPress={() => { void state.refreshSemesters(); }} style={styles.term}><Text style={styles.link}>{state.loading ? '正在读取学期…' : '刷新学期'}</Text></Pressable>
+        <View style={styles.actions}>
+        {state.semesters.length > 1 ? <Pressable accessibilityRole="button" accessibilityLabel="切换学期" onPress={() => setShowTerms((value) => !value)} style={styles.textAction}><Text style={styles.link}>{showTerms ? '收起学期列表' : '切换学期'}</Text></Pressable> : null}
+        <Pressable accessibilityRole="button" accessibilityLabel="刷新学期" disabled={state.loading || state.syncing} onPress={() => { void state.refreshSemesters(); }} style={styles.textAction}><Text style={styles.link}>{state.loading ? '正在读取学期…' : '刷新学期'}</Text></Pressable>
+        </View>
         {state.loading ? <Pressable accessibilityRole="button" accessibilityLabel="取消学期读取" onPress={state.cancelSemesters} style={styles.term}><Text style={styles.link}>取消学期读取</Text></Pressable> : null}
         {state.message ? <Text accessibilityRole="alert" style={styles.error}>{state.message}</Text> : null}
-        <Pressable accessibilityRole="button" accessibilityLabel={`读取${title}`} accessibilityState={{ disabled: pending || !state.semesterId, busy: pending }}
-          disabled={pending || !state.semesterId} onPress={() => { void load(); }} style={[styles.primary, (pending || !state.semesterId) && styles.disabled]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`读取${title}`} accessibilityState={{ disabled: pending || state.syncing || !state.semesterId, busy: pending }}
+          disabled={pending || state.syncing || !state.semesterId} onPress={() => { void load(); }} style={[styles.primary, (pending || state.syncing || !state.semesterId) && styles.disabled]}>
           {pending ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>{items ? `刷新${title}` : `读取${title}`}</Text>}
         </Pressable>
         {pending ? <Pressable accessibilityRole="button" accessibilityLabel="取消读取" onPress={cancel} style={styles.term}><Text style={styles.link}>取消读取</Text></Pressable> : null}
         {message ? <Text accessibilityRole="alert" style={styles.error}>{message}{items ? ' 已保留本次读取成功的数据。' : ''}</Text> : null}
         {items && !items.length ? <Text style={styles.description}>该学期暂无{title}记录。</Text> : null}
-        <Text style={styles.note}>连接校园网或学校 VPN 后读取。刷新应用或清除登录后需要重新登录。</Text>
       </>}
   </View>} /></SafeAreaView>;
 }
@@ -92,7 +95,8 @@ const AcademicCard = memo(function AcademicCard({ item }: { item: AcademicItem }
   </View>;
 });
 const styles = StyleSheet.create({
-  header: { gap: 16, marginBottom: 16 },
+  header: { gap: 10, marginBottom: 16 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 }, textAction: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 4 },
   screen: { flex: 1, backgroundColor: '#F7F8FA' }, content: { padding: 24, gap: 16, paddingBottom: 40 },
   title: { color: '#172133', fontSize: 28, fontWeight: '700' }, description: { color: '#39465A', fontSize: 16, lineHeight: 24 },
   note: { color: '#637086', fontSize: 14, lineHeight: 22 }, name: { color: '#172133', fontSize: 20, fontWeight: '600' },

@@ -3,13 +3,13 @@ import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, Sc
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RealEduClient } from '@/clients/RealEduClient';
 import { AuthError } from '@/clients/jiaowu/AuthError';
-import type { EduSession, LoginChallenge } from '@/types/edu';
+import type { Credentials, EduSession, LoginChallenge } from '@/types/edu';
 
 type LoginClient = Pick<RealEduClient, 'prepareLogin' | 'login' | 'logout'>;
 type Phase = 'idle' | 'preparing' | 'ready' | 'submitting' | 'signed-in' | 'error';
 
 export function LoginPanel({ client: providedClient, onSignedIn, onCleared, signedInSession, footer }: {
-  client?: LoginClient; onSignedIn?: (value: EduSession) => void; onCleared?: () => void;
+  client?: LoginClient; onSignedIn?: (value: EduSession, credentials: Credentials) => void | Promise<void>; onCleared?: () => void | Promise<void>;
   signedInSession?: EduSession; footer?: ReactNode;
 }) {
   const [client] = useState<LoginClient>(() => providedClient ?? new RealEduClient());
@@ -34,7 +34,7 @@ export function LoginPanel({ client: providedClient, onSignedIn, onCleared, sign
   function failure(error: unknown) {
     setChallenge(undefined);
     setPhase('error');
-    setMessage(error instanceof AuthError ? error.message : '登录未完成，请重新获取验证码后重试。');
+    setMessage(error instanceof AuthError ? error.code === 'network' ? '请连接校园网或学校 VPN 后登录' : error.message : '登录未完成，请重新获取验证码后重试。');
   }
 
   async function prepare() {
@@ -71,9 +71,10 @@ export function LoginPanel({ client: providedClient, onSignedIn, onCleared, sign
     try {
       const value = await client.login(credentials, answer);
       if (current !== generation.current) return;
+      await onSignedIn?.(value, credentials);
+      if (current !== generation.current) return;
       setSession(value);
       setPhase('signed-in');
-      onSignedIn?.(value);
     } catch (error) {
       if (current === generation.current) failure(error);
     } finally {
@@ -92,11 +93,11 @@ export function LoginPanel({ client: providedClient, onSignedIn, onCleared, sign
     setCaptcha('');
     setMessage('');
     setPhase('idle');
-    onCleared?.();
+    await onCleared?.();
   }
 
   return (
-    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
+    <SafeAreaView style={styles.screen} edges={['top', 'bottom', 'left', 'right']}>
       <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Text accessibilityRole="header" style={styles.title}>{session ? '已登录' : '教务登录'}</Text>
@@ -112,7 +113,7 @@ export function LoginPanel({ client: providedClient, onSignedIn, onCleared, sign
           ) : (
             <>
               <Text style={styles.description}>连接校园网或学校 VPN 后登录。</Text>
-              <Text style={styles.note}>学校入口使用 HTTP，请仅在可信网络下操作。账号密码不在本机保存。</Text>
+              <Text style={styles.note}>学校入口使用 HTTP，请在可信网络下操作。密码仅保存在系统钥匙串中。</Text>
               <View style={styles.group}>
                 <Text style={styles.label}>学号</Text>
                 <TextInput accessibilityLabel="学号" value={account} onChangeText={setAccount} editable={!pending}

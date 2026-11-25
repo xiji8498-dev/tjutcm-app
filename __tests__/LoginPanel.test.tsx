@@ -59,7 +59,7 @@ it('网络不可用时显示固定提示，并允许重新获取验证码', asyn
   client.prepareLogin.mockRejectedValueOnce(new AuthError('network'));
   await render(<LoginPanel client={client} />);
   await fireEvent.press(screen.getByRole('button', { name: '获取验证码' }));
-  expect(await screen.findByRole('alert')).toHaveTextContent('暂时无法连接教务系统，请检查校园网或学校 VPN 后重试。');
+  expect(await screen.findByRole('alert')).toHaveTextContent('请连接校园网或学校 VPN 后登录');
   await fireEvent.press(screen.getByRole('button', { name: '获取验证码' }));
   expect(await screen.findByLabelText('验证码图片')).toBeTruthy();
 });

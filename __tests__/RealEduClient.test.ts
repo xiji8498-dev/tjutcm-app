@@ -117,3 +117,16 @@ it('页面的取消信号会传到请求，并且不会清除仍有效的登录'
   await expect(pending).rejects.toMatchObject({ code: 'cancelled' });
   await expect(client.getSemesters()).resolves.toHaveLength(2);
 });
+
+it('从钥匙串会话恢复后复用原解析读取，退出销毁 Cookie，过期 Cookie 不构成网络会话', async () => {
+  const first = fixture(); await signIn(first.client);
+  const cookies = first.client.exportSessionCookies(); expect(cookies).toBeTruthy();
+  const second = fixture(); second.client.restoreSessionCookies(cookies);
+  expect(await second.client.getSemesters()).toEqual([TERM, OTHER_TERM]);
+  expect(await second.client.getGrades(TERM.id)).toHaveLength(26);
+  expect(second.calls.every((call) => !call.url.endsWith('LoginToXk'))).toBe(true);
+  expect(second.calls[0].headers.Cookie).toBe('JSESSIONID=fixture-session');
+  await second.client.logout(); expect(second.client.exportSessionCookies()).toBeNull();
+  second.client.restoreSessionCookies(JSON.stringify([{ name: 'JSESSIONID', value: 'expired-synthetic', path: '/jsxsd/', secure: false, expires: 1 }]));
+  await expect(second.client.getSemesters()).rejects.toMatchObject({ code: 'not-authenticated' });
+});
