@@ -48,7 +48,11 @@ export class SecureCredentialStore implements LoginStore {
   async signOut(): Promise<void> {
     // 先持久化退出标记，后续删除失败时冷启动也不能恢复旧账号。
     const marker = await SecureStore.setItemAsync(key('signed-out'), '1', options).then(() => true, () => false);
-    const results = await Promise.allSettled([this.delete('edu-login'), this.delete('chaoxing')]);
+    const results = await Promise.allSettled([
+      this.delete('edu-login'),
+      this.delete('chaoxing'),
+      this.delete('chaoxing-session'),
+    ]);
     if (!marker || results.some((result) => result.status === 'rejected')) throw new Error('本机凭据未能全部清除，请重试。');
   }
 }

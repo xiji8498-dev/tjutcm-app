@@ -305,3 +305,26 @@ npx expo start -c
    - 成绩、等级考试与考试安排沿用统一同步策略：校园网可达时自动同步、两次自动同步至少间隔 6 小时（`21600` 秒），同时在“我的”及各子页面支持随时手动同步，失败时保留本地缓存。
 
 提交说明：`阶段5.4：学习页`。原有 `docs/codex/login_capture/` 暂存录制文件保持原状不混入本阶段提交。
+
+## 阶段 5.5：学习通模块（登录加密、限频只读抓取、绑定验证与学习通标签页）
+
+日期：2026-11-25。严格按照 `DESIGN_V2.md` 第四、五、六节与 `docs/codex/login_capture/chaoxing/` 录制证据完成学习通只读模块与标签页。
+
+### 实现说明
+
+1. **模块分层与类型结构（与教务模块保持一致）**：
+   - 新增领域模型 `src/types/chaoxing.ts`、只读接口 `src/clients/ChaoxingClient.ts`、虚构演示客户端与数据 `src/clients/MockChaoxingClient.ts` / `src/mock/chaoxingDemoData.ts`、真实实现 `src/clients/RealChaoxingClient.ts`，以及 `src/clients/chaoxing/{ChaoxingError,crypto,http,parser}.ts`。
+2. **登录加密、Cookie 隔离与会话过期单次自动重登**：
+   - 根据录制保存的 `login.js` 实测实现 AES-128-CBC 加密（UTF-8 `Key = IV = transferKey`，PKCS#7 填充，输出 Base64，默认密钥 `u2oh6Vu^HWe4_AES`，若登录页引用脚本提供新 16 位密钥则优先读取），对手机号 `uname` 与密码 `password` 加密后提交 `/fanyalogin`。
+   - 新增纯 JavaScript 依赖 `crypto-js` 与类型定义 `@types/crypto-js`，无原生代码，兼容 Expo Go 与本地 Xcode 构建。
+   - `ChaoxingCookieJar` 区分 `.chaoxing.com` 全局认证 Cookie 与各子域（`mooc1-1`、`mooc2-ans`、`mooc1`）的 host-only 路由 Cookie；iOS 端统一走 HTTPS 避免触发非学校域名的 ATS 拦截。
+   - 会话过期跳转到登录页时，`RealChaoxingClient` 自动从系统钥匙串读取已绑定的手机号与密码尝试重登**最多一次**；重登成功则更新会话继续读取，仍失败则立即停止并提示用户前往“我的”页重新验证绑定。
+3. **只读抓取顺序与限频保护**：
+   - 严格遵循先读取课程列表（`/visit/interaction` → `/mooc-ans/visit/courselistdata`），再逐门进行中课程读取导航、作业列表（`/mooc2/work/list`）和考试列表（`/exam-ans/mooc2/exam/exam-list`）。
+   - 两门课请求之间强制至少间隔 **1 秒（1000ms）**，`ConcurrencyLimiter` 限制任意时刻最多 **1～2 个并发请求**；单门课读取异常时保留其余成功课程并提示部分课程读取失败。
+   - **严格只读**：不包含任何签到、提交作业、在线答题、刷课或学习行为统计写请求。
+4. **“我的”页真实登录验证绑定与“学习通”标签页**：
+   - “我的”页点击“绑定学习通”时先调用 `chaoxingClient.login` 真实校验账号密码，验证通过后才将凭据存入系统钥匙串（`expo-secure-store`），失败则不保存并提示原因；支持查看打码手机号、上次同步时间与解绑清理。
+   - “学习通”标签页覆盖未绑定引导（跳转“我的”）、作业分区（课程名、标题、截止时间、`未交 / 已交 / 已批改` 状态，距离截止 48 小时内的未交作业自动标红显示“快到期”并排在最前）、考试分区（课程名、标题、起止时间、状态）、下拉手动刷新、打开页面 **30 分钟**自动同步节流，以及离线/失败时保留本地缓存并展示上次更新时间。
+5. **单元测试与提交**：
+   - 新增 `__tests__/fixtures/chaoxing/chaoxingCapture.fixtures.ts`、`__tests__/chaoxing-parser.test.ts`、`__tests__/RealChaoxingClient.test.ts`、`__tests__/ChaoxingScreen.test.tsx` 并更新 `__tests__/ProfileScreen.test.tsx`。提交说明：`阶段5.5：学习通`。

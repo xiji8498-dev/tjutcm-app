@@ -1,3 +1,4 @@
+import type { ChaoxingCacheData } from '@/types/chaoxing';
 import type { Course, Exam, Grade, LevelExam, Semester } from '@/types/edu';
 
 export type AcademicKind = 'timetable' | 'exams' | 'grades';
@@ -11,6 +12,7 @@ export interface AccountCache {
   semesterId: string;
   data: Record<string, AcademicData>;
   levelExams?: LevelExam[];
+  chaoxing?: ChaoxingCacheData;
   lastSyncAt: string | null;
   settings: Record<string, TimetableSettings>;
 }
@@ -24,6 +26,36 @@ export interface AccountCacheStore {
 }
 
 const nullableString = (value: unknown) => value === null || typeof value === 'string';
+const validHomeworkStatuses = new Set(['unsubmitted', 'submitted', 'graded']);
+const validExamStatuses = new Set(['upcoming', 'pending', 'in_progress', 'completed', 'expired']);
+
+function validChaoxingCache(value: unknown): value is ChaoxingCacheData {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const cx = value as ChaoxingCacheData;
+  if (cx.lastSyncAt !== null && (typeof cx.lastSyncAt !== 'string' || !Number.isFinite(Date.parse(cx.lastSyncAt)))) {
+    return false;
+  }
+  if (!Array.isArray(cx.courses) || !cx.courses.every((course) => course
+    && typeof course.id === 'string' && typeof course.courseId === 'string'
+    && typeof course.clazzId === 'string' && typeof course.cpi === 'string'
+    && typeof course.name === 'string' && typeof course.teacher === 'string'
+    && typeof course.ended === 'boolean')) return false;
+  if (!Array.isArray(cx.homework) || !cx.homework.every((item) => item
+    && typeof item.id === 'string' && typeof item.courseId === 'string'
+    && typeof item.clazzId === 'string' && typeof item.courseName === 'string'
+    && typeof item.title === 'string' && typeof item.rawStatus === 'string'
+    && validHomeworkStatuses.has(item.status)
+    && nullableString(item.deadline) && nullableString(item.remainingText))) return false;
+  if (!Array.isArray(cx.exams) || !cx.exams.every((item) => item
+    && typeof item.id === 'string' && typeof item.courseId === 'string'
+    && typeof item.clazzId === 'string' && typeof item.courseName === 'string'
+    && typeof item.title === 'string' && typeof item.rawStatus === 'string'
+    && validExamStatuses.has(item.status)
+    && nullableString(item.startTime) && nullableString(item.endTime) && nullableString(item.timeText))) return false;
+  if (cx.partialCourseErrors !== undefined && (!Array.isArray(cx.partialCourseErrors)
+    || !cx.partialCourseErrors.every((name) => typeof name === 'string'))) return false;
+  return true;
+}
 
 /** 损坏缓存不进入界面。密码、Cookie、学习通手机号不属于缓存结构。 */
 export function validAccountCache(value: unknown, accountId: string): value is AccountCache {
@@ -38,6 +70,7 @@ export function validAccountCache(value: unknown, accountId: string): value is A
     && nullableString(item.writtenScore) && nullableString(item.machineScore) && nullableString(item.totalScore)
     && nullableString(item.writtenLevel) && nullableString(item.machineLevel) && nullableString(item.totalLevel)
     && nullableString(item.examDate)))) return false;
+  if (cache.chaoxing !== undefined && !validChaoxingCache(cache.chaoxing)) return false;
   if (!cache.semesters.every((s) => s && typeof s.id === 'string' && typeof s.name === 'string'
     && (s.startDate === null || typeof s.startDate === 'string') && (s.periodTimes === undefined || Array.isArray(s.periodTimes)
       && s.periodTimes.every((p) => p && Number.isInteger(p.period) && p.period >= 1 && p.period <= 20
