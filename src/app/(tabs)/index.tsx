@@ -1,5 +1,2 @@
-import { AcademicScreen } from '@/features/edu/AcademicScreen';
-
-export default function TimetableScreen() {
-  return <AcademicScreen kind="timetable" />;
-}
+import { TimetableScreen } from '@/features/timetable/TimetableScreen';
+export default TimetableScreen;

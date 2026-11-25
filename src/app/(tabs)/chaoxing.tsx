@@ -1,8 +1,11 @@
+import { useMemo } from 'react';
+import { useAppTheme, type AppTheme } from '@/theme/useAppTheme';
 import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useEdu } from '@/features/edu/EduProvider';
 
 export default function ChaoxingScreen() {
+  const theme = useAppTheme(), styles = useMemo(() => makeStyles(theme), [theme]);
   const { chaoxingPhone } = useEdu();
   return <View style={styles.screen}>
     <Text accessibilityRole="header" style={styles.title}>学习通</Text>
@@ -14,8 +17,8 @@ export default function ChaoxingScreen() {
     <Text style={styles.text}>学习通使用公网，无需校园网。此阶段只保存账号，不进行真实登录或同步。</Text>
   </View>;
 }
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F7F8FA', padding: 24, gap: 16 }, title: { color: '#172133', fontSize: 28, fontWeight: '700' },
-  heading: { color: '#172133', fontSize: 20, fontWeight: '600', marginTop: 12 }, text: { color: '#637086', fontSize: 16, lineHeight: 24 },
-  link: { color: '#2459A6', fontSize: 17, paddingVertical: 14 },
+const makeStyles = (theme: AppTheme) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: theme.background, padding: 24, gap: 16 }, title: { color: theme.text, fontSize: 28, fontWeight: '700' },
+  heading: { color: theme.text, fontSize: 20, fontWeight: '600', marginTop: 12 }, text: { color: theme.muted, fontSize: 16, lineHeight: 24 },
+  link: { color: theme.accent, fontSize: 17, paddingVertical: 14 },
 });

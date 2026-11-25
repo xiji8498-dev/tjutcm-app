@@ -1,5 +1,5 @@
 import { DomUtils as D, parseDocument } from 'htmlparser2';
-import type { Course, Exam, Grade, Semester, Weekday } from '@/types/edu';
+import type { Course, Exam, Grade, PeriodTime, Semester, Weekday } from '@/types/edu';
 import { EduDataError } from './EduDataError';
 
 type Element = ReturnType<typeof D.getElementsByTagName>[number];
@@ -34,8 +34,10 @@ function termOptions(doc: Document, name: string) {
 }
 export function parseSemesters(html: string): Semester[] {
   const values = termOptions(academicDocument(html), 'xnxq01id');
+  const periodTimes = parsePeriodTimes(html);
   return values.map((o, index) => ({ id: o.value, name: o.label, current: o.selected || (!values.some((v) => v.selected) && index === 0),
-    startDate: null, endDate: null, weekCount: null }));
+    startDate: null, endDate: null, weekCount: null,
+    ...(o.value === (values.find((value) => value.selected) ?? values[0]).value && periodTimes.length ? { periodTimes } : {}) }));
 }
 export function selectedSemester(html: string): string {
   const values = termOptions(academicDocument(html), 'xnxq01id');
@@ -84,21 +86,47 @@ export function gradeQuery(html: string, semester: Semester): Record<string, str
 }
 
 export function parseWeeks(value: string): number[] {
-  const match = /^([\d,，\-－\s]+)[（(](单|双)?周[）)]$/.exec(value.trim());
+  const normalized = value.replace(/\s/g, '').replace(/[，、]/g, ',').replace(/[－—–~～]/g, '-').replace(/（/g, '(').replace(/）/g, ')');
+  // 录制原文如 1-6,8-15(周)、4-10,14-16(双周)，同时兼容 V2 指定的“周(单)”形式。
+  const match = /^([\d,-]+)(?:\((单|双)?周\)|周(?:\((单|双)(?:周)?\))?)$/.exec(normalized);
   if (!match) fail();
   const weeks = new Set<number>();
-  for (const part of match[1].replace(/\s/g, '').split(/[,，]/)) {
+  const parity = match[2] ?? match[3];
+  for (const part of match[1].split(',')) {
     const range = /^(\d{1,2})(?:[-－](\d{1,2}))?$/.exec(part);
     if (!range) fail();
     const start = Number(range[1]), end = Number(range[2] ?? range[1]);
     if (start < 1 || end > 60 || start > end) fail();
-    for (let week = start; week <= end; week++) if (!match[2] || week % 2 === (match[2] === '单' ? 1 : 0)) weeks.add(week);
+    for (let week = start; week <= end; week++) if (!parity || week % 2 === (parity === '单' ? 1 : 0)) weeks.add(week);
   }
   if (!weeks.size) fail();
   return [...weeks].sort((a, b) => a - b);
 }
 function cells(row: Element): Element[] { return row.children.filter((el): el is Element => el.type === 'tag' && ['td', 'th'].includes(el.name)); }
 function table(doc: Document, id: string): Element { return D.getElementById(id, doc.children, true) ?? fail(); }
+
+export function parsePeriodTimes(html: string): PeriodTime[] {
+  const doc = academicDocument(html), result = new Map<number, PeriodTime>();
+  for (const row of D.getElementsByTagName('tr', doc.children, true)) {
+    const columns = cells(row);
+    if (!columns.length) continue;
+    // 只看明确编号的节次表头或两列时间表；不从课程内容、开考时间或“大节”猜钟点。
+    const label = text(columns[0]);
+    const match = /^(?:第)?(\d{1,2})节?(?:\s*(\d{1,2}:\d{2}\s*[-—–~～至]\s*\d{1,2}:\d{2}))?$/.exec(label);
+    if (!match) continue;
+    const range = match[2] ?? (columns.length === 2 ? text(columns[1]) : '');
+    const times = /^(\d{1,2}:\d{2})\s*[-—–~～至]\s*(\d{1,2}:\d{2})$/.exec(range);
+    if (!times) continue;
+    const period = Number(match[1]), startTime = times[1].padStart(5, '0'), endTime = times[2].padStart(5, '0');
+    if (period < 1 || period > 20 || ![startTime, endTime].every((time) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) || startTime >= endTime) return [];
+    const previous = result.get(period);
+    if (previous && (previous.startTime !== startTime || previous.endTime !== endTime)) return [];
+    result.set(period, { period, startTime, endTime });
+  }
+  const sorted = [...result.values()].sort((a, b) => a.period - b.period);
+  if (sorted.some((item, i) => i > 0 && item.startTime < sorted[i - 1].endTime)) return [];
+  return sorted;
+}
 
 export function parseTimetable(html: string, semesterId: string): Course[] {
   const doc = academicDocument(html), grid = table(doc, 'kbtable');

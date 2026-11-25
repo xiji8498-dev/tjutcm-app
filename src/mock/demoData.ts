@@ -42,6 +42,16 @@ export const demoData: AcademicSnapshot = {
       teacher: '演示教师己', location: '演示体育馆', weekday: 5,
       startPeriod: 7, endPeriod: 8, weeks: allWeeks.filter((week) => week % 2 === 1),
     },
+    {
+      id: 'course-7', semesterId: 'demo-2026-autumn', name: '针灸学（冲突演示）',
+      teacher: '演示教师庚', location: '演示教学楼 A106', weekday: 1,
+      startPeriod: 2, endPeriod: 3, weeks: [...allWeeks],
+    },
+    {
+      id: 'course-8', semesterId: 'demo-2026-autumn', name: '实验课（晚课演示）',
+      teacher: '演示教师辛', location: '演示实验楼 B301', weekday: 6,
+      startPeriod: 9, endPeriod: 11, weeks: allWeeks.filter((week) => week % 2 === 0),
+    },
   ],
   exams: [
     {

@@ -10,7 +10,7 @@ void SplashScreen.preventAutoHideAsync().catch(() => {});
 export default function RootLayout() {
   return (
     <EduProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="auto" />
       <AuthNavigator />
     </EduProvider>
   );

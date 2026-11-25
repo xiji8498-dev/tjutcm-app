@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useAppTheme, type AppTheme } from '@/theme/useAppTheme';
+import { useMemo, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import Constants from 'expo-constants';
 import { showDeveloperSwitch } from '@/config';
@@ -7,6 +8,7 @@ import { type TimetableSettings } from '@/storage/accountCache';
 import { validStartDate } from '@/features/edu/settings';
 
 export default function ProfileScreen() {
+  const theme = useAppTheme(), styles = useMemo(() => makeStyles(theme), [theme]);
   const state = useEdu();
   const [confirmation, setConfirmation] = useState<'logout' | 'clear' | 'unbind' | null>(null);
   const [phone, setPhone] = useState(''), [password, setPassword] = useState('');
@@ -84,7 +86,7 @@ export default function ProfileScreen() {
         <Text style={styles.label}>学期开始日期</Text>
         <TextInput accessibilityLabel="学期开始日期" value={date} onChangeText={(value) => setDateDraft({ key: dateKey, value })} placeholder="YYYY-MM-DD" maxLength={10}
           autoCorrect={false} autoCapitalize="none" editable={!!state.semesterId && !busy} style={styles.input} />
-        <Text style={styles.note}>默认采用教务日期；未提供时可手动填写。周视图将在后续阶段使用这些设置。</Text>
+        <Text style={styles.note}>默认采用教务日期；未提供时可手动填写。周数按该日期所在的周一开始计算。</Text>
         <Pressable accessibilityRole="button" disabled={!state.semesterId || busy} onPress={() => {
           if (date && !validStartDate(date)) { setMessage('请输入有效日期，格式为 YYYY-MM-DD。'); return; }
           void updateSettings({ ...state.settings, startDate: date || null });
@@ -114,14 +116,14 @@ export default function ProfileScreen() {
     </Modal>
   </KeyboardAvoidingView>;
 }
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F7F8FA' }, content: { padding: 24, paddingBottom: 48, gap: 32 },
-  section: { gap: 12 }, title: { color: '#172133', fontSize: 21, fontWeight: '700' }, name: { color: '#172133', fontSize: 26, fontWeight: '600' },
-  text: { color: '#39465A', fontSize: 16, lineHeight: 24 }, note: { color: '#637086', fontSize: 14, lineHeight: 22 },
-  label: { color: '#172133', fontSize: 16, fontWeight: '600' }, row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, gap: 12 },
-  rowLabel: { flex: 1, color: '#39465A', fontSize: 16, lineHeight: 24 }, input: { minHeight: 48, borderWidth: 1, borderColor: '#A4AEBC', borderRadius: 8, padding: 12, fontSize: 17, color: '#172133', backgroundColor: '#FFFFFF' },
-  primary: { minHeight: 50, borderRadius: 8, backgroundColor: '#2459A6', alignItems: 'center', justifyContent: 'center' },
-  buttonText: { color: '#FFFFFF', fontSize: 17, fontWeight: '600' }, disabled: { opacity: 0.45 }, action: { minHeight: 48, justifyContent: 'center' },
-  link: { color: '#2459A6', fontSize: 16, fontWeight: '600' }, danger: { color: '#A12727', fontSize: 16, fontWeight: '600' }, feedback: { color: '#39465A', fontSize: 15, lineHeight: 23 },
-  backdrop: { flex: 1, backgroundColor: '#00000066', padding: 24, justifyContent: 'center' }, dialog: { backgroundColor: '#FFFFFF', borderRadius: 12, padding: 24, gap: 16, maxWidth: 480, width: '100%', alignSelf: 'center' },
+const makeStyles = (theme: AppTheme) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: theme.background }, content: { padding: 24, paddingBottom: 48, gap: 32 },
+  section: { gap: 12 }, title: { color: theme.text, fontSize: 21, fontWeight: '700' }, name: { color: theme.text, fontSize: 26, fontWeight: '600' },
+  text: { color: theme.secondary, fontSize: 16, lineHeight: 24 }, note: { color: theme.muted, fontSize: 14, lineHeight: 22 },
+  label: { color: theme.text, fontSize: 16, fontWeight: '600' }, row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, gap: 12 },
+  rowLabel: { flex: 1, color: theme.secondary, fontSize: 16, lineHeight: 24 }, input: { minHeight: 48, borderWidth: 1, borderColor: theme.inputBorder, borderRadius: 8, padding: 12, fontSize: 17, color: theme.text, backgroundColor: theme.surface },
+  primary: { minHeight: 50, borderRadius: 8, backgroundColor: theme.button, alignItems: 'center', justifyContent: 'center' },
+  buttonText: { color: theme.buttonText, fontSize: 17, fontWeight: '600' }, disabled: { opacity: 0.45 }, action: { minHeight: 48, justifyContent: 'center' },
+  link: { color: theme.accent, fontSize: 16, fontWeight: '600' }, danger: { color: theme.danger, fontSize: 16, fontWeight: '600' }, feedback: { color: theme.secondary, fontSize: 15, lineHeight: 23 },
+  backdrop: { flex: 1, backgroundColor: '#00000066', padding: 24, justifyContent: 'center' }, dialog: { backgroundColor: theme.surface, borderRadius: 12, padding: 24, gap: 16, maxWidth: 480, width: '100%', alignSelf: 'center' },
 });

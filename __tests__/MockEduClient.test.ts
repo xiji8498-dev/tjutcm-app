@@ -12,7 +12,7 @@ describe('MockEduClient', () => {
       const courses = await client.getTimetable(semester.id);
       const exams = await client.getExams(semester.id);
       const grades = await client.getGrades(semester.id);
-      expect(courses).toHaveLength(6);
+      expect(courses).toHaveLength(8);
       expect(exams.length).toBeGreaterThanOrEqual(3);
       expect(grades.length).toBeGreaterThanOrEqual(3);
       for (const record of [...courses, ...exams, ...grades]) {

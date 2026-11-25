@@ -31,7 +31,10 @@ export function validAccountCache(value: unknown, accountId: string): value is A
     || !cache.settings || typeof cache.settings !== 'object' || Array.isArray(cache.settings)
     || (cache.lastSyncAt !== null && (typeof cache.lastSyncAt !== 'string' || !Number.isFinite(Date.parse(cache.lastSyncAt))))) return false;
   if (!cache.semesters.every((s) => s && typeof s.id === 'string' && typeof s.name === 'string'
-    && (s.startDate === null || typeof s.startDate === 'string'))) return false;
+    && (s.startDate === null || typeof s.startDate === 'string') && (s.periodTimes === undefined || Array.isArray(s.periodTimes)
+      && s.periodTimes.every((p) => p && Number.isInteger(p.period) && p.period >= 1 && p.period <= 20
+        && typeof p.startTime === 'string' && typeof p.endTime === 'string'
+        && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(p.startTime) && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(p.endTime) && p.startTime < p.endTime)))) return false;
   for (const [term, data] of Object.entries(cache.data)) {
     if (!data || typeof data !== 'object') return false;
     for (const kind of ['timetable', 'exams', 'grades'] as const) {
@@ -39,8 +42,11 @@ export function validAccountCache(value: unknown, accountId: string): value is A
       if (items === undefined) continue;
       if (!Array.isArray(items) || !items.every((item) => item && typeof item.id === 'string' && item.semesterId === term
         && (kind === 'timetable' ? 'name' in item && typeof item.name === 'string' && 'weeks' in item && Array.isArray(item.weeks)
-          && item.weeks.every((week) => Number.isInteger(week)) && 'weekday' in item && item.weekday >= 1 && item.weekday <= 7
-          && 'startPeriod' in item && Number.isInteger(item.startPeriod) && 'endPeriod' in item && Number.isInteger(item.endPeriod)
+          && item.weeks.every((week) => Number.isInteger(week) && week >= 1 && week <= 60)
+          && 'teacher' in item && typeof item.teacher === 'string' && 'location' in item && typeof item.location === 'string'
+          && 'weekday' in item && Number.isInteger(item.weekday) && item.weekday >= 1 && item.weekday <= 7
+          && 'startPeriod' in item && Number.isInteger(item.startPeriod) && item.startPeriod >= 1
+          && 'endPeriod' in item && Number.isInteger(item.endPeriod) && item.endPeriod >= item.startPeriod && item.endPeriod <= 20
           : 'courseName' in item && typeof item.courseName === 'string'))) return false;
     }
   }

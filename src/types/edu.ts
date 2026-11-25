@@ -1,6 +1,12 @@
 /** 演示与真实客户端共用的领域类型；日期为 ISO 格式，时间为当地 HH:mm。 */
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
+export interface PeriodTime {
+  period: number;
+  startTime: string;
+  endTime: string;
+}
+
 export interface Semester {
   id: string;
   name: string;
@@ -8,6 +14,8 @@ export interface Semester {
   endDate: string | null;
   weekCount: number | null;
   current?: boolean;
+  /** 仅在教务 HTML 明确给出节次与钟点映射时保存，缺失时使用独立配置。 */
+  periodTimes?: PeriodTime[];
 }
 
 export interface Course {

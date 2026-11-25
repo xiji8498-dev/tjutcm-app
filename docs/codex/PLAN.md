@@ -213,3 +213,61 @@ npx expo start -c
 按 `i` 打开 iOS 模拟器，或在 iPhone Expo Go 扫码。开发模式可用登录页“开发预览 · 查看虚构演示”检查新导航；真实首次登录需校园网/VPN。成功同步后关闭再打开，断网应直接看到缓存；“我的”退出时先点取消，再确认退出，确认回登录页。学习通本阶段只测试账号本机保存与解绑。
 
 提交信息：`阶段5.1：登录门禁和新标签结构`。原先已暂存的 `docs/codex/login_capture/` 文件保留原暂存状态，不混入本阶段提交或推送。
+
+## 阶段 5.2：课表周视图
+
+日期：2026-11-25。本阶段基于已获用户授权合并的阶段 5.1（PR #2），不修改登录协议、同步策略或缓存写入机制。
+
+### 开源参考与设计判断
+
+通过 GitHub 搜索 `timetable react native`、`课程表 app`、`WakeUp CourseAdapter`，选取以下三个项目。已阅读各自 README 与 LICENSE，查看公开界面截图和相关模块；仅借鉴思路，所有 TypeScript 和网格代码独立编写，没有复制代码、样式、图片或依赖整套项目，也没有引入 GPL 实现。
+
+| 项目 | 核实的协议 | 参考内容与本项目取舍 |
+| --- | --- | --- |
+| [Dennitz/Timetable / Clean Timetable](https://github.com/Dennitz/Timetable) | [MIT](https://github.com/Dennitz/Timetable/blob/master/LICENSE) | 查看 README 截图与 TimetableWeek：周范围标题、按天组织、课程名与教室的层级；本项目按 V2 使用七列节次网格，不沿用其列表、Redux、Moment 或旧导航。 |
+| [dorkyboi/react-native-calendar-timetable](https://github.com/dorkyboi/react-native-calendar-timetable) | [MIT](https://github.com/dorkyboi/react-native-calendar-timetable/blob/master/LICENSE) | 查看 README 截图、列/时间轴布局说明和 eventsPreparer：时间轴与课程块分离，重叠事件先整理再布局；本项目以节次区间扫描合并重叠组，不按 1440 分钟建表，不复制其算法或组件。 |
+| [liuzhenghang/CourseAdapter](https://github.com/liuzhenghang/CourseAdapter) | [MIT](https://github.com/liuzhenghang/CourseAdapter/blob/master/LICENSE) | 经搜索到的 WakeUp 适配器 fork 定位原仓库，读 Parser、Course 与 Common 的模型/接口：学校解析与统一课程模型分离，课程基本信息与上课时段分开；本项目保留已有 `/jsxsd/` 解析，补充可测试的周次兼容函数，不移植 Kotlin/Jsoup 代码，也不输出课程或用户原始数据到日志。 |
+
+六项设计选择：
+
+1. 用户与任务：学生在 iPhone 查看本周排课，主检查视口 390×844，同时检查窄屏、深色模式和大字号。
+2. 主角与主动作：首屏直接显示周数、日期和网格；滑动换周，点课程看详情。刷新和设置是次要动作。
+3. 基线与偏离：沿用蓝灰导航与系统字体；按周一至周日横排，节次纵排，冲突组以角标进入全部课程，防止块相互遮盖。
+4. 方向：以可读的课程块和准确的日期为中心，让一周安排占据首屏。
+5. 字体、色彩与视觉：系统字；固定八组柔和色板，课程名称哈希决定索引，深浅模式分别选择高对比文字；非本周使用灰色并标明。无生成图片。
+6. 动效与状态：使用原生水平分页 FlatList，只绘制当前与相邻周网格；保留明确的前后周按钮、选周、回到本周；弹窗可关闭，覆盖未同步、空课表、日期缺失和学期范围外状态。
+
+### 数据、校历与时间
+
+- 领域模型继续复用已有 `Course`（名、师、地点、星期、开始/结束节、周次列表），展示适配增加固定名称哈希色与本周标记，不修改已有缓存数据或真实登录、同步、课表查询协议。
+- `parseWeeks` 兼容用户五类写法与原录制的 `1-6,8-15(周)`、`3-9,11,13,15,17,18(周)`、`12,14,16(双周)`、`4-10,14-16(双周)` 等，统一去重排序并校验 1—60 周；坏格式不静默生成排课。新增 `week-excerpts.json` 从原 `login_capture/.../pages/00016-timetable.html` 提取全部去重周次，测试自包含，不依赖用户尚未提交的整份录制。
+- `Semester.periodTimes` 是向后兼容的可选字段。`parseSemesters` 从同一课表 HTML 读取明确逐节钟点，随后沿已有学期缓存写入；只认编号和时间范围，不从课程块、考试时间或“大节”猜作息。原录制没有钟点。部分缺失时逐节回退到 `src/config/periodTimes.ts`，其 11 节时间为**待核对的通用示例**，不是学校事实；12—20 节没有配置时显示未配置。课程详情显示范围钟点并注明教务/配置来源。
+- 日期按北京时间的民用日期运算，用 UTC 日序进行加减以避开设备时区和 DST；第 1 周为开学日期所在的周一至周日。跨年、闰年、周日/周一边界、手动日期与返回前台均有处理。没有开学日期时仍可选周次，但不显示虚构日期；没有结束日/总周数时不从最后排课周断言学期结束。未知总周数默认提供 30 周浏览，按已知排课扩展至最多 60 周，并在选择器注明不是学校校历。
+- 过滤后按星期/节次区间分组，传递重叠形成单一角标入口，详情保留全部课程；单/双周不同时上课不判冲突。灰色课程不能触发本周冲突提示；周末隐藏导致空视图时也有明确说明。
+
+### 界面与依赖
+
+- `TimetableScreen` 自绘日期行、节次时间列与 `View` 网格；使用已有 RN 水平分页 `FlatList`，固定页面布局、最多绘制当前及前后周的 `WeekGrid`，其余仅留空壳；分页状态不触发网络。相邻页从无障碍树隐藏，当前日期明确标记为今天。宽度变化重建分页列表并保留周数，修复实测窄屏重排后的空白网格；直接跳周也重建初始窗口，避免旧窗口清空产生瞬态 x=0 回调而跳回第 1 周。系统字体放大时同步增加节次行高和时间列宽。
+- 周选择、回到本周、前后周按钮、学期选择、设置入口、刷新、可滚动课程详情均可操作。顶部不重复占用课表导航标题；工具区压缩，320px 教室号保持单行并在原生端允许轻微缩放，完整地点在无障碍标签/详情保留。
+- `useAppTheme` 提供深浅主题及八组课程配色，静态文字对比度至少 4.5:1；`app.json` 改为 automatic。为进入“我的”设置、登录与学习时视觉连贯，仅把现有颜色映射到主题，不重写这些页面逻辑；根状态栏自动明暗，导航栏/标签栏同步主题。
+- 本阶段没有新增课程表组件库、Moment、Redux 或 pager；新增官方 `expo-system-ui ~58.0.7`，通过 `npx expo install expo-system-ui` 安装，以支持 Android 原生构建的自动主题，属于 Expo SDK 58 配套能力。`CI=1 npx expo install --check` 返回匹配。Expo Go/iOS 模拟器/Xcode 免费 Apple ID 本地 Release 工作流保留，不要求 EAS。
+- 实现前阅读 [SDK 58](https://docs.expo.dev/versions/v58.0.0/)、[Expo 文档索引](https://docs.expo.dev/llms.txt)、[颜色主题](https://docs.expo.dev/develop/user-interface/color-themes.md)、[SystemUI](https://docs.expo.dev/versions/v58.0.0/sdk/system-ui.md)、[FlatList](https://reactnative.dev/docs/flatlist)、[useColorScheme](https://reactnative.dev/docs/usecolorscheme)。实际使用 GitHub 连接及联网安装成功；没有声称修改了 Codex Internet access 开关。
+
+### 界面走查与验收边界
+
+- 最终检查：`npm test` 18 组、190 项通过；`npx tsc --noEmit`、`npm run lint`、`git diff --check` 全通过。`CI=1 EXPO_OFFLINE=1 npx expo export --platform ios --output-dir .build/expo-stage5-2-final` 成功（1228 模块、iOS Hermes 包约 2.9 MB），产物忽略；依赖兼容检查通过。
+- 主 Agent 在真实本机 Expo Web 的 390×844 与 320×740 检查网格、今天高亮、跨月横向分页、课程冲突详情、宽度切换与教室号。窄屏重排空白已实际复现、修复并加入回归；首次截图约 Y=347 的课程起点通过去重标题、合并工具区提前到约 Y=247（320px）。
+- oil-ui 独立评审 `/root/stage52_visual` 在 Chrome 390/320px 评了 8/10，建议教室码不拆行和压缩首屏，均已修正；独立 UX `/root/stage52_ux` 从页面自行选择“查今天何时何地上课”，发现详情缺钟点，已补。Chrome 自动翻译的错误字词不作产品缺陷；主 Agent IAB 使用原始中文复查。评审消息与截图留在本次工具/子任务记录。
+- 深色主题已用组件切换与色板对比度测试验证，尚未在真实手机上完成系统深色、字体放大、触摸手势和连续滑动帧率验收；不能把 Web 滚动或 JS 导出当作真机性能证明。学校登录、学校作息和校历仍由用户在校园网设备实测，不提交真实凭据。
+
+### 看效果与手机重点检查
+
+合并本阶段 PR 后运行 `git pull`、`npm install`、`npx expo start -c`，按 `i` 或在 iPhone Expo Go 扫码。开发模式的虚构演示会自动展示周视图；真实账号先按原流程登录/同步，缺开学日期到“我的”填写。重点检查：
+
+1. 连续左右滑动、选任意周、回到本周；跨月/跨年日期与今天高亮是否正确。
+2. 周一重叠课点角标后是否两门都在；单双周不应误报冲突，同名颜色不随换周改变。
+3. 灰色课、周末开关和开学日期保存后是否立即生效；重开应用后设置/缓存是否保留。
+4. 周六第 9—11 节晚课是否完整、教室号与详情可读；窄屏、系统大字号、深色模式以及上下/左右手势是否互相干扰。
+5. 按学校真实作息核对并修改 `src/config/periodTimes.ts`，不要把当前配置示例当成学校钟点。
+
+本阶段提交信息：`阶段5.2：课表周视图`。原有 `login_capture` 暂存文件保持不变，本阶段仅提交提取出的无个人信息周次节选。完成提交与 PR 后停止，等待下一条消息。

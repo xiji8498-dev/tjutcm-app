@@ -9,6 +9,7 @@
 - exams.html：pages/00036-exams.html 的 #dataList。
 - grade-query.html：pages/00046-grades.html 的 kscjQueryForm。
 - grades.html：pages/00051-exams.html 的 #dataList；录制文件名分类错误，实际为成绩。
+- week-excerpts.json：pages/00016-timetable.html 中“周次(节次)”的去重周次原文；仅含周次与来源路径，不含课程名或个人数据。
 - conwork.js.txt：scripts/00001-other.js，编码表已被原录制器隐藏。
 
 只保留表单/表格 DOM，不包含导航、其他个人资料、脚本或会话值（单独的编码脚本除外）。原有脱敏占位符保持原样。测试在内存中将学期选项和查询字段替换为合成值，登录使用合成身份和编码表，不恢复任何秘密。正式代码不导入这些文件；测试不依赖尚未提交的整份录制目录。

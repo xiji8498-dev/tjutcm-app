@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useAppTheme, type AppTheme } from '@/theme/useAppTheme';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RealEduClient } from '@/clients/RealEduClient';
@@ -12,6 +13,7 @@ export function LoginPanel({ client: providedClient, onSignedIn, onCleared, sign
   client?: LoginClient; onSignedIn?: (value: EduSession, credentials: Credentials) => void | Promise<void>; onCleared?: () => void | Promise<void>;
   signedInSession?: EduSession; footer?: ReactNode;
 }) {
+  const theme = useAppTheme(), styles = useMemo(() => makeStyles(theme), [theme]);
   const [client] = useState<LoginClient>(() => providedClient ?? new RealEduClient());
   const [account, setAccount] = useState('');
   const [password, setPassword] = useState('');
@@ -161,22 +163,22 @@ export function LoginPanel({ client: providedClient, onSignedIn, onCleared, sign
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F7F8FA' },
+const makeStyles = (theme: AppTheme) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: theme.background },
   content: { padding: 24, gap: 16, paddingBottom: 40 },
-  title: { color: '#172133', fontSize: 28, fontWeight: '700' },
-  description: { color: '#39465A', fontSize: 16, lineHeight: 24 },
-  note: { color: '#637086', fontSize: 14, lineHeight: 22 },
-  name: { color: '#172133', fontSize: 22, fontWeight: '600' },
+  title: { color: theme.text, fontSize: 28, fontWeight: '700' },
+  description: { color: theme.secondary, fontSize: 16, lineHeight: 24 },
+  note: { color: theme.muted, fontSize: 14, lineHeight: 22 },
+  name: { color: theme.text, fontSize: 22, fontWeight: '600' },
   group: { gap: 12 },
-  label: { color: '#172133', fontSize: 16, fontWeight: '600' },
-  input: { minHeight: 48, borderWidth: 1, borderColor: '#A4AEBC', borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10, fontSize: 17, color: '#172133', backgroundColor: '#FFFFFF' },
+  label: { color: theme.text, fontSize: 16, fontWeight: '600' },
+  input: { minHeight: 48, borderWidth: 1, borderColor: theme.inputBorder, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10, fontSize: 17, color: theme.text, backgroundColor: theme.surface },
   captchaRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
-  captchaImage: { width: 140, height: 64, resizeMode: 'contain', backgroundColor: '#FFFFFF' },
+  captchaImage: { width: 140, height: 64, resizeMode: 'contain', backgroundColor: theme.surface },
   secondary: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 12 },
-  link: { color: '#2459A6', fontSize: 16, fontWeight: '600' },
-  primary: { minHeight: 50, borderRadius: 8, backgroundColor: '#2459A6', alignItems: 'center', justifyContent: 'center' },
-  buttonText: { color: '#FFFFFF', fontSize: 17, fontWeight: '600' },
+  link: { color: theme.accent, fontSize: 16, fontWeight: '600' },
+  primary: { minHeight: 50, borderRadius: 8, backgroundColor: theme.button, alignItems: 'center', justifyContent: 'center' },
+  buttonText: { color: theme.buttonText, fontSize: 17, fontWeight: '600' },
   disabled: { opacity: 0.45 },
-  error: { color: '#A12727', fontSize: 15, lineHeight: 23 },
+  error: { color: theme.danger, fontSize: 15, lineHeight: 23 },
 });
