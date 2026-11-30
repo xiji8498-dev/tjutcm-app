@@ -1,0 +1,924 @@
+<已隐藏>!DOCTYPE html><已隐藏>html xmlns="http://www.w/<已隐藏>已隐藏>.org/<已隐藏>已隐藏>999/xhtml"><已隐藏>head>
+<已隐藏>script type="text/javascript" charset="utf-8" src="https://i./<已隐藏>/static/space/js/jquery-<已隐藏>已隐藏>.7.<已隐藏>已隐藏>.min.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" charset="utf-8" src="https://i./<已隐藏>/static/space/js/global.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" charset="utf-8">
+    // 定义出来，跳转的时候带上
+    var ctxPath = "";
+    // 旧脚本仍使用小写 ctxpath
+    window.ctxpath = ctxPath;
+    // 给接口加上下文路径
+    setAjaxPrefix(ctxPath)
+    // 避免 jQuery 被重复引用，覆盖上面的上下文路径方法
+    var _$ = window.$, _jq = window.jQuery;
+    if (Object.defineProperty) {
+        try {
+            Object.defineProperty(window, '$', {
+                get: function() { return _$; },
+                set: function() { /* 忽略覆盖 */ },
+                configurable: false
+            });
+            Object.defineProperty(window, 'jQuery', {
+                get: function() { return _jq; },
+                set: function() { /* 忽略覆盖 */ },
+                configurable: false
+            });
+        } catch (e) {
+            /* 旧版 IE 不支持在 window 上定义属性 */
+        }
+    }
+<已隐藏>/script>
+
+
+
+
+
+
+	
+		<已隐藏>title>		天津中医药大学教学平台
+<已隐藏>/title>
+<已隐藏>meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=<已隐藏>已隐藏>">
+	<已隐藏>link href="https://i./<已隐藏>/<已隐藏>.css?t=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+	<已隐藏>link href="https://i./<已隐藏>/<已隐藏>.css?t=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+	<已隐藏>link href="https://i./<已隐藏>/<已隐藏>.css?t=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+	<已隐藏>link href="https://i./<已隐藏>/<已隐藏>.css?t=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+	<已隐藏>link href="https://i./<已隐藏>/<已隐藏>.css?t=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+	<已隐藏>link href="https://i./<已隐藏>/static/space/nervous/css/iconStyle.css?t=<已隐藏>已隐藏>" rel="stylesheet">
+	<已隐藏>link href="https://i./<已隐藏>/static/space/staticfile/layui/css/layui.css" type="text/css" rel="stylesheet">
+	<已隐藏>!--左侧样式表-->
+	<已隐藏>link href="https://i./<已隐藏>/static/space/staticfile/style/defstyle/css/left.css?t=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+	<已隐藏>script type="text/javascript" src="https://i./<已隐藏>/static/space/staticfile/layui/layui.js"><已隐藏>/script>
+<已隐藏>style>
+.main{
+  margin-bottom:<已隐藏><已隐藏><已隐藏>px;
+}
+<已隐藏>/style>
+<已隐藏>!--{"omitted":"JSON 无法安全解析，原文未保存","value":"<已隐藏>已隐藏>"}-->
+<已隐藏>/head>
+<已隐藏>body style="overflow:auto;">
+<已隐藏>div class="headbanner_new" style="background:/staticfile/style/defstyle/images/opacity7<已隐藏>已隐藏>.png;min-width:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;">
+	<已隐藏>script type="text/javascript" src="https://www.fanya.chaoxing.com/passport/allHead.shtml?t=<已隐藏><已隐藏>已隐藏>" charset="utf-8"><已隐藏>/script><已隐藏>!-- public headSpace -->
+<已隐藏>style>
+@charset "utf-8";
+/* CSS Document */
+
+body {min-width: <已隐藏><已隐藏><已隐藏><已隐藏>px;}
+.ztop { height:44px; background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/opacity7<已隐藏>.png") repeat; position: relative;z-index: 998;}
+.zt_center {margin:<已隐藏> auto;height:44px;}
+.zt_logo { float:left; width:<已隐藏><已隐藏><已隐藏>px; padding-top:8px;padding-left: 5<已隐藏>px;}
+.zt_logo a {color: #fff;line-height: <已隐藏>4px;text-decoration: none;font-size: <已隐藏>6px;text-overflow: ellipsis;white-space: nowrap;}
+.zt_logo a img {border: none;}
+.zt_search { float:left; width:<已隐藏>78px; height:<已隐藏>4px; margin-top:9px; background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/sssearch.png") no-repeat;}
+input.zt_s_input { width:<已隐藏>4<已隐藏>px; height:<已隐藏>4px; padding-left:<已隐藏>px; padding-right:<已隐藏>px; border:none; background:none; line-height:<已隐藏>4px; vertical-align:middle;color: #<已隐藏><已隐藏><已隐藏>;font-size: <已隐藏><已隐藏>px;}
+.zt_s_submit { display:inline-block; width:<已隐藏><已隐藏>px; height:<已隐藏>4px; background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/z_magn.png") <已隐藏><已隐藏>px <已隐藏>px no-repeat; line-height:<已隐藏><已隐藏>px; color:#e<已隐藏>e<已隐藏>e<已隐藏>; vertical-align:middle;}
+.zt_s_submit:hover{text-decoration:none;color:#e<已隐藏>e<已隐藏>e<已隐藏>;}
+/*登录后*/
+.zt_user { position:relative; float:right; width:<已隐藏><已隐藏>6px; height:<已隐藏>6px;padding-right: 5<已隐藏>px;}
+.zt_u_abs {  height:<已隐藏>6px;  margin-top:<已隐藏>px;}
+.zt_u_bg { width:<已隐藏><已隐藏><已隐藏>px; padding-top:5px; padding-bottom:<已隐藏>5px; background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/opacity6<已隐藏>.png") repeat; display:none;position: absolute;z-index: 9999;top:44.4px;}
+.zt_u_bg a { color:#ccc;}
+.zt_u_bg a:hover{text-decoration:underline;}
+.zt_u_b { height:<已隐藏>6px; padding-top:8px;}
+.zt_u_pro { border-radius:<已隐藏><已隐藏>px; vertical-align:middle; display:inline}
+.zt_u_name ,.zt_u_x {  height:<已隐藏>4px; margin-left:6px; color:#fff; line-height:<已隐藏>4px; vertical-align:middle;display: inline-block;max-width: 6<已隐藏>px;_width:6<已隐藏>px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
+.zt_u_b .h-combox{background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/ss_member.png") <已隐藏>px -<已隐藏><已隐藏>5px no-repeat;width:<已隐藏><已隐藏>px;height:<已隐藏><已隐藏>px;margin: 6px <已隐藏> <已隐藏> 5px;vertical-align: middle;border: none}
+.zt_u_x { background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/ss_member.png") 5<已隐藏>px -<已隐藏><已隐藏>4px no-repeat; }
+.zt_u_enter ,.zt_u_exit { padding-left:4<已隐藏>px;  line-height:<已隐藏><已隐藏>px;}
+.zt_u_enter { background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/ss_member.png") <已隐藏>6px 7px no-repeat;}
+.zt_u_exit { background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/ss_member.png") <已隐藏>6px -<已隐藏><已隐藏>px no-repeat;}
+.zt_email { position:relative; float:right; width:7<已隐藏>px; height:<已隐藏>6px; margin-top:8px;}
+.zt_email a { color:#fff;}
+.zt_home a { display:inline-block; width:<已隐藏>5px; height:<已隐藏>4px; background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/home.png") <已隐藏>px <已隐藏>px no-repeat;}
+.zt_home { position:relative; float:right; width:<已隐藏>7px; height:<已隐藏>6px; margin-top:8px;}
+.zt_home a { color:#fff;}
+.zt_e_ico { position:absolute; top: 9px; left: <已隐藏>5px; }
+.zt_e_ico a { display:inline-block; width:<已隐藏>5px; height:<已隐藏>4px; background:url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/ss_member.png") 5px -79px no-repeat;}
+.zt_e_sir { position:absolute; left:4<已隐藏>px; top:<已隐藏>px; width:auto; height:<已隐藏>4px; z-index:9}
+.zt_e_sir_a { display:inline-block; height:<已隐藏>6px; padding-left:<已隐藏>px; padding-right:<已隐藏>px;  background-color:#F<已隐藏><已隐藏>; border-radius:<已隐藏><已隐藏>px; /* background:url(//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/ss_member.png) 5px -5<已隐藏>px no-repeat;*/ line-height:<已隐藏>4px; text-align:center;}
+/*登录前*/
+.zt_login { float:right; padding-right:<已隐藏><已隐藏>px;}
+.zt_login a {color: #fff;display: inline-block;height: 4<已隐藏>px;line-height:4<已隐藏>px; padding-right: <已隐藏><已隐藏>px; text-decoration: none;float: right;}
+.zt_l_loading { width: 47px;  background: url("//www.fanya.chaoxing.com/head/template/default/images/mooc_h_<已隐藏>4_<已隐藏>8/logbg.png") <已隐藏> center no-repeat;  text-align: center; color: #fff;}
+
+.zt_l_loading:hover { color:#fff; text-decoration:none;}
+.zt_register { display:inline-block; height:4<已隐藏>px; padding-left:<已隐藏>5px; line-height:4<已隐藏>px; color:#fff;float: right;}
+.zt_register:hover { color:#fff;}
+/*体验版标准版*/
+.version {position: relative;float: right;height: <已隐藏>6px;padding-right: 5<已隐藏>px;}
+.version a{color: #fff;line-height: 45px;text-decoration: none;font-size: <已隐藏><已隐藏>px;}
+/*尔雅客服*/
+.kefu {position: relative;float: right;height: <已隐藏>6px;padding-right: 5<已隐藏>px;}
+.kefu a{color: #fff;line-height: 45px;text-decoration: none;font-size: <已隐藏><已隐藏>px;}
+<已隐藏>/style>
+<已隐藏>script type="text/javascript">
+function lo(){
+	
+		var url = "<已隐藏>已隐藏>已隐藏>";
+	
+    
+          window.location.href = "//<已隐藏>已隐藏>已隐藏>/login?newversion=true&loginType=4&fid=<已隐藏>已隐藏>已隐藏>&refer="+url;
+    
+   }
+	function logout(){
+		var url = "<已隐藏>已隐藏>已隐藏>";
+		
+	  
+		window.location.href = "//<已隐藏>已隐藏>已隐藏>/logout.html?refer="+url 
+    
+	}
+	function changeLeaguage(lea){
+	 var url = window.location.href;
+	 window.location.href = "<已隐藏>已隐藏>已隐藏>/changeLeaguage.html?language="+lea+"&refer="+url;
+	}
+<已隐藏>/script>
+<已隐藏>style>
+	.zoh_god { display:none;position:relative; height:<已隐藏><已隐藏>px; border-bottom:<已隐藏>px #aaaa8e solid; background-color:#ffffcc; line-height:<已隐藏><已隐藏>px; font-size:<已隐藏>4px; color:#444;}
+	.zoh_god a { color:#<已隐藏>6F;}
+	.zoh_close { position:absolute; right:<已隐藏>; top:<已隐藏>; display:inline-block; float:right; width:<已隐藏><已隐藏>px; height:<已隐藏><已隐藏>px; vertical-align:middle; cursor:pointer; background:url(<已隐藏>/template/default/images/oh_god.gif) center no-repeat;}
+  .zoh_<已隐藏><已隐藏><已隐藏> { position:absolute; display:block; width:<已隐藏><已隐藏><已隐藏>%; height:<已隐藏><已隐藏>px; text-align:center;}
+<已隐藏>/style>
+<已隐藏>div class="zoh_god" id="zoh_god"><已隐藏>span class="zoh_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>"><已隐藏>span>为了您更好的参与教学内容，建议您使用更快速的浏览器。<已隐藏>/span><已隐藏>a href="http://www.fanya.chaoxing.com/static/brower.html">点击下载更新<已隐藏>/a><已隐藏>/span><已隐藏>span class="zoh_close" onclick="closezoh()"><已隐藏>/span><已隐藏>/div>
+<已隐藏>script>
+	function closezoh(){
+	 	if(confirm("我知道了，下次不再提示?")){ 
+	 		writeCookie("checkbrower","<已隐藏>已隐藏>已隐藏>",<已隐藏>已隐藏>4);
+	 	}
+	 document.getElementById("zoh_god").style.display="none";
+	}
+    var ua = navigator.userAgent; 
+    var s = "MSIE";
+    var ie<已隐藏>已隐藏><已隐藏>已隐藏> = "rv:<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>.<已隐藏>已隐藏>已隐藏>";
+    var i = ua.indexOf(s);
+    var ie = ua.indexOf(ie<已隐藏>已隐藏><已隐藏>已隐藏>);
+    var c = getCookie("checkbrower");
+    if (i >= <已隐藏>已隐藏> && ie<已隐藏>已隐藏><已隐藏>已隐藏>) {//如果是ie并且不是ie<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>
+       //获取IE版本号   
+        var ver = parseFloat(ua.substr(i + s.length));
+        if (ver<已隐藏>已隐藏>8 && c!="<已隐藏>已隐藏>已隐藏>") {
+        	document.getElementById("zoh_god").style.display="block";
+		}
+    }   
+function writeCookie(name, value, hours){  
+        var expire = "";  
+        if(hours != null){  
+          expire = new Date((new Date()).getTime() + hours * <已隐藏>已隐藏>6<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>);  
+          expire = "; expires=" + expire.toGMTString(); 
+        	if(hours == "<已隐藏>已隐藏>已隐藏>"){  
+        		expire = "";	 
+        	}  
+          path = ";path=/;domain=chaoxing.com";
+        }  
+        document.cookie = name + "=" + escape(value) +path+expire;  
+        }  
+	function getCookie(Name)  
+    {  
+        var search = Name + "=" ; 
+        if(document.cookie.length > <已隐藏>已隐藏>)  
+        {  
+            offset = document.cookie.indexOf(search)  
+            if(offset != -<已隐藏>已隐藏>)  
+            {  
+                offset += search.length
+                end = document.cookie.indexOf(";", offset)  
+                if(end == -<已隐藏>已隐藏>) end = document.cookie.length  
+                return unescape(document.cookie.substring(offset, end))  
+            }  
+            else return ""; 
+        }  
+    }
+<已隐藏>/script>
+<已隐藏>div class="zoh_god" id="zoh_god"><已隐藏>span class="zoh_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>"><已隐藏>span>为了更好的参与教学内容，请您务必使用<已隐藏>a href="http://www.google.cn/intl/zh-CN/chrome/" target="_blank" style="text-decoration: underline;font-style: italic;">chrome &lt;已隐藏&gt;&lt;已隐藏&gt;+<已隐藏>/a>或<已隐藏>a href="http://www.firefox.com.cn/download/" target="_blank" style="text-decoration: underline;font-style: italic;">firefox &lt;已隐藏&gt;&lt;已隐藏&gt;+<已隐藏>/a>浏览器<已隐藏>/span><已隐藏>/span><已隐藏>span class="zoh_close" onclick="closezoh()"><已隐藏>/span><已隐藏>/div>
+<已隐藏>div class="ztop">
+	<已隐藏>div class="zt_center">
+        <已隐藏>div class="zt_user" style="padding-right: <已隐藏>已隐藏><已隐藏>已隐藏>px;">
+        	<已隐藏>div class="zt_u_abs" id="zt_u_abs">
+            	<已隐藏>p class="zt_u_b"><已隐藏>a href="<已隐藏>/"><已隐藏>img class="zt_u_pro" src="http://photo.chaoxing.com/p/<已隐藏>已隐藏>_8<已隐藏>已隐藏>" width="<已隐藏>已隐藏>5" height="<已隐藏>已隐藏>5"><已隐藏>/a><已隐藏>a href="<已隐藏>/"><已隐藏>span class="zt_u_name">&lt;姓名&gt;<已隐藏>/span><已隐藏>input class="h-combox" style="cursor: pointer;"><已隐藏>/a><已隐藏>/p>
+                <已隐藏>ul class="zt_u_bg" id="zt_u_bg">
+                    <已隐藏>li class="zt_u_enter"><已隐藏>a href="<已隐藏>/">进入空间<已隐藏>/a><已隐藏>/li>
+                    <已隐藏>li class="zt_u_exit"><已隐藏>a href="<已隐藏>已隐藏>" onclick="logout()">退出登录<已隐藏>/a><已隐藏>/li>
+                <已隐藏>/ul>
+            <已隐藏>/div>
+        <已隐藏>/div>
+<已隐藏>script>
+var zt=document.getElementById("zt_u_abs");
+zt.onmouseover = function(){
+	document.getElementById("zt_u_bg").style.display="block";
+}
+zt.onmouseout = function(){
+	document.getElementById("zt_u_bg").style.display="none";
+}
+<已隐藏>/script>
+        <已隐藏>div class="clear"><已隐藏>/div>
+    <已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>/div>
+  <已隐藏>div class="wrap<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏> clearfix">
+	<已隐藏>div class="fl leftSide">
+    	<已隐藏>div class="personalInfor">
+        	<已隐藏>a href="https://i./<已隐藏>/settings/info" class="headPortrait">
+				<已隐藏>img id="mainphoto" src="https://photo.chaoxing.com/p/<已隐藏>已隐藏>_8<已隐藏>已隐藏>" width="8<已隐藏>已隐藏>" height="8<已隐藏>已隐藏>">
+			<已隐藏>/a>
+			<已隐藏>div id="space_nickname">
+                <已隐藏>p class="personalName" title="<已隐藏>姓名>" style="text-align:center;display:block;overflow:hidden;word-break:keep-all;white-space:nowrap;text-overflow:ellipsis;">&lt;姓名&gt;<已隐藏>/p>
+                <已隐藏>div class="space_opt">
+                    <已隐藏>a href="https://i./<已隐藏>/settings/info?t=<已隐藏>已隐藏>" class="manageBtn" style="">账号管理<已隐藏>/a>
+                    <已隐藏>a href="<已隐藏>已隐藏>" class="manageBtn manageBtnCode" style="">输入邀请码<已隐藏>/a>
+                <已隐藏>/div>
+            <已隐藏>/div>
+        <已隐藏>/div>
+<已隐藏>div class="funclist">
+	<已隐藏>ul class="funclistul" style="position:relative">
+    					<已隐藏>li class="current" id="li_zne_kc_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a class="currentpage" id="zne_kc_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_kc_icon"><已隐藏>/b>
+		 <已隐藏>em>
+课程<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_bj_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_bj_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_bj_icon"><已隐藏>/b>
+		 <已隐藏>em>
+笔记<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_ztjs_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_ztjs_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_ztjs_icon"><已隐藏>/b>
+		 <已隐藏>em>
+专题创作<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_icon-ds-xfy">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="icon-ds-xfy" href="<已隐藏>已隐藏>" target="_top">
+			<已隐藏>b class="icon-space icon-ds-xfy"><已隐藏>/b>
+		 <已隐藏>em>
+大赛<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_pjwj_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_pjwj_icon" href="https://newes.chaoxing.com/newesReception/ratedHome?s=<已隐藏><已隐藏>已隐藏>" target="_blank">
+         <已隐藏>b class="liticons znewyun zne_pjwj_icon"><已隐藏>/b>
+		 <已隐藏>em>
+评价问卷<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_sjx_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_sjx_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_sjx_icon"><已隐藏>/b>
+		 <已隐藏>em>
+收件箱<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_wdxz_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_wdxz_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_wdxz_icon"><已隐藏>/b>
+		 <已隐藏>em>
+小组<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_pbl_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_pbl_icon" href="http://fanyapbl.fy.chaoxing.com/pbl?s=<已隐藏><已隐藏>已隐藏>" target="_blank">
+         <已隐藏>b class="liticons znewyun zne_pbl_icon"><已隐藏>/b>
+		 <已隐藏>em>
+PBL<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_txl_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_txl_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_txl_icon"><已隐藏>/b>
+		 <已隐藏>em>
+通讯录<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_zbj_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_zbj_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_zbj_icon"><已隐藏>/b>
+		 <已隐藏>em>
+个人直播间<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_tbyp_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_tbyp_icon" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun zne_tbyp_icon"><已隐藏>/b>
+		 <已隐藏>em>
+云盘<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_lwjc_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_lwjc_icon" href="https://dayauser.chaoxing.com/passport/login?s=<已隐藏><已隐藏>已隐藏>" target="_blank">
+         <已隐藏>b class="liticons znewyun zne_lwjc_icon"><已隐藏>/b>
+		 <已隐藏>em>
+论文检测<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_教务课程管理">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="教务课程管理" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun 教务课程管理"><已隐藏>/b>
+		 <已隐藏>em>
+教务课程管理<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_课程（教务）">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="课程（教务）" href="<已隐藏>已隐藏>" target="_top">
+         <已隐藏>b class="liticons znewyun 课程（教务）"><已隐藏>/b>
+		 <已隐藏>em>
+课程（教务）<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+    					<已隐藏>li id="li_zne_dc_icon">
+    						<已隐藏>span><已隐藏>/span>
+	
+	
+	<已隐藏>a id="zne_dc_icon" href="http://surveyapp.fy.chaoxing.com/login/index?type=<已隐藏><已隐藏>已隐藏>&amp;s=<已隐藏>已隐藏>" target="_blank">
+         <已隐藏>b class="liticons znewyun zne_dc_icon"><已隐藏>/b>
+		 <已隐藏>em>
+调查问卷<已隐藏>/em>
+	<已隐藏>/a>
+    					<已隐藏>/li>
+	<已隐藏>/ul>
+				<已隐藏>div class="ewm">
+						<已隐藏>img src="https://i./<已隐藏>/static/space/images/ewm.png" width="<已隐藏>已隐藏><已隐藏>已隐藏>6" height="<已隐藏>已隐藏><已隐藏>已隐藏>6">
+					<已隐藏>p>扫一扫下载手机应用<已隐藏>/p>
+				<已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>script>
+	function switchM(ename,appurl){
+		$("#to_top").remove();
+		
+		$(".funclistul li").each(function(){
+			$(this).attr("class", "");
+		});
+		$(".funclistul li a").each(function(){
+			$(this).attr("class", "");
+		});
+		$(".funclistul li a em span").each(function(){
+			$(this).css("display", "none");
+		});
+		
+		$(".mainright").attr("style","float:left;padding:<已隐藏>已隐藏>已隐藏>px;width:<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>46px;");
+		$(".mainright").html("<已隐藏>已隐藏>已隐藏>iframe src=\"\" name=\"frame_content\" id=\"frame_content\"  frameborder=\"<已隐藏>已隐藏>已隐藏>\" scrolling=\"auto\"  allowfullscreen=\"true\" allowtransparency=\"true\" style=\"border: <已隐藏>已隐藏>已隐藏>px; height:calc(<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>vh - 4<已隐藏>已隐藏>已隐藏>px);  \" width=\"<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>%\"><已隐藏>已隐藏>已隐藏>/iframe>");
+		$("#"+ename).attr("class", "currentpage");
+		$("#li_"+ename).attr("class", "current");
+		$("#frame_content").attr("src", appurl);
+		$("#"+ename).attr("class", "currentpage");
+		if($("#"+ename).find("span").length > <已隐藏>已隐藏> ){
+			$("#"+ename).find("span").css("display","none");
+		}
+
+	}
+	var navFlag=false;
+	let topHeight = ''
+	if (topHeight&&'') {
+		topHeight = Number(topHeight)
+	} else {
+		topHeight =8<已隐藏>已隐藏>
+	}
+	function setUrl(id, url,_this,aot_value, app_name){
+		try {
+			if (event&&$(event.target).is('.slide-arrow')) {
+				return false
+			}
+		} catch (e){}
+		$("#to_top").remove();
+		var navUrl=url;
+		var backHigh=8<已隐藏>已隐藏>;
+		var menuTxt=$(_this).attr('name');
+		$(_this).attr('aria-label',menuTxt+'菜单项已访问').siblings().removeAttr('aria-label');
+		if ($(_this).hasClass("label-item")){
+			$('.label-item').removeClass("active")
+			$(_this).addClass("active")
+		}
+		$(_this).attr('focus_element', "<已隐藏>已隐藏>已隐藏>").siblings().attr('focus_element', "<已隐藏>已隐藏>已隐藏>");
+		$(_this).nextAll().attr('tabindex', -<已隐藏>已隐藏>);
+		$("#navName").text(app_name)
+		if(app_name == "首页"){
+			$(".bodyBg").show()
+		}else {
+			$(".bodyBg").hide()
+		}
+		if(id!=null && id=='app'){
+			$("#item_first").hide();
+			if(!navFlag){
+				$("#item_back").show();
+				backHigh=<已隐藏>已隐藏>6<已隐藏>已隐藏>;
+				$("#item_back").children().attr("onclick","setUrl('back','"+scheme+"/base/app?fid="+siteFid+"&tid="+tid+"')");
+				setRightHeight(topHeight+64);
+			}
+		}else if(id!=null && id=='market'){
+			$("#item_first").hide();
+			if(!navFlag){
+				$("#item_back").show();
+				backHigh=<已隐藏>已隐藏>6<已隐藏>已隐藏>;
+				var dataurl=$(".label-item.active").attr('dataurl');
+				$("#item_back").children().attr("onclick","setUrl('back','"+dataurl+"')");
+				setRightHeight(topHeight+64)
+			}
+		}else if(id!=null && id=='common'){
+			$("#item_first").hide();
+			$("#item_back").hide();
+			setRightHeight(topHeight)
+		}else if(id!=null && id=='index'){
+			$("#item_first").hide();
+			if(!navFlag){
+				$("#item_back").show();
+				backHigh=<已隐藏>已隐藏>6<已隐藏>已隐藏>;
+				$("#item_back").children().attr("onclick","setUrl('back','"+scheme+"/base/index?fid="+siteFid+"&tid="+tid+"')");
+				setRightHeight(topHeight+64)
+			}
+		}else if(id!=null && id=='back'){
+			if(!navFlag){
+				$("#item_first").show();
+			}
+			$("#item_back").hide();
+			setRightHeight(topHeight)
+		}else if(id!=null && id=='rapp'){
+			$("#item_first").hide();
+			if(!navFlag){
+				$("#item_back").show();
+				backHigh=<已隐藏>已隐藏>6<已隐藏>已隐藏>;
+				$("#item_back").children().attr("onclick","setUrl('recentsapp','"+scheme+"/base/getRecentsApp')");
+				setRightHeight(topHeight+64)
+			}
+		}else{
+			if( id=='account'){
+				$("#item_first").html('账号管理');
+			}else if( id=='recentsapp'){
+				$("#item_first").html('最近使用');
+			}else{
+				$("#item_first").html($(_this).attr("name"));
+			}
+			if(!navFlag){
+				$("#item_first").show();
+			}
+			$("#item_back").hide();
+			if(aot_value!=<已隐藏>已隐藏> && aot_value!=<已隐藏>已隐藏>){
+				if ($(_this).hasClass("label-item")){
+					$('.label-item').removeClass("active")
+					$(_this).addClass("active")
+				}
+			}
+			setRightHeight(topHeight)
+		}
+
+		if(aot_value==<已隐藏>已隐藏>){
+			window.open("/space/out_link.shtml?ename=&burl="+url);
+		}else if(aot_value==<已隐藏>已隐藏>){
+			window.open(url);
+		}else if(aot_value==<已隐藏>已隐藏>){
+			window.location.href="/space/out_link.shtml?ename=&burl="+url;
+		}else if(aot_value==4){
+			window.location.href=url;
+		}else{
+			if(url.indexOf("/base/index")!=-<已隐藏>已隐藏> || url.indexOf("/res/pc/curriculum/schedule.html")!=-<已隐藏>已隐藏>){
+				$("#appDownload").show();
+			}else{
+				$("#appDownload").hide();
+			}
+			if(url.indexOf("/wfw/space/redirectUrl")!=-<已隐藏>已隐藏> ){
+				$.ajax({
+					type: "post",
+					url: "/wfw/space/verifyApp",
+					<已隐藏>
+					dataType: "json",
+					async:false,
+					success: function(data){
+						if(data.status){
+							//是 审批/表单 应用，显示权限按钮
+							url=url+"&permissionGroupId="+data.permissionGroupId;
+						}
+					}
+				})
+			}
+			if(url.indexOf("/pcuserpan/index")!=-<已隐藏>已隐藏>){
+				$.ajax({
+					type: "post",
+					url: "/pan/getToken",
+					dataType: "json",
+					async:false,
+					success: function(data){
+						if(data.status){
+							var uid =  "<已隐藏>已隐藏>已隐藏>";
+							url=url+"&uid="+uid+"&p_auth_token="+data.token;
+						}
+					}
+				})
+			}
+			if(url.indexOf("/base/app")!=-<已隐藏>已隐藏> || url.indexOf("/base/index")!=-<已隐藏>已隐藏> ){
+				if(id==null || id==undefined || id=='' || id!='common'){
+					url=url+"&fid="+siteFid+"&tid="+tid;
+				}
+			}else{
+				if(url.indexOf("notice.chaoxing.com")!=-<已隐藏>已隐藏>  || url.indexOf("/pc/notice/myNotice")!=-<已隐藏>已隐藏>  ){
+					//$(_this).find(".inform-txt").hide();
+				}else{
+					//$(".inform-txt").show();
+				}
+			}
+
+			var backgroundFlag="#ffffff";
+			if(url.indexOf("/education/student/stuActiveListEducation")!=-<已隐藏>已隐藏>){
+				backgroundFlag="none";
+			}
+			$("#mainright").html("<已隐藏>已隐藏>已隐藏>iframe id=\"frame_content\" name=\"frame_content\" allowfullscreen=\"true\" allowtransparency=\"true\"  frameborder=\"<已隐藏>已隐藏>已隐藏>\" scrolling=\"auto\" style=\"border: <已隐藏>已隐藏>已隐藏>px; height:calc(<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>vh - "+backHigh+'px); float:left;position: relative;z-index: 99; background: '+backgroundFlag+";\" width=\"<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>%\" src=\"\"><已隐藏>已隐藏>已隐藏>/iframe>");
+			$("#frame_content").attr("src", url);
+			$("#centerInput").attr('tabindex', <已隐藏>已隐藏>).focus();
+
+			if(id!=null && id!=undefined && id!='app' && navFlag){
+				setNavList(id, navUrl,_this,aot_value);
+			}
+
+			var offsetTop = $("#frame_content").offset().top;
+			var offsetLeft = $("#frame_content").offset().left;
+			var marObj = {
+				paddingL: offsetLeft,
+				paddingT: offsetTop,
+				paddingR:<已隐藏>已隐藏>,
+				fullScreen:<已隐藏>已隐藏>
+			};
+			document.getElementById('frame_content').contentWindow.postMessage(JSON.stringify(marObj), "*");
+
+			$('html , body').animate({scrollTop: <已隐藏>已隐藏>},<已隐藏>已隐藏>);
+
+		}
+	}
+
+	function setRightHeight(height) {
+		$(".con-right .right-con ").css("margin-top",height).css("height", "calc(<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>vh - " + (height) + "px)")
+	}
+<已隐藏>/script>	<已隐藏>/div>
+        
+
+<已隐藏>div class="mainright rightF" style="float:left;padding:<已隐藏>已隐藏>px;width:98<已隐藏>已隐藏>px;margin-bottom:64px;">
+	<已隐藏>iframe src="https://mooc/<已隐藏>-<已隐藏>.chaoxing.com/visit/interaction?s=<已隐藏>已隐藏>" name="frame_content" id="frame_content" allowfullscreen="true" allowtransparency="true" frameborder="<已隐藏>已隐藏>" scrolling="auto" style="border: <已隐藏>已隐藏>px; height:calc(<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>vh - 4<已隐藏>已隐藏>px); " width="<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>%"><已隐藏>/iframe>
+<已隐藏>/div>
+<已隐藏>script language="javascript" type="text/javascript">
+	function onloading() {
+		if (this.readyState == "loading") {
+			$("#frame_content").height("<已隐藏>已隐藏>已隐藏>7<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px");
+			$(".overlayer").show();
+		}
+		if (this.readyState == "complete")
+			$(".overlayer").hide()
+	}
+	function setHeight(height){
+		$("#frame_content").height(height + 5<已隐藏>已隐藏>+"px");
+		window.scrollTo(<已隐藏>已隐藏>,<已隐藏>已隐藏>);
+	}
+	
+	var def = "";
+$('#sw').val(def);
+$('#sw').focus(function(){
+				if($(this).val() == def){
+					$(this).val('');
+				}
+			});
+$('#sw').blur(function(){
+				if($(this).val() == ''){
+					$(this).val(def);
+				}
+			});
+	function _submit(){
+		if($('#sw').val() == '' || $('#sw').val() == def){
+			$('#sw').val(def);
+			return false;
+		}
+		window.open("http://ss.chaoxing.com/ncs?sw=<已隐藏><已隐藏>已隐藏>已隐藏>" + $('#sw').val(),'_blank');
+		return false;
+	}
+	function upusername(){
+	var realname=document.getElementById("uname").value;
+		$.ajax({
+					url : '/settings/resetrealname',
+					dataType:'json',
+					<已隐藏> : realname},
+					type: 'POST',
+					async:false,
+					success : function(data){
+						if(data.ret == <已隐藏>已隐藏>){
+							alert(data.msg);
+						}else{
+							top.location.href=top.location.href;
+						}
+					},
+					error : function(e){
+					}
+				});
+	}
+	var winScroll=$(window.parent.window) ? $(window.parent.window) : $(window);
+	var docScroll=$(window.parent.document) ? $(window.parent.document) : $(document);
+    
+    winScroll.scroll(function(){
+    	if (winScroll.scrollTop()+winScroll.height() >= docScroll.height() - 5) {
+			try{
+				document.getElementById('frame_content').contentWindow.loading(); 
+			}catch(err){
+				return false;
+			}
+		}
+    });
+<已隐藏>/script>
+    <已隐藏>div class="clear"><已隐藏>/div>
+<已隐藏>/div>
+	<已隐藏>div class="yqm" style="display:none;">
+	<已隐藏>p class="clearfix"><已隐藏>a href="<已隐藏>已隐藏>" class="closed fr">X<已隐藏>/a><已隐藏>/p>
+    <已隐藏>h<已隐藏>>邀请码<已隐藏>/h<已隐藏>>
+    <已隐藏>input type="text" class="yqmInp" autocomplete="off">
+    <已隐藏>p style="padding:<已隐藏>已隐藏><已隐藏>已隐藏>px <已隐藏>已隐藏>;padding-left:7<已隐藏>已隐藏>px;color:#b<已隐藏>已隐藏>b<已隐藏>已隐藏>b<已隐藏>已隐藏>;">说明：输入邀请码加入对应的单位<已隐藏>/p>
+    <已隐藏>p style="text-align:center;color:#ff4646" class="msg">抱歉，无此邀请码！<已隐藏>/p>
+    <已隐藏>a href="<已隐藏>已隐藏>" class="sure">确认<已隐藏>/a>
+<已隐藏>/div>
+
+<已隐藏>div class="popupCon" id="pu-code">
+    <已隐藏>div class="popup pu-code">
+        <已隐藏>div class="pu-title" style="margin-top: <已隐藏>已隐藏><已隐藏>已隐藏>px;">
+            <已隐藏>h6>请输入邀请码<已隐藏>/h6>
+        <已隐藏>/div>
+        <已隐藏>div class="pu-con">
+            <已隐藏>input type="text" id="invitecode" placeholder="请输入课程、应用、小组、直播、云盘、教研室邀请码">
+        <已隐藏>/div>
+        <已隐藏>div class="pu-btns">
+            <已隐藏>span class="btn-cancel">取消<已隐藏>/span>
+            <已隐藏>span class="btn-sure">确定<已隐藏>/span>
+        <已隐藏>/div>
+    <已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>div class="popupCon" id="pu-tips">
+    <已隐藏>div class="popup pu-tips">
+        <已隐藏>div class="pu-title">
+            <已隐藏>h6>提示<已隐藏>/h6>
+        <已隐藏>/div>
+        <已隐藏>div class="pu-con">
+			<已隐藏>img src="https://i./<已隐藏>/static/space/nervous/images/errorTips.png" alt="">
+            <已隐藏>p>该邀请码应用暂无pc端访问方式<已隐藏>/p>
+        <已隐藏>/div>
+        <已隐藏>div class="pu-btns">
+            <已隐藏>span class="btn-cancel">取消<已隐藏>/span>
+            <已隐藏>span class="btn-sure">确定<已隐藏>/span>
+        <已隐藏>/div>
+    <已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>div class="popupCon" id="pu-course">
+    <已隐藏>div class="popup pu-course" style="width: 44<已隐藏>已隐藏>px; height: auto;">
+        <已隐藏>div class="pu-title">
+            <已隐藏>h6>应用详情<已隐藏>/h6>
+            <已隐藏>span class="pu-close"><已隐藏>/span>
+        <已隐藏>/div>
+        <已隐藏>div class="pu-con">
+            <已隐藏>img src="" class="course-cover" alt="">
+            <已隐藏>div class="course-mes">
+                <已隐藏>h6><已隐藏>/h6>
+            <已隐藏>/div>
+			<已隐藏>input type="hidden" id="appId" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="appCode" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="appUrl" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="appName" value="<已隐藏>已隐藏>">
+        <已隐藏>/div>
+        <已隐藏>div class="pu-btns">
+            <已隐藏>span class="btn-join">访问应用<已隐藏>/span>
+        <已隐藏>/div>
+    <已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>div class="pouop puTips" id="puTips">
+    <已隐藏>!--    mark-icon.png  sucese-icon.png  添加成功  添加失败-->
+	<已隐藏>img src="https://i./<已隐藏>/static/space/nervous/images/error-icon.png" alt="">
+    <已隐藏>p><已隐藏>/p>
+<已隐藏>/div>
+<已隐藏>div class="foot">
+ <已隐藏>span>Copyright ©		天津中医药大学教学平台
+<已隐藏>/span> <已隐藏>span style="color:#<已隐藏>已隐藏><已隐藏>已隐藏>7dde;cursor:pointer; padding-left: <已隐藏>已隐藏>6px;" onclick="report();">举报<已隐藏>/span>   
+<已隐藏>/div>
+
+
+<已隐藏>script>
+		var fid="<已隐藏>已隐藏>已隐藏>";
+    	if(fid!=null && fid!=undefined && (fid==<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>59 || fid=="<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>59" )){
+    		 document.domain ="cjxyxl.jhc.cn";
+    	}else{
+    		 document.domain ="chaoxing.com";
+    	}
+    	$(function(){
+    		$(".leftMenu li").click(function(){
+    			$(this).addClass("current").siblings().removeClass("current")
+    			})
+    	})
+		$('#leftF').click(function(){
+        	$('.yqm').show();
+			$('.msg').hide();
+		})
+		$('.fr').click(function(){
+        	$('.yqm').hide();
+		})
+		$('.sure').click(function(){
+			var incode = $(".yqmInp").val();
+			$.ajax({
+                url:'/space/validate.shtml?incode='+incode+'&time='+new Date().getTime(),
+                type: 'get',
+                dataType: 'json',
+                success: function(data) {
+					if(data.success){
+            			$.ajax({
+                            url:'/space/incode_site.shtml?incode='+incode+"&uid=<已隐藏>已隐藏>已隐藏>&fid=<已隐藏>已隐藏>已隐藏>&time="+new Date().getTime(),
+                            type: 'get',
+                            dataType: 'json',
+                            success: function(json) {
+                    			if(json.success){
+									$('.msg').hide();
+									$('.yqm').hide();
+                    				window.location.href='/space/index.shtml';
+                    			}
+                            }
+        				});
+					}else{
+						$('.msg').show();
+						$('.yqm').show();
+					}
+                }
+			});
+	})
+<已隐藏>/script>
+		
+<已隐藏>script>
+	function report(){
+		var url=window.location.href;
+		var urlJson = JSON.parse("{\"omitted\":\"JSON 无法安全解析，原文未保存\",\"value\":\"<已隐藏>已隐藏>已隐藏>\"}"+encodeURIComponent(url)+'"}');  
+		var params=new Array();
+		params.push({name:"type",value:"webURL"});
+		params.push({name:"sourceIdstr",value:url});
+		params.push({name:"sourceContent",value:urlJson});
+		FORM_UTILS.post("https://groupweb.chaoxing.com/pc/report/reportIndex",params,"_blank")
+	}
+
+    function onloading() {
+		if (this.readyState == "loading") {
+			$("#frame_content").height("<已隐藏>已隐藏>已隐藏>7<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px");
+			$(".overlayer").show();
+		}
+		if (this.readyState == "complete")
+			$(".overlayer").hide()
+	}
+	function setHeight(height){
+		$("#frame_content").height(height + 5<已隐藏>已隐藏>+"px");
+		window.scrollTo(<已隐藏>已隐藏>,<已隐藏>已隐藏>);
+	}
+	var winScroll=$(window.parent.window) ? $(window.parent.window) : $(window);
+	var docScroll=$(window.parent.document) ? $(window.parent.document) : $(document);
+    
+    winScroll.scroll(function(){
+    	if (winScroll.scrollTop()+winScroll.height() >= docScroll.height() - 5) {
+			try{
+				document.getElementById('frame_content').contentWindow.loading(); 
+			}catch(err){
+				return false;
+			}
+		}
+    });
+	
+		
+function setScheduledTask(hour, minute, callTask) { 
+    let taskTime = new Date(); 
+    taskTime.setHours(hour); 
+    taskTime.setMinutes(minute); 
+    let timeDiff = taskTime.getTime() - (new Date()).getTime(); // 获取时间差
+    timeDiff = timeDiff > <已隐藏>已隐藏> ? timeDiff : (timeDiff + <已隐藏>已隐藏>4 * 6<已隐藏>已隐藏> * 6<已隐藏>已隐藏> * <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>); 
+    setTimeout(function() { 
+		callTask(); // 首次执行 
+   		 setInterval(callTask, <已隐藏>已隐藏>4 * 6<已隐藏>已隐藏> * 6<已隐藏>已隐藏> * <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>); // <已隐藏>已隐藏>已隐藏>4小时为循环周期
+    }, timeDiff); 
+}
+setScheduledTask(<已隐藏>已隐藏>, <已隐藏>已隐藏>, logout);
+  
+//  邀请码弹出框
+$(".manageBtnCode").click(function () {
+    $("#pu-code").fadeIn();
+});
+//   邀请码确定
+$("#pu-code").on("click",".pu-btns .btn-sure",function () {
+	var invitecode=$("#invitecode").val();
+	if(invitecode==null || invitecode==undefined ){
+		invitecode='';
+	}
+    $.ajax({
+        url:'/base/getInviteCode',
+		<已隐藏> Date()},
+        dataType:'json',
+        type:'post',
+        success:function(data){
+            if(data.status){
+				if(data.flag==<已隐藏>已隐藏> || data.flag=="<已隐藏>已隐藏>已隐藏>"){
+					if(data.appUrl!=null && data.appUrl!=undefined && data.appUrl!='' && data.appUrl!='null'){
+						$("#pu-course").find(".pu-con img").attr("src",data.appImage);
+						$("#pu-course").find(".pu-con .course-mes h6").text(data.appName);
+						$("#appCode").val(invitecode);
+						$("#appId").val(data.appId);
+						$("#appUrl").val(data.appUrl);
+						$("#appName").val(data.appName);
+						$("#pu-code").fadeOut();
+                    	$("#pu-course").show();
+					}else{
+						$("#pu-code").fadeOut();
+                   		$("#pu-tips").show();
+					}
+				}else{
+					$("#pu-code").fadeOut();
+					window.open(data.url);
+				}
+            }else{
+				var msg='获取失败';
+				if(data.msg!=null && data.msg!=undefined && data.msg!=''){
+					msg=data.msg;
+				}
+				$("#puTips").find("p").text(msg);
+	            $("#puTips").fadeIn();
+                setTimeout(function () {
+                    $("#puTips").fadeOut()
+                },<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>)
+			}
+        }
+    })
+});
+//   邀请码取消
+$("#pu-code").on("click",".pu-btns .btn-cancel",function () {
+    $(".popupCon").fadeOut();
+});
+//    课程确定
+$("#pu-course").on("click",".pu-btns .btn-join",function () {
+	var appUrl=$("#appUrl").val();
+	var appCode=$("#appCode").val();
+	var appName=$("#appName").val();
+	var appId=$("#appId").val();
+	if(appId!=null && appId!=undefined && appId!='' &&
+		appCode!=null && appCode!=undefined && appCode!='' &&
+			appUrl!=null && appUrl!=undefined && appUrl!='' ){
+		$.ajax({
+            url:'/base/setRecentsApp',
+			<已隐藏> Date()},
+            dataType:'json',
+            type:'post',
+            success:function(data){}
+		})
+        $("#pu-course").fadeOut()
+		window.open(appUrl);
+	}
+});
+
+//    课程取消
+$("#pu-course").on("click",".pu-close",function () {
+	 $("#pu-course").fadeOut()
+});
+//  提示取消
+$("#pu-tips").on("click",".pu-btns .btn-cancel",function () {
+    $("#pu-tips").fadeOut();
+});
+//  提示确定
+$("#pu-tips").on("click",".pu-btns .btn-sure",function () {
+    $(".popupCon").fadeOut();
+})
+<已隐藏>/script>
+<已隐藏>script type="text/javascript" src="https://groupweb.chaoxing.com/res/js/common/form.utils.js"><已隐藏>/script>
+
+
+<已隐藏>/body><已隐藏>/html>

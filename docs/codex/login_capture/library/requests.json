@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "url": "http://yuyue.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": null,
+    "resourceType": "document",
+    "startedAt": "2026-11-25T10:46:53.160Z",
+    "contentType": "",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": true,
+    "redirectChain": [
+      {
+        "url": "http://yuyue.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": null,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "url": "http://yuyue.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": null,
+    "resourceType": "document",
+    "startedAt": "2026-11-25T10:46:59.233Z",
+    "contentType": "",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": true,
+    "redirectChain": [
+      {
+        "url": "http://yuyue.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": null,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "http://yuyue.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": null,
+    "resourceType": "document",
+    "startedAt": "2026-11-25T10:46:59.939Z",
+    "contentType": "",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": true,
+    "redirectChain": [
+      {
+        "url": "http://yuyue.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": null,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "url": "http://yuyue.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": null,
+    "resourceType": "document",
+    "startedAt": "2026-11-25T10:47:09.969Z",
+    "contentType": "",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": true,
+    "redirectChain": [
+      {
+        "url": "http://yuyue.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": null,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "url": "http://yuyue.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": null,
+    "resourceType": "document",
+    "startedAt": "2026-11-25T10:47:15.716Z",
+    "contentType": "",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": true,
+    "redirectChain": [
+      {
+        "url": "http://yuyue.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": null,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "url": "http://yuyue.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": null,
+    "resourceType": "document",
+    "startedAt": "2026-11-25T10:48:31.776Z",
+    "contentType": "",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": true,
+    "redirectChain": [
+      {
+        "url": "http://yuyue.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": null,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "url": "http://yuyue.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": null,
+    "resourceType": "document",
+    "startedAt": "2026-11-25T10:49:51.782Z",
+    "contentType": "",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": true,
+    "redirectChain": [
+      {
+        "url": "http://yuyue.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": null,
+        "schoolDomain": true
+      }
+    ]
+  }
+]

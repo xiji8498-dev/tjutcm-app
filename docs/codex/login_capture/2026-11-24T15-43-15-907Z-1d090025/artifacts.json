@@ -1,0 +1,189 @@
+[
+  {
+    "file": "pages/00001-login.html",
+    "requestId": 1,
+    "kind": "html",
+    "category": "login",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/",
+    "contentType": "text/html;charset=utf-8",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "scripts/00002-other.js",
+    "requestId": 3,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "scripts/00003-other.js",
+    "requestId": 2,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00004-login.html",
+    "requestId": null,
+    "kind": "html",
+    "category": "login",
+    "source": "rendered-dom",
+    "url": "http://jiaowu.tjutcm.edu.cn/",
+    "contentType": "text/html",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00005-other.html",
+    "requestId": 9,
+    "kind": "html",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>&flag=<已隐藏>",
+    "contentType": "text/html;charset=utf-8",
+    "encoding": "utf-8",
+    "omitted": false
+  },
+  {
+    "file": "scripts/00006-other.js",
+    "requestId": 11,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "scripts/00007-other.js",
+    "requestId": 12,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00008-login.html",
+    "requestId": 10,
+    "kind": "html",
+    "category": "login",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "contentType": "text/html;charset=utf-8",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00009-login.html",
+    "requestId": null,
+    "kind": "html",
+    "category": "login",
+    "source": "rendered-dom",
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "contentType": "text/html",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "scripts/00010-other.js",
+    "requestId": 19,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "scripts/00011-other.js",
+    "requestId": 20,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00012-login.html",
+    "requestId": 18,
+    "kind": "html",
+    "category": "login",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "contentType": "text/html;charset=utf-8",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00013-login.html",
+    "requestId": null,
+    "kind": "html",
+    "category": "login",
+    "source": "rendered-dom",
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "contentType": "text/html",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "scripts/00014-other.js",
+    "requestId": 28,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "scripts/00015-other.js",
+    "requestId": 29,
+    "kind": "javascript",
+    "category": "other",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "contentType": "application/javascript",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00016-login.html",
+    "requestId": 27,
+    "kind": "html",
+    "category": "login",
+    "source": "response",
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "contentType": "text/html;charset=utf-8",
+    "encoding": "utf-8",
+    "omitted": true
+  },
+  {
+    "file": "pages/00017-login.html",
+    "requestId": null,
+    "kind": "html",
+    "category": "login",
+    "source": "rendered-dom",
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "contentType": "text/html",
+    "encoding": "utf-8",
+    "omitted": true
+  }
+]

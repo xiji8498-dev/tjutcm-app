@@ -1,0 +1,241 @@
+<已隐藏>!DOCTYPE html><已隐藏>html lang="en"><已隐藏>head><已隐藏>script>
+    _HOST_ = "//mooc<已隐藏>已隐藏>已隐藏>.chaoxing.com";
+    _CP_ = "/mooc-ans";
+    _HOST_CP<已隐藏>已隐藏>_ = "//mooc<已隐藏>已隐藏>已隐藏>.chaoxing.com/mooc-ans";
+    // _HOST_CP<已隐藏>已隐藏>已隐藏>_ = _HOST_ + _CP_;
+    _HOST_CP<已隐藏>已隐藏>_ = _CP_;
+<已隐藏>/script>
+<已隐藏>meta charset="UTF-8">
+<已隐藏>title>作业列表<已隐藏>/title>
+<已隐藏>link href="<已隐藏>/mooc-ans/mooc<已隐藏>已隐藏>/css/work-list.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+<已隐藏>link rel="stylesheet" type="text/css" href="<已隐藏>/mooc-ans/mooc<已隐藏>已隐藏>/css/taskStudent_pop.css">
+<已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/mooc-ans/js/common/jquery.min.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/mooc-ans/js/common/jquery-migrate.min.js"><已隐藏>/script><已隐藏>script type="text/javascript" src="<已隐藏>/mooc-ans/js/jquery.nicescroll.min.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="<已隐藏>/mooc-ans/mooc<已隐藏>已隐藏>/js/poplayout.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="<已隐藏>/mooc-ans/mooc<已隐藏>已隐藏>/js/xlPaging.js"><已隐藏>/script>
+<已隐藏>script src="<已隐藏>/mooc-ans/js/ServerHost.js"><已隐藏>/script>
+<已隐藏>style>
+.check_repeat {display:inline-block;padding: <已隐藏> <已隐藏><已隐藏>px;background: #F<已隐藏>F4F7;border-radius:<已隐藏>5px;line-height: <已隐藏><已隐藏>px;color: #474C59;font-size: <已隐藏>4px;cursor: pointer;}
+.check_repeat i{display:inline-block;width:94px;height:<已隐藏>8px;float:left;margin:6px <已隐藏><已隐藏>px <已隐藏> <已隐藏>;}
+.check_repeat i img{width:<已隐藏><已隐藏><已隐藏>%;height:<已隐藏><已隐藏><已隐藏>%;display: block;}
+/*无障碍元素隐藏*/
+.element-invisible-hidden {
+	position: absolute !important;
+	clip: rect(<已隐藏>px <已隐藏>px <已隐藏>px <已隐藏>px); /* IE6, IE7 */
+	clip: rect(<已隐藏>px, <已隐藏>px, <已隐藏>px, <已隐藏>px);
+}
+.task-list .filter .title, .task-list .filter .fs<已隐藏><已隐藏> {
+	font-size: <已隐藏>4px
+}
+
+.work-progress-box {
+	display: inline-block;
+	vertical-align: middle;
+	margin-left: 4<已隐藏>px;
+	font-weight: 7<已隐藏><已隐藏>;
+	color: #474C59;
+	font-size: <已隐藏>4px;
+}
+
+.progressWrap {
+	display: inline-block;
+	vertical-align: middle;
+	width: <已隐藏><已隐藏><已隐藏>px;
+	height: <已隐藏>4px;
+	background: #EBF<已隐藏>F5;
+	border-radius: <已隐藏><已隐藏><已隐藏>px;
+	margin-right: <已隐藏>4px;
+	position: relative;
+}
+
+.progressing {
+	position: absolute;
+	height: <已隐藏><已隐藏><已隐藏>%;
+	top: <已隐藏>;
+	left: <已隐藏>;
+	background: #<已隐藏>A8BFF;
+	border-radius: <已隐藏><已隐藏><已隐藏>px;
+}
+<已隐藏>/style>
+<已隐藏>/head>
+<已隐藏>body style="background: transparent;">
+<已隐藏>div id="workFocus" tabindex="<已隐藏>已隐藏>" aria-label=" 作业已刷新，请按tab键" role="option"><已隐藏>/div>
+<已隐藏>div class="box">
+    <已隐藏>div class="content">
+        <已隐藏>div class="main task-list">
+            <已隐藏>div class="top-back" tabindex="<已隐藏>已隐藏>">
+                <已隐藏>h<已隐藏>>&lt;已隐藏&gt;5中医5-6班<已隐藏>/h<已隐藏>>
+            <已隐藏>/div>
+            
+            <已隐藏>input type="hidden" id="courseId" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="classId" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="cpi" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="enc" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="status" value="<已隐藏>已隐藏>">
+			<已隐藏>input type="hidden" id="topicId" value="<已隐藏>已隐藏>">
+
+            <已隐藏>div class="has-content" style="display: block;" tabindex="-<已隐藏>已隐藏>">
+                <已隐藏>div class="filter">
+										
+											<已隐藏>div class="check_repeat fr" onclick="gotoDaya();"><已隐藏>i><已隐藏>img src="<已隐藏>/mooc-ans/mooc<已隐藏>已隐藏>/images/daya.png"><已隐藏>/i>提交的作业将经过大雅相似度分析系统，请勿抄袭<已隐藏>/div>
+															<已隐藏>span class="title">筛选<已隐藏>/span>
+					<已隐藏>span class="ipt-radio circl-choosed">
+						<已隐藏>input name="group-radio" type="radio" onclick="changeStatus(this);" checked="" data="<已隐藏>已隐藏>" tabindex="-<已隐藏>已隐藏>" value="<已隐藏>已隐藏>"><已隐藏>i class="icon-radio"><已隐藏>/i>
+					<已隐藏>/span>
+					<已隐藏>div class="operate-list-group fs<已隐藏>已隐藏><已隐藏>已隐藏> color<已隐藏>已隐藏>8<已隐藏>已隐藏>E<已隐藏>已隐藏><已隐藏>已隐藏> lineheight<已隐藏>已隐藏><已隐藏>已隐藏> inlineBlock">全部<已隐藏>/div>
+
+					<已隐藏>span class="ipt-radio circl-choosed">
+						<已隐藏>input name="group-radio" type="radio" onclick="changeStatus(this);" data="<已隐藏>已隐藏>" tabindex="-<已隐藏>已隐藏>" value="<已隐藏>已隐藏>"><已隐藏>i class="icon-radio"><已隐藏>/i>
+					<已隐藏>/span>
+					<已隐藏>div class="operate-list-group fs<已隐藏>已隐藏><已隐藏>已隐藏> color<已隐藏>已隐藏>8<已隐藏>已隐藏>E<已隐藏>已隐藏><已隐藏>已隐藏> lineheight<已隐藏>已隐藏><已隐藏>已隐藏> inlineBlock">已完成<已隐藏>/div>
+
+					<已隐藏>span class="ipt-radio circl-choosed">
+						<已隐藏>input name="group-radio" type="radio" onclick="changeStatus(this);" data="<已隐藏>已隐藏>" tabindex="-<已隐藏>已隐藏>" value="<已隐藏>已隐藏>"><已隐藏>i class="icon-radio"><已隐藏>/i>
+					<已隐藏>/span>
+					<已隐藏>div class="operate-list-group fs<已隐藏>已隐藏><已隐藏>已隐藏> color<已隐藏>已隐藏>8<已隐藏>已隐藏>E<已隐藏>已隐藏><已隐藏>已隐藏> lineheight<已隐藏>已隐藏><已隐藏>已隐藏> inlineBlock">未完成<已隐藏>/div>
+										<已隐藏>div class="work-progress-box">
+						<已隐藏>div class="progressWrap"><已隐藏>span class="progressing" style="width:<已隐藏>已隐藏>.<已隐藏>已隐藏>%"><已隐藏>/span><已隐藏>/div>
+						<已隐藏>span>&lt;已隐藏&gt;/&lt;已隐藏&gt;<已隐藏>/span>
+					<已隐藏>/div>
+                <已隐藏>/div>
+                
+                				<已隐藏>div class="null-data" style="font-size: <已隐藏>已隐藏>4px;">暂无作业<已隐藏>/div>
+				            <已隐藏>/div>
+            <已隐藏>div style="width:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>%;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;"><已隐藏>/div>
+            <已隐藏>div class="pagePosition">
+				<已隐藏>div class="pageDiv" id="page"><已隐藏>/div>
+			<已隐藏>/div>
+			        <已隐藏>/div>
+    <已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv popMoveShowHide" style="display:none;" id="recordList">
+	<已隐藏>div class="popDiv wid64<已隐藏>已隐藏> popMove">
+		<已隐藏>div class="popHead">
+			<已隐藏>a href="<已隐藏>已隐藏>" onclick="closeAnswers();" class="popClose popMoveDele fr" style="margin-top: 5px;"><已隐藏>img src="<已隐藏>/mooc-ans/mooc<已隐藏>已隐藏>/images/popClose.png"><已隐藏>/a>
+			<已隐藏>p class="fl" style="color: #<已隐藏>已隐藏>8<已隐藏>已隐藏>E<已隐藏>已隐藏><已隐藏>已隐藏>;font-size: <已隐藏>已隐藏>8px;">查看作答记录<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+				<已隐藏>div id="content"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>script>
+
+var courseId = $("#courseId").val();
+var classId = $("#classId").val();
+var cpi = $("#cpi").val();
+var enc = $("#enc").val();
+var status = $("#status").val();
+var topicId = $("#topicId").val();
+
+	$("#page").html("");
+
+function goTask(obj) {
+	var url = $(obj).attr("data");
+	window.open(url, '_blank');
+}
+
+function changeStatus(obj) {
+	var data = $(obj).attr("data");
+	location.href = "/mooc-ans/mooc<已隐藏>已隐藏>已隐藏>/work/list?courseId=" + courseId + "&classId=" + classId + "&cpi=" + cpi + "&enc=" + enc + "&status=" + data;
+}
+
+$(function() {
+	$(".insightBtn").click(function(event) {
+		event.stopPropagation();
+	});
+
+	$(".bottomList ul li").each(function() {
+		var PLHeight = $(this).find(".right-content p.status").height();
+		var PHeight = $(this).find(".right-content p:first-child").height();
+		if (PLHeight == null) {
+			var marginTop = (4<已隐藏>已隐藏> - PHeight) / <已隐藏>已隐藏>
+			$(this).find(".right-content p:first-child").css("margin-top", marginTop + "px");
+		}
+	});
+
+	if("<已隐藏>已隐藏>已隐藏>" == "<已隐藏>已隐藏>已隐藏>"){
+		tabIntoAccessibleCustom();
+	}
+});
+
+function tabIntoAccessibleCustom() {
+	if("<已隐藏>已隐藏>已隐藏>" == "<已隐藏>已隐藏>已隐藏>"){
+		try {
+			if (window.top && window.top.accessiblePlugs) {
+				// window.top.accessiblePlugs.taggeriframe();
+				window.top.accessiblePlugs.update();
+			}
+		} catch (e) {
+			console.log(e)
+		}
+	}
+}
+
+function gotoDaya() {
+	var url = ServerHost.dayaDomain;
+	window.open(url, "_blank");
+}
+
+var recordLock = <已隐藏>已隐藏>
+function answerList(workId, answerId, enc) {
+	if(recordLock == <已隐藏>已隐藏>) {
+		return;
+	}
+	recordLock = <已隐藏>已隐藏>;
+
+	$.ajax({
+		type : "get",
+		url : _HOST_CP<已隐藏>已隐藏>_ + "/mooc<已隐藏>已隐藏>已隐藏>/work/answer-list",
+		dataType : "html",
+		data : {
+			courseId : courseId,
+			classId : classId,
+			cpi : cpi,
+			workId : workId,
+			answerId : answerId,
+			enc : enc
+		},
+		success : function(data) {
+			$("#content").html(data);
+			$(".popSetupShowHide").fullFadeIn();
+			$("#recordList").show();
+			MoveFixed();
+		}
+	});
+}
+
+function closeAnswers() {
+	$("#recordList").hide();
+	$('.popSetupShowHide').fullFadeOut();
+	recordLock = <已隐藏>已隐藏>;
+}
+
+function MoveFixed() {
+	$('.popMove').css({
+		top : function() {
+			return ($(window).height() - $(this).height()) / <已隐藏>已隐藏>;
+		},
+		left : function() {
+			return ($(window).width() - $(this).width()) / <已隐藏>已隐藏>;
+		}
+	});
+
+	$("#boxscroll").niceScroll({
+		cursorborder : "",
+		cursorcolor : "#D9DDE<已隐藏>已隐藏>已隐藏>",
+		boxzoom : false
+	});
+}
+
+$(function(){
+	if("<已隐藏>已隐藏>已隐藏>" == "<已隐藏>已隐藏>已隐藏>"){
+		setTimeout(function() {
+			$('#workFocus').focus();
+		}, 5<已隐藏>已隐藏><已隐藏>已隐藏>)
+	}
+})
+<已隐藏>/script>
+
+
+<已隐藏>/body><已隐藏>/html>

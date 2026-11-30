@@ -1,0 +1,53 @@
+{
+  "result": "<已隐藏>",
+  "msg": null,
+  "data": {
+    "ext": {
+      "_from_": "<已隐藏>_<已隐藏>_<已隐藏>_<已隐藏>"
+    },
+    "readingDuration": "<已隐藏>",
+    "activeList": [
+      {
+        "userStatus": "<已隐藏>",
+        "nameTwo": "",
+        "otherId": "4",
+        "groupId": "<已隐藏>",
+        "source": 15,
+        "isLook": "<已隐藏>",
+        "type": "<已隐藏>",
+        "releaseNum": "<已隐藏>",
+        "attendNum": 94,
+        "activeType": "<已隐藏>",
+        "logo": "https://mobilelearn.chaoxing.com/front/mobile/common/images/newActiveIcon8<已隐藏>/active_type_<已隐藏>_gray.png?v=7",
+        "nameOne": "位置签到",
+        "flagLogo": false,
+        "startTime": 1795587617000,
+        "id": 4000182518528,
+        "endTime": 1795587797000,
+        "status": "<已隐藏>",
+        "nameFour": "<已隐藏><已隐藏>-<已隐藏>5 <已隐藏>4:<已隐藏><已隐藏>"
+      },
+      {
+        "userStatus": "<已隐藏>",
+        "nameTwo": "",
+        "otherId": "4",
+        "groupId": "<已隐藏>",
+        "source": 15,
+        "isLook": "<已隐藏>",
+        "type": "<已隐藏>",
+        "releaseNum": "<已隐藏>",
+        "attendNum": 98,
+        "activeType": "<已隐藏>",
+        "logo": "https://mobilelearn.chaoxing.com/front/mobile/common/images/newActiveIcon8<已隐藏>/active_type_<已隐藏>_gray.png?v=7",
+        "nameOne": "位置签到",
+        "flagLogo": false,
+        "startTime": 1794982877000,
+        "id": 4000181379369,
+        "endTime": 1794983057000,
+        "status": "<已隐藏>",
+        "nameFour": "<已隐藏><已隐藏>-<已隐藏>8 <已隐藏>4:<已隐藏>4"
+      }
+    ]
+  },
+  "errorMsg": null
+}

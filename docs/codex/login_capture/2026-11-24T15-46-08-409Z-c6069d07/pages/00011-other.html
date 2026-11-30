@@ -1,0 +1,833 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head id="headerid1">
+	<base target="_self">
+	<title>授课计划查询</title>	
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="cache-control" content="no-cache">
+	<meta http-equiv="expires" content="0">
+	<meta http-equiv="keywords" content="湖南强智科技教务系统">
+	<meta http-equiv="description" content="湖南强智科技教务系统">
+	<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8">
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/jquery-min.js" language="javascript"></script>
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/common.js" language="javascript"></script>
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/iepngfix_tilebg.js" language="javascript"></script>
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/common.css" rel="stylesheet" type="text/css">
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/blue.css" rel="stylesheet" type="text/css" id="link_theme">
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/workstation.css" rel="stylesheet" type="text/css"> 
+</head>
+<body><iframe id="notSession" name="notSession" style="display: none;" src=""></iframe>
+<script type="text/javascript">
+jQuery(document).ready(function(){
+	window.setInterval(function(){
+		 document.getElementById("notSession").src = "/jsxsd/framework/blankPage.jsp";
+	 }, 1000 * 60 * 10);
+});
+</script>
+
+ 
+
+
+
+
+
+
+
+
+
+<script>
+function opengld(){
+	if("1"!='2'){
+		alert("非教师不能进行切换");
+		return;
+	}
+	var height = $(window).height();
+	var width = $(window).width();
+	if(parseInt(height)<750){
+		document.getElementById("view").value = "1";
+	}else{
+		document.getElementById("view").value = "0";
+	}
+	$.ajax({
+		cache: true,
+		type: "POST",
+		url:"/jsxsd/system/loginupdtoGld.do",
+		<已隐藏>'#Form1').serialize(),// 你的formid
+		dataType: "json",
+		success: function(data) {
+			if(data.val=="1"){
+				document.getElementById("upd").value = data.upd;
+				document.getElementById("time").value = data.time;
+				document.getElementById("loginForm1").submit();
+
+			}else{
+				alert("异常导致不能进行切换");
+				return;
+			}
+		}
+	});
+	//document.getElementById("loginForm1").submit();
+}
+function LogoutGLD(){
+	var userid = "<学号>";
+	document.getElementById("loginForm1").action = "http://jiaowu.tjutcm.edu.cn//Logon.do?method=<已隐藏><已隐藏><已隐藏><已隐藏>";
+	document.getElementById("useraccount").value = userid;
+	document.getElementById("loginForm1").submit();
+}	
+
+</script>	
+<div class="Nsb_pw">
+  <div class="Nsb_top">
+  	<form action="http://jiaowu.tjutcm.edu.cn//Logon.do?method=<已隐藏><已隐藏>" method="post" id="loginForm1" name="loginForm1">
+		<input type="hidden" id="view" name="view">
+		<input type="hidden" id="upd" name="upd" value="<已隐藏>">
+		<input type="hidden" id="useraccount" name="useraccount">
+		<input type="hidden" id="ticket" name="ticket">
+		<input type="hidden" id="time" name="time" value="<已隐藏>">
+	</form>
+    <div class="Nsb_top_logo"><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td height="75" valign="middle"><img style="display:;" id="imgLogo" src="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/index_logo.gif"></td></tr></tbody></table></div>
+    <div class="Nsb_top_menu">        
+        <div id="Top1_divLoginName" class="Nsb_top_menu_nc" style="color: #000000;">&lt;姓名&gt;(&lt;学号&gt;)</div>
+       
+        <ul>
+            <li><a id="TopUserSetting" info="个人设置" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/skjhQuery.do?Ves632DSdyV=<已隐藏><已隐藏>" class="Nsb_top_menu_id"><img src="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/Nsb_top_p1.jpg" id="Top1_imgTopSmallUserPhoto"></a></li>
+            <span></span>
+                          
+            
+            <li><a id="TopTheme" info="切换主题" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/skjhQuery.do?Ves632DSdyV=<已隐藏><已隐藏>" class="Nsb_top_menu_style" onclick="changeDisplay('divTopTheme')"></a></li>
+            <span id="Top1_LBackManageSpliter"></span>
+            <span id="Top1_LExitSpliter"></span>
+            <li id="Top1_LBackManage">
+            	<a info="个人设置" href="http://jiaowu.tjutcm.edu.cn/jsxsd/grsz/grsz_xggrxx.do?Ves632DSdyV=<已隐藏><已隐藏>" class="Nsb_top_menu_options"></a>
+            </li>
+             
+        	 	<li id="Top1_LExit"><a info="退出" href="<已隐藏>" class="Nsb_top_menu_exit"></a></li>
+        	 
+            
+            
+        </ul>            
+     </div>   
+     <div id="divTopTheme" group="topDiv" style="display:none;z-index:10000">      
+        <div class="Nsb_top_c Nsb_top_c3">
+          <ul>
+            <li id="theme_blue" theme="blue" index="1" class="Nsb_top_c3_11" onclick="javascript:changeTheme('/jsxsd','blue',this);"></li>
+            <li id="theme_green" theme="green" index="2" class="Nsb_top_c3_2" onclick="javascript:changeTheme('/jsxsd','green',this);"></li>
+            <li id="theme_orange" theme="orange" index="3" class="Nsb_top_c3_3" onclick="javascript:changeTheme('/jsxsd','orange',this);"></li>
+            <li id="theme_red" theme="red" index="4" class="Nsb_top_c3_4" onclick="javascript:changeTheme('/jsxsd','red',this);"></li>
+            <li id="theme_purple" theme="purple" index="5" class="Nsb_top_c3_5" onclick="javascript:changeTheme('/jsxsd','purple',this);"></li>
+            <li id="theme_gray" theme="gray" index="6" class="Nsb_top_c3_6" onclick="javascript:changeTheme('/jsxsd','gray',this);"></li>
+          </ul>
+        </div>
+     </div>
+   </div>
+</div>
+<div class="Nsb_menu_pw">
+  <div class="Nsb_pw">
+    <div id="divFirstMenuClass" class="Nsb_menu menu_cn">
+      <ul>         
+         <li class="Nsb_menu_li_now" title="首页">
+         	<a class="Nsb_menu_li_h" id="homepage" href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/xsMain.jsp"><span></span></a>
+         </li>
+         
+         	<li title="我的桌面">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/jxzl/jxzl_query?Ves632DSdyV=<已隐藏><已隐藏>">我的桌面</a>
+         	</li>
+         
+         	<li title="学籍成绩">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsxj/xjxxgl.do?Ves632DSdyV=<已隐藏><已隐藏>">学籍成绩</a>
+         	</li>
+         
+         	<li title="培养管理">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/topyfamx?Ves632DSdyV=<已隐藏><已隐藏>">培养管理</a>
+         	</li>
+         
+         	<li title="考试报名">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsks/xsksap_query?Ves632DSdyV=<已隐藏><已隐藏>">考试报名</a>
+         	</li>
+         
+         	<li title="实践环节">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/view/syjx/syyy_find.jsp?Ves632DSdyV=<已隐藏><已隐藏>">实践环节</a>
+         	</li>
+         
+         	<li title="教学评价">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xspj/xspj_find.do?Ves632DSdyV=<已隐藏><已隐藏>">教学评价</a>
+         	</li>
+         
+         	<li title="交流申请">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/jlsgl/jlxm_find.do?Ves632DSdyV=<已隐藏><已隐藏>">交流申请</a>
+         	</li>
+         
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="Nsb_pw">   
+	
+
+
+
+
+
+
+  
+<div id="LeftMenu1_divChildMenu" class="Nsb_layout_l Nsb_l_list">
+	<div class="Nsb_l_list_top"></div>
+	
+			<h4 class="exam_user_exam">培养方案</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/pyfajc_query">教学进程查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/pyfa_query">执行计划</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/topyfamx">培养方案明细</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">我的课表</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xskb/xskb_list.do">学期理论课表</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_xzb">班级课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_teacher">教师课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_classroom">教室课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_kc">课程课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xskb/ycjtk_query">免修退课申请</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">选课管理</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsxk/xklc_list">学生选课中心</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/xsyxgl">学生预选管理</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/xsyxcx">学生预选查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbxx/jsjy_query">空闲教室查询</a></li>
+	
+				<li><a class="Nsb_l_list_now" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/skjhQuery.do">教学进度查询</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">辅修管理</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/fxgl/fxbmxx_query">辅修报名</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/fxgl/fxxsmtsq_query">辅修免听申请</a></li>
+	
+			</ul>
+	
+</div>
+	<div class="Nsb_layout_r">
+
+		<form action="" name="skjhQueryForm" id="skjhQueryForm" method="post">
+			<div class="Nsb_r_title"><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/main.jsp" "="">首页</a> » 选课管理 » 教学进度查询</div>
+			<br><br>
+			<table width="100%" border="0" cellspacing="0" cellpadding="0" class="no_border_table">
+				<tbody><tr>
+					<th width="40%" align="right">学年学期：</th>
+					<td>
+						<select id="xnxqid" name="xnxqid" style="width:200px;">
+							
+								<option value="<已隐藏>" selected="selected">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+								<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+							
+						</select>
+						<font color="red">*</font>
+					</td>
+				</tr>
+				<tr>
+					<th width="40%" align="right">开课院系：</th>
+					<td>
+						<select id="kkyx" name="kkyx" style="width:200px;">
+							<option value="<已隐藏>">--请选择--</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+								<option value="<已隐藏>">{"omitted":"JSON 无法安全解析，原文未保存","value":"&lt;已隐藏&gt;"}</option>
+							
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th width="40%" align="right">课程名称：</th>
+					<td>
+						<input type="text" id="kcmc" name="kcmc" size="27">
+					</td>
+				</tr>
+				<tr>
+					<th width="40%" align="right">上课教师：</th>
+					<td>
+						<input type="text" id="skjs" name="skjs" size="27">
+					</td>
+				</tr>
+				
+				<tr>
+					<td colspan="2" align="center">
+						<input class="button" type="button" id="btn_query" value="<已隐藏>" onclick="querySkjhxx()">
+					</td>
+				</tr>
+			</tbody></table>
+		</form>
+	</div>
+</div>
+
+<div id="Footer1_divCopyright" class="Nsb_pw" style="display:;">
+  <div class="Nsb_rights">Copyright (C) 湖南强智科技发展有限公司  All Rights Reserved 湘ICP 备12010071号</div>
+</div>
+<script language="javascript">
+ 
+/**
+** 授课计划查询
+**/
+function querySkjhxx(){
+	var xnxqid = document.getElementById("xnxqid").value;
+	if(xnxqid==null || xnxqid==""){
+		alert("‘学年学期’必须选择！");
+		return;
+	} 
+	
+	document.forms["skjhQueryForm"].action = "/jsxsd/xkgl/skjhxx";
+	document.forms["skjhQueryForm"].submit();
+}
+
+</script>
+
+</body></html>

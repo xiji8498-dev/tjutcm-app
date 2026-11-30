@@ -1,0 +1,20 @@
+{
+  "result": "<已隐藏>",
+  "msg": "获取成功",
+  "data": {
+    "studentcount": 107,
+    "name": "<已隐藏>5中医5-6班",
+    "creatoruserid": "<已隐藏><已隐藏>4<已隐藏>676<已隐藏>5",
+    "course": {
+      "data": [
+        {
+          "imageurl": "https://p.ananas.chaoxing.com/star<已隐藏>/origin/669ca8<已隐藏>d6a<已隐藏>c5f748<已隐藏>5bb9<已隐藏>6a4<已隐藏>aabca.jpg",
+          "name": "马克思主义基本原理",
+          "id": "<已隐藏>"
+        }
+      ]
+    },
+    "courseid": "<已隐藏>"
+  },
+  "errorMsg": null
+}

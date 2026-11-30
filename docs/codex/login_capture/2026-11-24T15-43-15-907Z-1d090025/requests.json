@@ -1,0 +1,843 @@
+[
+  {
+    "id": 1,
+    "url": "http://jiaowu.tjutcm.edu.cn/",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "document",
+    "startedAt": "2026-11-24T15:38:19.039Z",
+    "contentType": "text/html;charset=utf-8",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:38:19.235Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:38:19.235Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:19.235Z",
+    "contentType": "image/png",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:19.235Z",
+    "contentType": "image/jpeg",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:19.236Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:19.492Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:19.492Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>&flag=<已隐藏>",
+    "method": "POST",
+    "status": 200,
+    "resourceType": "xhr",
+    "startedAt": "2026-11-24T15:38:49.921Z",
+    "contentType": "text/html;charset=utf-8",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>&flag=<已隐藏>",
+        "method": "POST",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "method": "POST",
+    "status": 200,
+    "resourceType": "document",
+    "startedAt": "2026-11-24T15:38:50.018Z",
+    "contentType": "text/html;charset=utf-8",
+    "requestContentType": "application/x-www-form-urlencoded",
+    "formFieldNames": [
+      "view",
+      "useDogCode",
+      "encoded",
+      "RANDOMCODE"
+    ],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+        "method": "POST",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:38:50.094Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:38:50.095Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:50.096Z",
+    "contentType": "image/png",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:50.097Z",
+    "contentType": "image/jpeg",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:50.097Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:50.100Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:38:50.100Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "method": "POST",
+    "status": 200,
+    "resourceType": "document",
+    "startedAt": "2026-11-24T15:40:17.831Z",
+    "contentType": "text/html;charset=utf-8",
+    "requestContentType": "application/x-www-form-urlencoded",
+    "formFieldNames": [
+      "view",
+      "useDogCode",
+      "encoded",
+      "RANDOMCODE"
+    ],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+        "method": "POST",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:40:17.931Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:40:17.932Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:17.933Z",
+    "contentType": "image/png",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:17.933Z",
+    "contentType": "image/jpeg",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:17.933Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:17.935Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:17.935Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>&flag=<已隐藏>",
+    "method": "POST",
+    "status": 200,
+    "resourceType": "xhr",
+    "startedAt": "2026-11-24T15:40:34.552Z",
+    "contentType": "text/html;charset=utf-8",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>&flag=<已隐藏>",
+        "method": "POST",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+    "method": "POST",
+    "status": 200,
+    "resourceType": "document",
+    "startedAt": "2026-11-24T15:40:34.643Z",
+    "contentType": "text/html;charset=utf-8",
+    "requestContentType": "application/x-www-form-urlencoded",
+    "formFieldNames": [
+      "view",
+      "useDogCode",
+      "encoded",
+      "RANDOMCODE"
+    ],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/Logon.do?method=<已隐藏>",
+        "method": "POST",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:40:34.726Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/js/jspublic.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "script",
+    "startedAt": "2026-11-24T15:40:34.727Z",
+    "contentType": "application/javascript",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/commonJs/jquery.min.js",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:34.728Z",
+    "contentType": "image/png",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index_02.png",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:34.728Z",
+    "contentType": "image/jpeg",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [
+      "JSESSIONID",
+      "SERVERID"
+    ],
+    "responseCookieNames": [
+      "JSESSIONID"
+    ],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/verifycode.servlet",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:34.728Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/new/qqdl.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:34.733Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/tpbg.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+    "method": "GET",
+    "status": 200,
+    "resourceType": "image",
+    "startedAt": "2026-11-24T15:40:34.734Z",
+    "contentType": "image/gif",
+    "requestContentType": "",
+    "formFieldNames": [],
+    "requestCookieNames": [],
+    "responseCookieNames": [],
+    "failed": false,
+    "redirectChain": [
+      {
+        "url": "http://jiaowu.tjutcm.edu.cn/framework/images/index/bgtp.gif",
+        "method": "GET",
+        "status": 200,
+        "schoolDomain": true
+      }
+    ]
+  }
+]

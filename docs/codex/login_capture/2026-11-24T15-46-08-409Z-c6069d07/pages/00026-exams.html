@@ -1,0 +1,287 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head id="headerid1">
+	<base target="_self">
+	<title>社会考试报名</title>	
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="cache-control" content="no-cache">
+	<meta http-equiv="expires" content="0">
+	<meta http-equiv="keywords" content="湖南强智科技教务系统">
+	<meta http-equiv="description" content="湖南强智科技教务系统">
+	<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8">
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/jquery-min.js" language="javascript"></script>
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/common.js" language="javascript"></script>
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/iepngfix_tilebg.js" language="javascript"></script>
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/common.css" rel="stylesheet" type="text/css">
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/blue.css" rel="stylesheet" type="text/css" id="link_theme">
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/workstation.css" rel="stylesheet" type="text/css"> 
+</head>
+<body><iframe id="notSession" name="notSession" style="display: none;" src=""></iframe>
+<script type="text/javascript">
+jQuery(document).ready(function(){
+	window.setInterval(function(){
+		 document.getElementById("notSession").src = "/jsxsd/framework/blankPage.jsp";
+	 }, 1000 * 60 * 10);
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+function opengld(){
+	if("1"!='2'){
+		alert("非教师不能进行切换");
+		return;
+	}
+	var height = $(window).height();
+	var width = $(window).width();
+	if(parseInt(height)<750){
+		document.getElementById("view").value = "1";
+	}else{
+		document.getElementById("view").value = "0";
+	}
+	$.ajax({
+		cache: true,
+		type: "POST",
+		url:"/jsxsd/system/loginupdtoGld.do",
+		<已隐藏>'#Form1').serialize(),// 你的formid
+		dataType: "json",
+		success: function(data) {
+			if(data.val=="1"){
+				document.getElementById("upd").value = data.upd;
+				document.getElementById("time").value = data.time;
+				document.getElementById("loginForm1").submit();
+
+			}else{
+				alert("异常导致不能进行切换");
+				return;
+			}
+		}
+	});
+	//document.getElementById("loginForm1").submit();
+}
+function LogoutGLD(){
+	var userid = "<学号>";
+	document.getElementById("loginForm1").action = "http://jiaowu.tjutcm.edu.cn//Logon.do?method=<已隐藏><已隐藏><已隐藏><已隐藏>";
+	document.getElementById("useraccount").value = userid;
+	document.getElementById("loginForm1").submit();
+}	
+
+</script>	
+<div class="Nsb_pw">
+  <div class="Nsb_top">
+  	<form action="http://jiaowu.tjutcm.edu.cn//Logon.do?method=<已隐藏><已隐藏>" method="post" id="loginForm1" name="loginForm1">
+		<input type="hidden" id="view" name="view">
+		<input type="hidden" id="upd" name="upd" value="<已隐藏>">
+		<input type="hidden" id="useraccount" name="useraccount">
+		<input type="hidden" id="ticket" name="ticket">
+		<input type="hidden" id="time" name="time" value="<已隐藏>">
+	</form>
+    <div class="Nsb_top_logo"><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td height="75" valign="middle"><img style="display:;" id="imgLogo" src="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/index_logo.gif"></td></tr></tbody></table></div>
+    <div class="Nsb_top_menu">        
+        <div id="Top1_divLoginName" class="Nsb_top_menu_nc" style="color: #000000;">&lt;姓名&gt;(&lt;学号&gt;)</div>
+       
+        <ul>
+            <li><a id="TopUserSetting" info="个人设置" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsdjks/xsdjks_list?Ves632DSdyV=<已隐藏><已隐藏>" class="Nsb_top_menu_id"><img src="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/Nsb_top_p1.jpg" id="Top1_imgTopSmallUserPhoto"></a></li>
+            <span></span>
+                          
+            
+            <li><a id="TopTheme" info="切换主题" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsdjks/xsdjks_list?Ves632DSdyV=<已隐藏><已隐藏>" class="Nsb_top_menu_style" onclick="changeDisplay('divTopTheme')"></a></li>
+            <span id="Top1_LBackManageSpliter"></span>
+            <span id="Top1_LExitSpliter"></span>
+            <li id="Top1_LBackManage">
+            	<a info="个人设置" href="http://jiaowu.tjutcm.edu.cn/jsxsd/grsz/grsz_xggrxx.do?Ves632DSdyV=<已隐藏><已隐藏>" class="Nsb_top_menu_options"></a>
+            </li>
+             
+        	 	<li id="Top1_LExit"><a info="退出" href="<已隐藏>" class="Nsb_top_menu_exit"></a></li>
+        	 
+            
+            
+        </ul>            
+     </div>   
+     <div id="divTopTheme" group="topDiv" style="display:none;z-index:10000">      
+        <div class="Nsb_top_c Nsb_top_c3">
+          <ul>
+            <li id="theme_blue" theme="blue" index="1" class="Nsb_top_c3_11" onclick="javascript:changeTheme('/jsxsd','blue',this);"></li>
+            <li id="theme_green" theme="green" index="2" class="Nsb_top_c3_2" onclick="javascript:changeTheme('/jsxsd','green',this);"></li>
+            <li id="theme_orange" theme="orange" index="3" class="Nsb_top_c3_3" onclick="javascript:changeTheme('/jsxsd','orange',this);"></li>
+            <li id="theme_red" theme="red" index="4" class="Nsb_top_c3_4" onclick="javascript:changeTheme('/jsxsd','red',this);"></li>
+            <li id="theme_purple" theme="purple" index="5" class="Nsb_top_c3_5" onclick="javascript:changeTheme('/jsxsd','purple',this);"></li>
+            <li id="theme_gray" theme="gray" index="6" class="Nsb_top_c3_6" onclick="javascript:changeTheme('/jsxsd','gray',this);"></li>
+          </ul>
+        </div>
+     </div>
+   </div>
+</div>
+<div class="Nsb_menu_pw">
+  <div class="Nsb_pw">
+    <div id="divFirstMenuClass" class="Nsb_menu menu_cn">
+      <ul>         
+         <li class="Nsb_menu_li_now" title="首页">
+         	<a class="Nsb_menu_li_h" id="homepage" href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/xsMain.jsp"><span></span></a>
+         </li>
+         
+         	<li title="我的桌面">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/jxzl/jxzl_query?Ves632DSdyV=<已隐藏><已隐藏>">我的桌面</a>
+         	</li>
+         
+         	<li title="学籍成绩">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsxj/xjxxgl.do?Ves632DSdyV=<已隐藏><已隐藏>">学籍成绩</a>
+         	</li>
+         
+         	<li title="培养管理">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/topyfamx?Ves632DSdyV=<已隐藏><已隐藏>">培养管理</a>
+         	</li>
+         
+         	<li title="考试报名">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsks/xsksap_query?Ves632DSdyV=<已隐藏><已隐藏>">考试报名</a>
+         	</li>
+         
+         	<li title="实践环节">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/view/syjx/syyy_find.jsp?Ves632DSdyV=<已隐藏><已隐藏>">实践环节</a>
+         	</li>
+         
+         	<li title="教学评价">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xspj/xspj_find.do?Ves632DSdyV=<已隐藏><已隐藏>">教学评价</a>
+         	</li>
+         
+         	<li title="交流申请">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/jlsgl/jlxm_find.do?Ves632DSdyV=<已隐藏><已隐藏>">交流申请</a>
+         	</li>
+         
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="Nsb_pw">   
+	
+
+
+
+
+
+
+  
+<div id="LeftMenu1_divChildMenu" class="Nsb_layout_l Nsb_l_list">
+	<div class="Nsb_l_list_top"></div>
+	
+			<h4 class="exam_user_exam">我的申请</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kscj/hksq_query">缓考申请</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kscj/mksq_query">免考申请</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">我的考试</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsks/xsksap_query">考试安排查询</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">成绩管理</h4>
+			<ul>			
+	
+				<li><a class="Nsb_l_list_now" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsdjks/xsdjks_list">社会考试报名</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kscj/bkbm_query">补考报名</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kscj/qkbm_query">清考报名</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kscj/cxbmxk_query">重修报名选课</a></li>
+	
+			</ul>
+	
+</div>
+	<div class="Nsb_layout_r">
+	<form action="" name="Form1" id="Form1" method="post">
+		<div class="Nsb_r_title">
+		<a href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/main.jsp" "="">首页</a> » 成绩管理 » 社会考试报名</div>　
+		<table width="100%" border="0" cellspacing="0" cellpadding="0" class="Nsb_r_list Nsb_table">
+            <tbody><tr> 
+            <th class="Nsb_r_list_thb" scope="col">序号</th>
+                <th class="Nsb_r_list_thb" scope="col">考级课程名称</th>
+                <th class="Nsb_r_list_thb" scope="col">考级等级名称</th>
+                <th class="Nsb_r_list_thb" scope="col">考试时间</th>
+                <th class="Nsb_r_list_thb" scope="col">报名金额</th>
+                <th class="Nsb_r_list_thb" scope="col">限报人数</th>
+                <th class="Nsb_r_list_thb" scope="col">已报人数</th>
+                <th class="Nsb_r_list_thb" scope="col">操作</th>
+            </tr>
+              
+             
+             
+				<tr>
+					<td colspan="6">未查询到数据</td>
+				</tr>
+			
+        </tbody></table>		 
+        <br>
+        <div style="text-align: left">已报名课程</div>
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="Nsb_r_list Nsb_table">
+            <tbody><tr> 
+                <th class="Nsb_r_list_thb" scope="col">考级等级名称</th>
+                <th class="Nsb_r_list_thb" scope="col">考级课程名称</th>
+                <th class="Nsb_r_list_thb" scope="col">考级时间</th>
+                <th class="Nsb_r_list_thb" scope="col">报名金额</th>
+                <th class="Nsb_r_list_thb" scope="col">考级准考证号</th>
+                <th class="Nsb_r_list_thb" scope="col">原准考证号</th>
+                <th class="Nsb_r_list_thb" scope="col">报名验证码</th>
+                <th class="Nsb_r_list_thb" scope="col">是否缴费</th>
+                <th class="Nsb_r_list_thb" scope="col">缴费状态原因</th>
+                <th class="Nsb_r_list_thb" scope="col">操作</th>
+            </tr>
+            
+            
+				<tr>
+					<td colspan="10">未查询到数据</td>
+				</tr>
+			
+        </tbody></table>	
+	</form>
+	</div>
+</div>
+<div id="showDiv" style="background-color: #999900; border: 1px double #000000; text-align: center; width: 220px; height: 60px; display: none; position: absolute;">
+	<table cellpadding="0" cellspacing="0" width="100%" height="100%">
+		<tbody><tr>
+			<td height="60px;" style="color: #000000; font-size: 14px;">正在拼命加载中，请稍后...</td>
+		</tr>
+	</tbody></table>
+</div>
+
+<div id="Footer1_divCopyright" class="Nsb_pw" style="display:;">
+  <div class="Nsb_rights">Copyright (C) 湖南强智科技发展有限公司  All Rights Reserved 湘ICP 备12010071号</div>
+</div>
+<script language="javascript">
+function pyfacjdy() {//$(window).height() - this.height()) / 2+$(window).scrollTop() + "px");
+	jQuery("#showDiv").css({"left": ((jQuery(window).width()-220)/2)+"px", "top": ((jQuery(window).height()-60)/2)+"px"}).show();
+	window.location.href = "/jsxsd/kscj/facjdy_list";
+}
+function funBm(url,msg){
+	if(msg == ""){
+		openWindow(url,760,550);
+	}else{
+		if(confirm(" 您是否已阅读以下内容:\n "+msg)){
+			openWindow(url,760,560);
+		}
+		 
+	}
+}
+loadjs();
+function loadjs(){
+if( ''!=''){
+alert('');
+}
+
+}
+</script>
+
+</body></html>

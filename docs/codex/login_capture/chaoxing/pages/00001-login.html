@@ -1,0 +1,862 @@
+<已隐藏>!DOCTYPE html><已隐藏>html lang="en"><已隐藏>head>
+    <已隐藏>meta charset="UTF-8">
+    <已隐藏>meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=<已隐藏>已隐藏>">
+    <已隐藏>title>用户登录<已隐藏>/title>
+    <已隐藏>link href="https://passport/<已隐藏>-static.chaoxing.com/css/fanya/common.css" rel="stylesheet">
+    <已隐藏>link href="https://passport/<已隐藏>-static.chaoxing.com/css/fanya/login.css?v=<已隐藏>已隐藏>" rel="stylesheet">
+    <已隐藏>link href="https://passport/<已隐藏>-static.chaoxing.com/css/fanya/twoFactorLoginPop.css" rel="stylesheet">
+    <已隐藏>link href="https://passport/<已隐藏>-static.chaoxing.com/css/fanya/pcXxt.css?v=<已隐藏>已隐藏>" rel="stylesheet">
+    <已隐藏>script src="https://passport/<已隐藏>-static.chaoxing.com/js/jquery.min.js" type="text/javascript"><已隐藏>/script>
+    <已隐藏>script src="https://passport/<已隐藏>-static.chaoxing.com/js/common/jquery.base64.js" type="text/javascript"><已隐藏>/script>
+    <已隐藏>script src="https://passport/<已隐藏>-static.chaoxing.com/js/fanya/util.js?v=<已隐藏>已隐藏>" type="text/javascript"><已隐藏>/script>
+    <已隐藏>script src="https://passport/<已隐藏>-static.chaoxing.com/js/common/commonUtil.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+    <已隐藏>script src="https://passport/<已隐藏>-static.chaoxing.com/js/common/crypto-js.min.js" type="text/javascript"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="https://passport/<已隐藏>-static.chaoxing.com/js/common/CXJSBridge.<已隐藏>已隐藏>.<已隐藏>已隐藏>.js"><已隐藏>/script>
+    <已隐藏>script>
+        // 给AI编程定制 当传fids时取第一个赋值fid
+        var fids = getURLQuery("fids");
+        var fid = getURLQuery("fid");
+        if (fids && (!fid || fid == "-<已隐藏>已隐藏>已隐藏>" || fid == "<已隐藏>已隐藏>已隐藏>")) {
+            // fid 为空/-<已隐藏>已隐藏>已隐藏>/<已隐藏>已隐藏>已隐藏> 且 fids 有值时，取 fids 第一个作为 fid，剔除 fids 与 fid 后拼接其余参数重定向
+            var firstFid = fids.split(",")[<已隐藏>已隐藏>];
+            var search = window.location.search.replace(/^\?/, "");
+            var pms = [];
+            if (search) {
+                search.split("&").forEach(function (item) {
+                    var key = item.split("=")[<已隐藏>已隐藏>];
+                    if (key !== "fids" && key !== "fid" && item !== "") {
+                        pms.push(item);
+                    }
+                });
+            }
+            pms.unshift("fid=" + firstFid);
+            window.location.href = window.location.pathname + "?" + pms.join("&");
+        }
+
+        $(function () {
+            if ($("#shownotice").val() == <已隐藏>已隐藏>) {
+                showNotice($("#fid").val());
+            }
+            enterSubmit("loginBtn");
+
+            if (top != self) {
+                // $(".default-login").css("height","5<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px");
+                //$(".default-login").css("border-radius","<已隐藏>已隐藏>已隐藏>px");
+                //$(".default-login").css("box-shadow","");
+
+                $("body").css("background", "none");
+                $(".lg-container").css("background", "none");
+                $(".lg-container").css("border-top", "none");
+
+
+            }
+
+            //只要配置了登录提示语，就都显示出来
+            let loginTip = "";
+            if (loginTip != "undefined" && loginTip.trim() != "") {
+                $("#loginTip").show();
+                //提示语紧贴标题下方展示，收紧标题下边距
+                $("#showlogintext").css("margin-bottom", "8px");
+            }
+
+            if ("<已隐藏>已隐藏>已隐藏>".indexOf("duxiu.com") != -<已隐藏>已隐藏> || "<已隐藏>已隐藏>已隐藏>".indexOf("blyun.com") != -<已隐藏>已隐藏> || "<已隐藏>已隐藏>已隐藏>".indexOf("zhizhen.com") != -<已隐藏>已隐藏>) {
+                // $("#otherlogin").hide();
+                $("#showlogintext").html("账号登录");
+                $("#kf").hide();
+            }
+            if ($("#showthird").val() == "<已隐藏>已隐藏>已隐藏>") {
+                $("#thirdLogin").show();
+            }
+
+            if (navigator.userAgent.indexOf("<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>") != -<已隐藏>已隐藏>) {
+                $("#leftdiv").hide();
+            }
+
+            if ("<已隐藏>已隐藏>已隐藏>".indexOf("dayi<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>.com") != -<已隐藏>已隐藏>) {
+                $("a[onclick='toRegister()']").hide();
+            }
+
+            if (location.hostname.indexOf("passport<已隐藏>已隐藏>已隐藏>.dayi<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>.com") != -<已隐藏>已隐藏>) {
+                $('#kf').hide();
+                $('#phone').attr('placeholder', '手机号');
+                $('#pwd').attr('placeholder', '密码');
+                $('#passportAgreement').contents().filter(function () {
+                    return this.nodeType === <已隐藏>已隐藏>;
+                }).each(function () {
+                    this.nodeValue = this.nodeValue.replace('学习通', '');
+                });
+                $("div.filingBox p").html(
+                        "<已隐藏>已隐藏>已隐藏>span>©<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>6 大医 " +
+                        "<已隐藏>已隐藏>已隐藏>a class=\"col-blue\" target=\"_blank\" href=\"https://beian.miit.gov.cn//">京ICP备<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>4697号-<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>/a><已隐藏>已隐藏>已隐藏>/span>" +
+                        "<已隐藏>已隐藏>已隐藏>span class=\"icpSpan\"><已隐藏>已隐藏>已隐藏>i><已隐藏>已隐藏>已隐藏>/i>" +
+                        "<已隐藏>已隐藏>已隐藏>a class=\"col-blue\" target=\"_blank\" href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=<已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>\">京公网安备 <已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>/a><已隐藏>已隐藏>已隐藏>/span>"
+                );
+            }
+
+            if ("<已隐藏>已隐藏>已隐藏>".indexOf("mayuan.hebtu.edu.cn") > -<已隐藏>已隐藏>) {
+                $('#fid').val(4<已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏>);
+            }
+
+            if ("<已隐藏>已隐藏>已隐藏>".indexOf("chatfile.chaoxing.com") != -<已隐藏>已隐藏>) {
+                $("div.dz-logo").show();
+                $("div.lg-container").addClass("lg-dz-bg");
+                $("div.filingBox").hide();
+                $(".lg-container .main").removeClass("heightCalc")
+            }
+
+            //期刊定制：refer 为 fxlogin.chaoxing.com/findlogin.jsp 且带 productType=qikan 时，显示CARSI登录入口
+            var carsiRefer = $("#refer").val() || "<已隐藏>已隐藏>已隐藏>";
+            try {
+                carsiRefer = decodeURIComponent(carsiRefer);
+            } catch (e) {
+            }
+            if (carsiRefer.indexOf("http://fxlogin.chaoxing.com/findlogin.jsp") != -<已隐藏>已隐藏>
+                    && carsiRefer.indexOf("productType=qikan") != -<已隐藏>已隐藏>) {
+                $("#carsiLogin").show();
+            }
+
+            if ("<已隐藏>已隐藏>已隐藏>".indexOf("sslibrary.com") != -<已隐藏>已隐藏>) {
+                $("div.lg-container").addClass("redBodybg");
+                $("div.filingBox").css('border-top', 'none');
+                //版权所有@世纪超星信息技术发展有限责任公司 京ICP备案号：<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>4<已隐藏>已隐藏>已隐藏>544号-<已隐藏>已隐藏>已隐藏>5京公网安备 <已隐藏>已隐藏>已隐藏>号
+                $("div.filingBox p").html(
+                        " <已隐藏>已隐藏>已隐藏>p style=\"color: white;margin-bottom: <已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px;\"> 版权所有@世纪超星信息技术发展有限责任公司 <已隐藏>已隐藏>已隐藏>/p>" +
+                        "<已隐藏>已隐藏>已隐藏>p style=\"margin-bottom: <已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px;\"> <已隐藏>已隐藏>已隐藏>span class=\"icpSpan\"><已隐藏>已隐藏>已隐藏>a class=\"col-blue\" href=\"https://beian.miit.gov.cn//" style=\"color: white;margin-right: <已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px;\">京ICP备案号：<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>4<已隐藏>已隐藏>已隐藏>544号-<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>/a>" +
+                        "<已隐藏>已隐藏>已隐藏>i><已隐藏>已隐藏>已隐藏>/i><已隐藏>已隐藏>已隐藏>a  class=\"col-blue\" style=\"color: white;\" href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=<已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>\">京公网安备 <已隐藏>已隐藏>已隐藏>号<已隐藏>已隐藏>已隐藏>/a><已隐藏>已隐藏>已隐藏>/span><已隐藏>已隐藏>已隐藏>/p>"
+                );
+                // $("#otherlogin").hide();
+                $(".lg-container .main").removeClass("heightCalc")
+                $('#kf').hide();
+            }
+
+            if (location.hostname == "passport<已隐藏>已隐藏>已隐藏>.xuexitong.com") {
+                //Copyright © <已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>5 成都学习通教育科技有限公司 蜀ICP备<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>84<已隐藏>已隐藏>已隐藏>4号-<已隐藏>已隐藏>已隐藏> 川公网安备<已隐藏>已隐藏>已隐藏>号
+                $("div.filingBox p").html(
+                        " <已隐藏>已隐藏>已隐藏>p>  <已隐藏>已隐藏>已隐藏>span>Copyright © " + new Date().getFullYear() + ' 成都学习通教育科技有限公司 ' +
+                        "<已隐藏>已隐藏>已隐藏>a class=\"col-blue\" href=\"https://beian.miit.gov.cn//">蜀ICP备<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>84<已隐藏>已隐藏>已隐藏>4号-<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>/a><已隐藏>已隐藏>已隐藏>/span>" +
+                        "<已隐藏>已隐藏>已隐藏>span class=\"icpSpan\"><已隐藏>已隐藏>已隐藏>i><已隐藏>已隐藏>已隐藏>/i>" +
+                        "<已隐藏>已隐藏>已隐藏>a class=\"col-blue\" href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=<已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>\">川公网安备 <已隐藏>已隐藏>已隐藏>号<已隐藏>已隐藏>已隐藏>/a><已隐藏>已隐藏>已隐藏>/span><已隐藏>已隐藏>已隐藏>/p>"
+                );
+            }
+
+            var currentDomain = window.location.hostname;
+            if (currentDomain == "passport<已隐藏>已隐藏>已隐藏>.hbqyg.cn") {
+                $("#passportAgreement").hide();
+            }
+            if (currentDomain == "passport.newvar.net") {
+                $("#kf").hide();
+                $("#otherlogin").hide();
+                $("#passportAgreement").hide();
+                $('.filingBox').hide();
+            }
+            if (currentDomain.indexOf("newvar.com") != -<已隐藏>已隐藏>) {
+                $("#kf").hide();
+                $('.service').hide();
+            }
+
+
+            //根据参数控制是否显示其它登录
+            if (getURLQuery('hideOtherLogin') && getURLQuery('hideOtherLogin') == "<已隐藏>已隐藏>已隐藏>") {
+                $("#otherlogin").hide();
+                $("#passportAgreement").css('bottom', '-46px');
+            }
+
+            //根据参数控制是否显示 密码眼睛
+            if (getURLQuery('hidePasswordEye') && getURLQuery('hidePasswordEye') == "<已隐藏>已隐藏>已隐藏>") {
+                $(".icon-eye").hide();
+            }
+
+            //根据参数控制是否显示 客服按钮
+            if (getURLQuery('hideCustomerService') && getURLQuery('hideCustomerService') == "<已隐藏>已隐藏>已隐藏>") {
+                $("#kf").hide();
+            }
+
+            //根据参数控制是否显示 隐私政策文案中的“学习通”
+            if (getURLQuery('hidePlatformName') && getURLQuery('hidePlatformName') == "<已隐藏>已隐藏>已隐藏>") {
+                $('#passportAgreement').contents().filter(function () {
+                    return this.nodeType === <已隐藏>已隐藏>;
+                }).each(function () {
+                    this.nodeValue = this.nodeValue.replace('学习通', '');
+                });
+            }
+
+            if ("-<已隐藏>已隐藏>已隐藏>" == "<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>8<已隐藏>已隐藏>已隐藏>54") {
+                $('#passportAgreement').contents().filter(function () {
+                    return this.nodeType === <已隐藏>已隐藏>;
+                }).each(function () {
+                    this.nodeValue = this.nodeValue.replace('学习通', '雄安图书馆');
+                });
+
+                $('#kf').hide();
+
+                // $('#phone').attr('placeholder', function (_, oldValue) {
+                //     return oldValue.replace('/超星号', '');
+                // });
+                //
+                // $('#pwd').attr('placeholder', function (_, oldValue) {
+                //     return oldValue.replace('/学习通', '');
+                // });
+
+            }
+        });
+    <已隐藏>/script>
+<已隐藏>style type="text/css">
+    .Agreement {
+        text-align: center;
+        font-size: <已隐藏><已隐藏>px;
+        color: #A8A8B<已隐藏>;
+        position: relative;
+        left: <已隐藏>px;
+        bottom: -4<已隐藏>px;
+    }
+
+    .Agreement a {
+        display: inline-block;
+        padding: <已隐藏> 5px;
+        color: #<已隐藏>A8BFF
+    }
+
+    .lg-title img {
+        display: block;
+        width: <已隐藏>54px;
+        height: <已隐藏>7px;
+        margin: <已隐藏> auto;
+    }
+
+    .lg-dz-bg {
+        background: url(/images/fanya/bg.png) no-repeat center;
+        background-size: <已隐藏><已隐藏><已隐藏>% <已隐藏><已隐藏><已隐藏>%;
+    }
+
+    .lg-bg-<已隐藏><已隐藏><已隐藏><已隐藏><已隐藏><已隐藏>7 {
+        background: url(/images/fanya/login/bg-<已隐藏><已隐藏><已隐藏><已隐藏><已隐藏><已隐藏>7.png) no-repeat center;
+        background-size: <已隐藏><已隐藏><已隐藏>% <已隐藏><已隐藏><已隐藏>%;
+        /* 去掉 .lg-container 默认 <已隐藏>px 灰边，避免背景图顶部露白边 */
+        border-top: none;
+    }
+
+    .dz-logo {
+        width: <已隐藏>9<已隐藏>px;
+        height: <已隐藏><已隐藏>6px;
+        margin: <已隐藏> auto;
+        margin-bottom: <已隐藏>5px
+    }
+
+    .dz-logo img {
+        display: inline-block;
+        width: <已隐藏><已隐藏><已隐藏>%;
+        height: <已隐藏><已隐藏><已隐藏>%;
+    }
+
+    .tjLogo {
+        width: <已隐藏>5<已隐藏>px;
+        height: 5<已隐藏>px;
+        margin: <已隐藏> auto;
+        margin-bottom: <已隐藏>5px
+    }
+
+    .tjLogo img {
+        display: inline-block;
+        width: <已隐藏><已隐藏><已隐藏>%;
+        height: <已隐藏><已隐藏><已隐藏>%;
+    }
+
+    .lg-opr-right.no-divider a:last-child:after {
+        display: none;
+    }
+<已隐藏>/style><已隐藏>script>var _CP_ = '';<已隐藏>/script><已隐藏>script>
+    retainlogin = <已隐藏>已隐藏>;
+    document.cookie = "retainlogin=" + (retainlogin == "<已隐藏>已隐藏>已隐藏>" ? "<已隐藏>已隐藏>已隐藏>" : retainlogin) + ";";
+<已隐藏>/script><已隐藏>/head>
+
+
+
+<已隐藏>body>
+<已隐藏>div class="lg-container">
+    <已隐藏>!--登录 start -->
+    <已隐藏>div class="main  default-login-main ">
+        <已隐藏>div class="dz-logo" hidden="">
+            <已隐藏>img src="<已隐藏>/images/fanya/readlogo.png">
+        <已隐藏>/div>
+
+        
+        <已隐藏>!--默认登录 start-->
+        <已隐藏>div class="default-login ">
+
+                        <已隐藏>div class="lg-top fs<已隐藏>已隐藏>4">
+                <已隐藏>a href="<已隐藏>/v5/toCustomer" target="_blank" class="service col-lightblue" id="kf">客服<已隐藏>/a>
+            <已隐藏>/div>
+            <已隐藏>div class="left" id="leftdiv">
+                                    <已隐藏>h<已隐藏> class="lg-title" id="showlogintext" style="margin-bottom: 44px">
+                                                                                    用户登录                                                                        <已隐藏>/h<已隐藏>>
+                                <已隐藏>p id="loginTip" style="display:none;padding-bottom:<已隐藏>已隐藏>4px;color:#A8A8B<已隐藏>已隐藏>;font-size:<已隐藏>已隐藏><已隐藏>已隐藏>px"><已隐藏>/p>
+
+                                <已隐藏>form action="">
+                    <已隐藏>input type="hidden" id="pcxxtpage" name="pcxxtpage" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="needVcode" name="needVcode" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="fid" name="fid" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="pid" name="pid" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="refer" name="refer" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="forbidotherlogin" name="forbidotherlogin" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="t" name="t" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="_blank" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="regurl" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="showthird" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="retainlogin" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="accounttip" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="pwdtip" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="quick" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="showForgetPwd" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" name="shownotice" id="shownotice" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="hidecompletephone" name="hidecompletephone" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="ebook" name="ebook" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="allowSkip" name="allowSkip" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="doubleFactorLogin" name="doubleFactorLogin" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="independentId" name="independentId" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="independentNameId" name="independentNameId" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="otherLoginUrl" name="otherLoginUrl" value="<已隐藏>已隐藏>">
+                    <已隐藏>input type="hidden" id="topTip" name="topTip" value="<已隐藏>已隐藏>">
+                    <已隐藏>!--电话号码-->
+                    <已隐藏>div class="lg-item icon-tel margin-btm<已隐藏>已隐藏>4" id="loginInput">
+                        <已隐藏>input type="text" class="ipt-tel" placeholder="手机号/超星号" id="phone" maxlength="<已隐藏>已隐藏><已隐藏>已隐藏>">
+                        <已隐藏>p class="err-txt" id="phoneMsg"><已隐藏>/p>
+                    <已隐藏>/div>
+                    <已隐藏>!--密码-->
+                    <已隐藏>div class="lg-item item-pwd icon-pwd">
+                        <已隐藏>input type="password" class="ipt-pwd" placeholder="学习通密码" id="pwd" maxlength="<已隐藏>已隐藏><已隐藏>已隐藏>">
+                        <已隐藏>span class="pwdSpan">
+                        <已隐藏>i class="icon-eye icon-eye-close" onclick="initPassword(this)"><已隐藏>/i>
+                        <已隐藏>a href="<已隐藏>已隐藏>" onclick="toFindPwd()" class="col-lightblue pos-r<已隐藏>已隐藏>4">
+                            忘记密码？                        <已隐藏>/a>
+                        <已隐藏>/span>
+                        <已隐藏>p class="err-txt" id="pwdMsg"><已隐藏>/p>
+                    <已隐藏>/div>
+                    <已隐藏>input type="hidden" name="validate" id="validate">
+                    <已隐藏>!--按钮不可点击 加上class：disable -->
+                    <已隐藏>div class="btns-box">
+                        <已隐藏>p class="err-tip" id="err-txt"><已隐藏>/p>
+                        <已隐藏>button type="button" class="btn-big-blue margin-btm<已隐藏>已隐藏>4" onclick="loginByPhoneAndPwd();" id="loginBtn">登录<已隐藏>/button>
+                    <已隐藏>/div>
+                <已隐藏>/form>
+
+                                                            <已隐藏>div class="clearaft fs<已隐藏>已隐藏>4">
+                            <已隐藏>div class="auto-lg-next col-blue fl"><已隐藏>span class="check-input "><已隐藏>/span>下次自动登录                                <已隐藏>div class="tips">
+                                    <已隐藏>span class="tipsIc"><已隐藏>/span>
+                                    <已隐藏>div class="tipsCon"><已隐藏>i><已隐藏>/i>勾选后，登录状态保持7天；如不勾选则关闭浏览器即为退出<已隐藏>/div>
+                                <已隐藏>/div>
+                            <已隐藏>/div>
+                            <已隐藏>div class="lg-opr-right fr">
+                                                                    <已隐藏>a href="<已隐藏>已隐藏>" onclick="toRegister()" class="col-blue fl">
+                                                                                    新用户注册                                                                            <已隐藏>/a>
+                                                                            <已隐藏>a href="<已隐藏>已隐藏>" onclick="otherLogin(<已隐藏>已隐藏>)" class="col-blue fr">验证码登录<已隐藏>/a>
+                                                                                                <已隐藏>/div>
+                        <已隐藏>/div>
+                                                    <已隐藏>div class="line" style="position:relative">
+                                            <已隐藏>a href="<已隐藏>已隐藏>" onclick="otherLogin(<已隐藏>已隐藏>)" id="otherlogin" class="col-lightblue fs<已隐藏>已隐藏>4 icon-right">其他登录方式<已隐藏>/a>
+                                        <已隐藏>a href="https://fxlogin.chaoxing.com/auth/carsilogin_qikan.jsp" id="carsiLogin" target="_blank" style="display:none;position:absolute;right:<已隐藏>已隐藏><已隐藏>已隐藏>px" class="col-blue fs<已隐藏>已隐藏>4">CARSI登录<已隐藏>/a>
+                <已隐藏>/div>
+                <已隐藏>p id="passportAgreement" class="Agreement" style="bottom: -<已隐藏>已隐藏>5px">
+                                            我已阅读并同意学习通                                        <已隐藏>a href="https://homewh.chaoxing.com/agree/privacyPolicy?appId=<已隐藏><已隐藏>已隐藏>" target="_blank">
+                        《隐私政策》<已隐藏>/a>和                    <已隐藏>a href="https://homewh.chaoxing.com/agree/userAgreement?appId=<已隐藏><已隐藏>已隐藏>" target="_blank">
+                        《用户协议》<已隐藏>/a>
+                <已隐藏>/p>
+            <已隐藏>/div>
+                            <已隐藏>style>
+
+    .social-login {
+        color: #9<已隐藏>A<已隐藏>B5;
+        width: <已隐藏><已隐藏><已隐藏>%;
+        position: absolute;
+        left: <已隐藏>;
+        bottom: <已隐藏><已隐藏>px;
+    }
+
+    .social-login span {
+        display: inline-block;
+        margin: <已隐藏> <已隐藏><已隐藏>px;
+    }
+
+    .social-login span i {
+        display: inline-block;
+        width: <已隐藏><已隐藏>px;
+        height: <已隐藏><已隐藏>px;
+        margin-right: 6px;
+    }
+
+    .social-login span i img {
+        width: <已隐藏><已隐藏><已隐藏>%;
+        height: <已隐藏><已隐藏><已隐藏>%;
+        vertical-align: middle;
+    }
+
+    .social-login span.marLeft<已隐藏><已隐藏> {
+        margin-left: <已隐藏><已隐藏>px;
+    }
+
+    .ewmTab {
+        width: <已隐藏><已隐藏><已隐藏>%;
+        height: 6<已隐藏>px;
+        margin-bottom: <已隐藏>4px;
+    }
+
+    .ewmTab li {
+        display: inline-block;
+        line-height: 6<已隐藏>px;
+        position: relative;
+        padding: <已隐藏> <已隐藏><已隐藏>px;
+        font-size: <已隐藏>6px;
+        color: #474C59;
+        cursor: pointer;
+    }
+
+    .ewmTab li span {
+        display: inline-block;
+        width: <已隐藏><已隐藏>px;
+        height: 4px;
+        border-radius: 4px;
+        background: #<已隐藏>A8BFF;
+        position: absolute;
+        left: 5<已隐藏>%;
+        bottom: <已隐藏>;
+        transform: translateX(-5<已隐藏>%);
+        display: none;
+    }
+
+    .ewmTab li.ewmCur {
+        font-weight: 6<已隐藏><已隐藏>;
+        color: #<已隐藏><已隐藏><已隐藏>B<已隐藏>6
+    }
+
+    .ewmTab li.ewmCur span {
+        display: block
+    }
+
+    .wxtip {
+        line-height: <已隐藏><已隐藏>px;
+        margin-top: <已隐藏><已隐藏>px;
+    }
+<已隐藏>/style>
+<已隐藏>div class="right" id="rightdiv">
+        <已隐藏>div id="step<已隐藏>已隐藏>">
+        <已隐藏>div class="ecode-box" style="position: relative;">
+            <已隐藏>style>
+                .ewmDisable {
+                    width: <已隐藏><已隐藏><已隐藏>%;
+                    height: <已隐藏><已隐藏><已隐藏>%;
+                    position: absolute;
+                    left: <已隐藏>;
+                    top: <已隐藏>;
+                    background: rgba(<已隐藏>55, <已隐藏>55, <已隐藏>55, <已隐藏>.9);
+                    z-index: <已隐藏>;
+                    display: none;
+                }
+
+                .ewmDisable p {
+                    width: <已隐藏><已隐藏><已隐藏>%;
+                    text-align: center;
+                    font-size: <已隐藏>8px;
+                    color: #<已隐藏>8<已隐藏>e<已隐藏><已隐藏>;
+                    margin-top: 8<已隐藏>px;
+                }
+
+                .ewmDisable a {
+                    display: inline-block;
+                    width: 94px;
+                    height: <已隐藏>4px;
+                    background: #FFFFFF;
+                    border: <已隐藏>px solid #<已隐藏>A8BFF;
+                    border-radius: <已隐藏>8px;
+                    margin: <已隐藏> auto;
+                    text-align: center;
+                    line-height: <已隐藏>4px;
+                    font-size: <已隐藏>4px;
+                    color: #<已隐藏>A8BFF;
+                    margin-top: <已隐藏><已隐藏>px;
+                }
+            <已隐藏>/style>
+            <已隐藏>div class="ewmDisable">
+                <已隐藏>p>二维码已失效<已隐藏>/p>
+                <已隐藏>a href="<已隐藏>已隐藏>" onclick="refrushEwm();">重新获取<已隐藏>/a>
+            <已隐藏>/div>
+            <已隐藏>input type="hidden" value="<已隐藏>已隐藏>" id="uuid">
+            <已隐藏>input type="hidden" value="<已隐藏>已隐藏>" id="enc">
+            <已隐藏>input type="hidden" value="<已隐藏>已隐藏>" id="QRCodeTip">
+            <已隐藏>img src="<已隐藏>/createqr?uuid=<已隐藏>已隐藏>&amp;fid=<已隐藏>已隐藏>" id="quickCode">
+            <已隐藏>span id="ahszk_custom" style="width: <已隐藏>已隐藏><已隐藏>已隐藏>px;height: <已隐藏>已隐藏><已隐藏>已隐藏>px;display:inline-block;position: absolute;left: 5<已隐藏>已隐藏>%;top: 5<已隐藏>已隐藏>%;margin-left: -<已隐藏>已隐藏><已隐藏>已隐藏>px;margin-top: -<已隐藏>已隐藏>5px;">
+                <已隐藏>img src="<已隐藏>/images/fanya/ahszk.png" style="width:<已隐藏>已隐藏><已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏>px;">
+            <已隐藏>/span>
+        <已隐藏>/div>
+        <已隐藏>p class="fs<已隐藏>已隐藏>4 colorIn tip" id="quickCodeMsg">使用学习通APP扫码登录<已隐藏>/p>
+    <已隐藏>/div>
+    
+    <已隐藏>div class="social-login" style="display: none" id="thirdLogin">社交账号登录
+        <已隐藏>span onclick="to_third_login('weixin')" class="marLeft<已隐藏>已隐藏><已隐藏>已隐藏>" style=" cursor: pointer; "><已隐藏>i><已隐藏>img src="<已隐藏>/images/common/weixin.png"><已隐藏>/i>微信<已隐藏>/span>
+        <已隐藏>span onclick="to_third_login('qq')" style=" cursor: pointer; "><已隐藏>i><已隐藏>img src="<已隐藏>/images/common/qq.png"><已隐藏>/i>QQ<已隐藏>/span>
+    <已隐藏>/div>
+        <已隐藏>div class="Rmain-cont" style="display:none" id="step<已隐藏>已隐藏>">
+        <已隐藏>div class="g_code_end">
+            <已隐藏>img src="" alt="" id="photo">
+        <已隐藏>/div>
+        <已隐藏>p class="g_code_name mt<已隐藏>已隐藏><已隐藏>已隐藏>" id="shownickname"><已隐藏>/p>
+        <已隐藏>p class="g_code_over">请在学习通上点击确认以登录<已隐藏>/p>
+        <已隐藏>p class="g_code_btn" onclick="changeUser();" style="cursor:pointer;color: #<已隐藏>已隐藏>A8BFF;">返回扫码<已隐藏>/p>
+    <已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>script type="text/javascript">
+    /***/
+    function to_third_login(type, ref) {
+        var fd = $("#fid").val();
+        if ("qq" == type) {
+            window.location.href = _CP_ + "/oauth<已隐藏>已隐藏>已隐藏>/qq?newversion=true&fid=" + fd + "&refer=" + $("#refer").val();
+        } else if ("weixin" == type) {
+            window.location.href = _CP_ + "/oauth<已隐藏>已隐藏>已隐藏>/weixin?newversion=true&fid=" + fd + "&refer=" + $("#refer").val();
+        } else if ("google" == type) {
+            window.location.href = _CP_ + "/oauth<已隐藏>已隐藏>已隐藏>/google?newversion=true&fid=" + fd + "&refer=" + $("#refer").val();
+        } else if ("microsoft" == type) {
+            window.location.href = _CP_ + "/oauth<已隐藏>已隐藏>已隐藏>/microsoft?newversion=true&fid=" + fd + "&refer=" + $("#refer").val();
+        }
+    }
+
+    function hideQRcode() {
+        $(".right").hide();
+        $(".default-login-main").attr("class", "main default-login-min");
+    }
+
+
+    function changeUser() {
+        window.location.reload();
+    }
+
+    var qrInterValObj;
+    var enc = $("#enc").val();
+    var uuid = $("#uuid").val();
+    var ref = decodeURIComponent($("#refer").val());
+    var c = <已隐藏>已隐藏>;
+
+    //超星阅读器 SSREADER/4.<已隐藏>已隐藏>已隐藏>.6.<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏> 主版本号大于等于4 隐藏扫码登录
+    let userAgent = navigator.userAgent;
+    if (userAgent.indexOf("SSREADER/") > -<已隐藏>已隐藏>) {
+        let versionArr = userAgent.substr(<已隐藏>已隐藏>, <已隐藏>已隐藏><已隐藏>已隐藏>).split("/");
+        if (versionArr[<已隐藏>已隐藏>] >= 4) {
+            hideQRcode();
+        }
+    }
+
+    //定制不显示二维码
+    if (<已隐藏>已隐藏> != <已隐藏>已隐藏> || <已隐藏>已隐藏> != <已隐藏>已隐藏>) {
+        hideQRcode();
+    } else if (-<已隐藏>已隐藏> == <已隐藏>已隐藏>44<已隐藏>已隐藏>5) {
+        $("#quickCode").attr("src", "images/guide/<已隐藏>已隐藏>已隐藏>44<已隐藏>已隐藏>已隐藏>5ewm.png");
+        $("#quickCodeMsg").html("扫一扫下载移动客户端");
+    } else if (-<已隐藏>已隐藏> == 9566) {
+        $("#quickCode").attr("src", "images/guide/9566ewm.jpg");
+        $("#quickCodeMsg").html("扫一扫关注微信公众号");
+    } else if (-<已隐藏>已隐藏> == <已隐藏>已隐藏>4<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>) {
+        $("#quickCode").attr("src", "https://passport/<已隐藏>已隐藏>已隐藏>-static.chaoxing.com/images/fanya/jiaoyuxiehuibj.png");
+        $("#quickCodeMsg").html('欢迎关注“浙江省研究生教育学会”公众号');
+    } else {
+        qrInterValObj = window.setInterval(loopStatus, <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>); //启动计时器，<已隐藏>已隐藏>已隐藏>秒执行一次
+        if (-<已隐藏>已隐藏> == <已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>4) {
+            $("#quickCodeMsg").html("国科大在线APP扫码登录");
+            //定制二维码扫码后提示语修改
+            $("#step<已隐藏>已隐藏>已隐藏> p.g_code_over").html("请在移动端上点击确认以登录");
+        }
+    }
+
+
+    //重新加载二维码
+    function refrushEwm() {
+        window.location.reload();
+    }
+
+    function loopStatus() {
+
+        jQuery.ajax({
+            url: _CP_ + "/getauthstatus/v<已隐藏>已隐藏>已隐藏>",
+            type: 'post',
+            async: true,
+            data: {
+                "enc": enc, "uuid": uuid, "doubleFactorLogin": $('#doubleFactorLogin').val(),
+                "forbidotherlogin": $('#forbidotherlogin').val()
+            },
+            dataType: 'json',
+            success: function (data) {
+                if (c >= 5<已隐藏>已隐藏>) {
+                    window.clearInterval(qrInterValObj);//停止计时器
+                    $(".ewmDisable").show();
+                    //window.location.reload();
+                }
+                c++;//记录循环次数
+                if (data.status) {
+                    window.clearInterval(qrInterValObj);//停止计时器
+                    $("#logining").show();
+                    if (ref != "undefined" && ref != '') {
+                        var url;
+                        if (ref == window.location.href) {
+                            url = "<已隐藏>已隐藏>已隐藏>/space/index";
+                        } else {
+                            url = ref;
+                        }
+
+                        if (data['containTwoFactorLogin']) {
+                            url = data['twoFactorLoginPCUrl'] + "&refer=" + encodeURIComponent(url);
+                        }
+
+                        if (top.location != self.location && $('#_blank').val() == "<已隐藏>已隐藏>已隐藏>") {
+                            if (isSandboxReferer()) {
+                                window.open(url, '_blank');
+                            } else {
+                                top.location = url;
+                            }
+                        } else {
+                            window.location = url;
+                        }
+                    } else {
+                        var url = "<已隐藏>已隐藏>已隐藏>/space/index";
+
+                        if (data['containTwoFactorLogin']) {
+                            url = data['twoFactorLoginPCUrl'] + "&_blank=" + _blank + "&refer=" + encodeURIComponent(url);
+                        }
+
+                        if (window.parent != this.window) {
+                            window.open(url, "_blank");
+                        } else {
+                            location.href = url;
+                        }
+                    }
+                } else {
+                    if (data.type == 4) {//
+                        $("#shownickname").html(data.nickname);
+                        $("#photo").attr('src', "http://photo.chaoxing.com/p/" + data.uid + "_<已隐藏>已隐藏>已隐藏>6<已隐藏>已隐藏>已隐藏>");
+                        $("#step<已隐藏>已隐藏>已隐藏>").hide();
+                        $("#step<已隐藏>已隐藏>已隐藏>").show();
+                    } else if (data.type == 6) {//客户端取消
+                        location.reload();
+                    } else if (data.type == 7) {
+                        util.showMsg(true, "err-txt", data['mes']);
+                        $("#shownickname").html("");
+                        $("#photo").attr('src', "");
+                        $("#step<已隐藏>已隐藏>已隐藏>").show();
+                        $("#step<已隐藏>已隐藏>已隐藏>").hide();
+                        refreshQRCode();
+                    } else if (data.type == <已隐藏>已隐藏>) {//二维码/会话已失效（含服务端会话归属校验不通过）
+                        window.clearInterval(qrInterValObj);//停止计时器
+                        c = <已隐藏>已隐藏>;
+                        refreshQRCode();
+                    }
+                }
+            }
+
+        });
+    }
+
+    if ($("#refer").val().indexOf("ahszk.portal.chaoxing.com") != -<已隐藏>已隐藏>) {
+        $("#quickCodeMsg").html("使用移动端扫码登录");
+        $("#ahszk_custom").show();
+    } else {
+        $("#ahszk_custom").hide();
+    }
+    if (navigator.userAgent.indexOf("<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>") != -<已隐藏>已隐藏> ||
+            (ref && ref.indexOf("xidianLoginComplete") > -<已隐藏>已隐藏>)) {
+        $("#rightdiv").css("position", "relative");
+        $("#rightdiv").css("margin", "<已隐藏>已隐藏>已隐藏> auto");
+        $("#rightdiv").css("border-left", "<已隐藏>已隐藏>已隐藏> ");
+        $("#quickCodeMsg").html("使用学在西电扫码登录");
+    }
+
+    if ($("#refer").val().indexOf("dayi<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>.com") != -<已隐藏>已隐藏>) {
+        $("#quickCodeMsg").html("使用大医精诚APP扫码登录");
+    }
+
+    function setTab(name, cursel, n) {
+        for (i = <已隐藏>已隐藏>; i <已隐藏>已隐藏>= n; i++) {
+            var menu = document.getElementById(name + i);
+            var con = document.getElementById("con_" + name + "_" + i);
+            menu.className = i == cursel ? "ewmCur" : "";
+            con.style.display = i == cursel ? "block" : "none";
+        }
+    }
+
+    /**
+     * 解决windows下font-weight=5<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>时无效果的问题
+     */
+    if ($('.ewmCur').length > <已隐藏>已隐藏>) {
+        OSnow();
+    }
+
+    function OSnow() {
+        var agent = navigator.userAgent.toLowerCase();
+        var isMac = /macintosh|mac os x/i.test(navigator.userAgent);
+        var fontCss = $('.ewmCur');//字体加粗
+        //var letterCss = $('.letterSpace');//字间距
+        if (agent.indexOf("win<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>") >= <已隐藏>已隐藏> || agent.indexOf("wow<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>") >= <已隐藏>已隐藏>) {
+            fontCss.css("font-weight", "6<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>")
+        }
+        if (agent.indexOf("win64") >= <已隐藏>已隐藏> || agent.indexOf("wow64") >= <已隐藏>已隐藏>) {
+            fontCss.css("font-weight", "6<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>")
+        }
+        if (isMac) {
+            fontCss.css("font-weight", "5<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>")
+        }
+    }
+
+    //（重新）加载二维码
+    function refreshQRCode() {
+        jQuery.ajax({
+            url: "/refreshQRCode",
+            type: 'post',
+            async: true,
+            dataType: 'json',
+            success: function (data) {
+                enc = data.enc;
+                uuid = data.uuid;
+                $('#uuid').val(uuid);
+                $('#enc').val(enc);
+                $(".ewmDisable").hide();
+                $("#quickCode").attr("src", "/createqr?uuid=" + uuid + "&fid=-<已隐藏>已隐藏>已隐藏>")
+            }
+        });
+    }
+
+    //为了避免其他位置定制覆盖自定义二维码提示语，改成页面初始化完成再判断自定义提示语
+    $(function () {
+        var QRCodeTip = $("#QRCodeTip").val();
+        if (QRCodeTip != "") {
+            $("#quickCodeMsg").html(QRCodeTip);
+        }
+    });
+
+<已隐藏>/script>
+            
+            
+        <已隐藏>/div>
+        <已隐藏>!--默认登录 end-->
+        <已隐藏>!--通知-->
+        <已隐藏>div class="lg-notice" id="notice" style="display:none;">
+                            <已隐藏>h<已隐藏> class="msg-title">通知<已隐藏>/h<已隐藏>>
+                        <已隐藏>p id="noticeContent">
+
+            <已隐藏>/p>
+        <已隐藏>/div>
+    <已隐藏>/div>
+    <已隐藏>!--登录 end-->
+            <已隐藏>div class="filingBox">
+            <已隐藏>p>
+                <已隐藏>span>Copyright © <已隐藏>t id="cur_year"><已隐藏>/t> 北京世纪超星信息技术发展有限责任公司 <已隐藏>a class="col-blue" target="_blank" href="https://beian.miit.gov.cn/">京ICP备&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;4&lt;已隐藏&gt;544号-&lt;已隐藏&gt;<已隐藏>/a><已隐藏>/span>
+                <已隐藏>span class="icpSpan"><已隐藏>i><已隐藏>/i>
+                    <已隐藏>a class="col-blue" target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=<已隐藏><已隐藏>已隐藏>">京公网安备 &lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;8&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;885号<已隐藏>/a><已隐藏>/span>
+            <已隐藏>/p>
+        <已隐藏>/div>
+    <已隐藏>/div>
+
+
+<已隐藏>script type="text/javascript" src="https://passport/<已隐藏>-static.chaoxing.com/js/fanya/login.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+<已隐藏>script>
+
+    function isEmailMode() {
+        var mode = getURLQuery('mode');
+        return mode && mode == "email";
+    }
+
+    function isPhoneMode() {
+        return getURLQuery('mode') == "phone";
+    }
+
+    //pc学习通样式处理
+    if (isPcXxtClient()) {
+        pcXxtWidthHandler(<已隐藏>已隐藏>);
+    }
+
+    var capInstance = null;//密码滑动校验用
+    // let twoLogincapInstance  = null;//双因子登录滑动校验用
+    $(function () {
+        initTelList();
+        let needVcode = $("#needVcode").val();
+        if (needVcode == "<已隐藏>已隐藏>已隐藏>") {
+            loadSlide(null, function () {
+                loginByPhoneAndPwdSubmit();
+            });
+        }
+        try {
+            jsBridge.postNotification("CLIENT_PC_CHANGE_WINDOW_SIZE", {
+                width: 4<已隐藏>已隐藏><已隐藏>已隐藏>,
+                height: 6<已隐藏>已隐藏><已隐藏>已隐藏>,
+            })
+        } catch (e) {
+        }
+
+    });
+
+    // 备案信息 样式定制
+    if ($(".filingBox").length > <已隐藏>已隐藏>) {
+        $(".lg-container .main").addClass("heightCalc")
+    } else {
+        $(".lg-container .main").removeClass("heightCalc")
+    }
+
+    //pc学习通根据appid定制显示
+    var pc_ua = navigator.userAgent;
+    if (pc_ua.indexOf("<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>8<已隐藏>已隐藏>已隐藏>") > -<已隐藏>已隐藏> || pc_ua.indexOf("<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>97") > -<已隐藏>已隐藏> || pc_ua.indexOf("ktboard") > -<已隐藏>已隐藏>) {
+        if (isPhoneMode()) {
+            $("#showlogintext").html("手机号登录");
+            $('#emailLogin').show();
+            $('#phoneLogin').addClass("current");
+        }
+        if (isEmailMode()) {
+            $("#showlogintext").html("邮箱登录");
+            $('#loginInput').addClass('icon-email').removeClass('icon-tel');
+            $('#phone').attr('placeholder', "邮箱");
+            $('#phoneLogin').show();
+            $('#emailLogin').addClass("current");
+        }
+        $('#kf').hide();
+    }
+
+    var cur_year = new Date().getFullYear();
+    $("t#cur_year").text(cur_year);
+
+    function clickAutoLoginBox() {
+        $('.auto-login_check_box').toggleClass('checked');
+        jsBridge.bind('CLIENT_SET_AUTOLOGIN', function (object) {
+            console.log(object);
+            if (object.result == <已隐藏>已隐藏>) {
+                var data = eval("(" + object.data + ")");
+
+                jsBridge.unbind('CLIENT_SET_AUTOLOGIN');
+            }
+        });
+        jsBridge.postNotification('CLIENT_SET_AUTOLOGIN', {enable: $('.auto-login_check_box').hasClass('checked')});
+    }
+
+    let lastClickTime = <已隐藏>已隐藏>;
+    document.querySelectorAll('#passportAgreement a').forEach(a => {
+        a.addEventListener('click', function (e) {
+            const now = Date.now();
+
+            if (now - lastClickTime <已隐藏>已隐藏> <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>) {
+                e.preventDefault(); // 阻止跳转
+                return;
+            }
+
+            lastClickTime = now;
+        });
+    });
+
+    if ($('#refer').val() == "https%<已隐藏>已隐藏>已隐藏>A%<已隐藏>已隐藏>已隐藏>F%<已隐藏>已隐藏>已隐藏>Fauth.chaoxing.com%<已隐藏>已隐藏>已隐藏>Fconnect%<已隐藏>已隐藏>已隐藏>Foauth<已隐藏>已隐藏>已隐藏>%<已隐藏>已隐藏>已隐藏>Fauthorize%<已隐藏>已隐藏>已隐藏>Fappid%<已隐藏>已隐藏>已隐藏>D<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>cd<已隐藏>已隐藏>已隐藏>e<已隐藏>已隐藏>已隐藏>44c94ceea8<已隐藏>已隐藏>已隐藏>6dbedf9864<已隐藏>已隐藏>已隐藏>97%<已隐藏>已隐藏>已隐藏>6redirect_uri%<已隐藏>已隐藏>已隐藏>Dhttps%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>A%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>F%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>Fatrust.szhlibs.cn%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>A44<已隐藏>已隐藏>已隐藏>%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>Fpassport%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>Fv<已隐藏>已隐藏>已隐藏>%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>Fauth%<已隐藏>已隐藏>已隐藏>5<已隐藏>已隐藏>已隐藏>FhttpsOauth<已隐藏>已隐藏>已隐藏>%<已隐藏>已隐藏>已隐藏>6response_type%<已隐藏>已隐藏>已隐藏>Dcode%<已隐藏>已隐藏>已隐藏>6scope%<已隐藏>已隐藏>已隐藏>Dsnsapi_base%<已隐藏>已隐藏>已隐藏>6state%<已隐藏>已隐藏>已隐藏>D6<已隐藏>已隐藏>已隐藏>65") {
+        $('.auto-lg-next').hide();
+        $('.lg-opr-right').removeClass('fr').addClass('no-divider');
+    }
+    if ("-<已隐藏>已隐藏>已隐藏>" == "6<已隐藏>已隐藏>已隐藏>65") {
+        $('.auto-lg-next').hide();
+        $('.lg-opr-right').removeClass('fr').addClass('no-divider');
+    }
+
+    //pc学习通appid <已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>7 定制登录背景图
+    if (pc_ua.indexOf("<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>7") > -<已隐藏>已隐藏> && "-<已隐藏>已隐藏>已隐藏>" == "<已隐藏>已隐藏>已隐藏>54<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>4") {
+        $("div.lg-container").addClass("lg-bg-<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>7");
+    }
+<已隐藏>/script>
+<已隐藏>div id="captcha"><已隐藏>/div>
+
+
+<已隐藏>/body><已隐藏>/html>

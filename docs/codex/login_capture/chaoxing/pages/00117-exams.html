@@ -1,0 +1,699 @@
+<已隐藏>!DOCTYPE html><已隐藏>html lang="en"><已隐藏>head><已隐藏>script>
+    _HOST_ = "//mooc<已隐藏>已隐藏>已隐藏>.chaoxing.com";
+    _CP_ = "/exam-ans";
+    _HOST_CP<已隐藏>已隐藏>_ = "//mooc<已隐藏>已隐藏>已隐藏>.chaoxing.com/exam-ans";
+    // _HOST_CP<已隐藏>已隐藏>已隐藏>_ = _HOST_ + _CP_;
+    _HOST_CP<已隐藏>已隐藏>_ = _CP_;
+<已隐藏>/script>
+<已隐藏>meta charset="UTF-8">
+<已隐藏>title>考试列表<已隐藏>/title>
+<已隐藏>link rel="stylesheet" type="text/css" href="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/css/pop.css">
+<已隐藏>link href="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/css/examStudent_pop.css?v=<已隐藏>已隐藏>" rel="stylesheet" type="text/css">
+<已隐藏>link href="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/css/exam-list.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+<已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/exam-ans/js/common/jquery.min.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/exam-ans/js/common/jquery-migrate.min.js"><已隐藏>/script>	<已隐藏>script>
+		I<已隐藏>已隐藏>8N = {
+			"examreadCheckTip": "请勾选我已阅读《考试说明》",
+			"autoSubmitTestTip": "考试时间截止后系统将会自动提交试卷，",
+			"examstutips<已隐藏>已隐藏>": "<已隐藏>已隐藏>已隐藏>h<已隐藏>已隐藏>已隐藏> class=\"title\">考试说明：<已隐藏>已隐藏>已隐藏>/h<已隐藏>已隐藏>已隐藏>> <已隐藏>已隐藏>已隐藏>p><已隐藏>已隐藏>已隐藏>、离开或退出考试界面答题计时不停止，请不要中途离开考试界面。<已隐藏>已隐藏>已隐藏>/p> <已隐藏>已隐藏>已隐藏>p><已隐藏>已隐藏>已隐藏>、保持座位前的桌面干净，不要有与考试无关的内容。<已隐藏>已隐藏>已隐藏>/p> <已隐藏>已隐藏>已隐藏>p><已隐藏>已隐藏>已隐藏>、考试时间截止或答题时间结束，如果处于答题页面，将自动提交试卷。<已隐藏>已隐藏>已隐藏>/p> ",
+			"randomQuestions": '随机抽题数量',
+			"examreadCheckTip": '请勾选我已阅读《考试说明》'
+		};
+	<已隐藏>/script>
+<已隐藏>script type="text/javascript" src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/js/poptoast.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/js/poplayout.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/js/xlPaging.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/js/exam/stu-exam-list.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="<已隐藏>/exam-ans/js/jquery.nicescroll.min.js"><已隐藏>/script>
+<已隐藏>style>
+	.jb_btn{display:inline-block;box-shadow: <已隐藏> <已隐藏>px <已隐藏><已隐藏>px <已隐藏> rgba(<已隐藏>9,<已隐藏><已隐藏>5,<已隐藏>55,<已隐藏>.<已隐藏><已隐藏>);color: #FFFFFF;text-align:center;line-height:<已隐藏>6px;border-radius: <已隐藏><已隐藏>px;}
+	.fs<已隐藏>4{font-size:<已隐藏>4px;}
+	.piyueBtn{width:8<已隐藏>px;height:<已隐藏>6px;background:url(//mooc<已隐藏>.chaoxing.<已隐藏><已隐藏>.png) no-repeat <已隐藏> <已隐藏>;background-size:<已隐藏><已隐藏><已隐藏>%;}
+	.piyueBtn:hover{background-position:<已隐藏> -<已隐藏>6px;}
+	.piyueBtn:active{background-position:<已隐藏> -7<已隐藏>px}
+	.btnBlue{border: <已隐藏>px solid #94C<已隐藏>FF;border-radius: <已隐藏><已隐藏>px;display:inline-block;width:9<已隐藏>px;height:<已隐藏>4px;text-align:center;line-height:<已隐藏>4px;color: #<已隐藏>A8BFF;}
+	.btnBlue:hover{background: #EAF<已隐藏>FF;}
+	.btnBlue:active{background: #E4ECFF;}
+	.btn_9<已隐藏>_cancel:hover{background:none}
+	.btn_9<已隐藏>_cancel:active{background:none}
+	.fs<已隐藏>4{font-size:<已隐藏>4px;}
+	.jb_btn_9<已隐藏>{width:9<已隐藏>px;height:<已隐藏>6px;background:url(//mooc<已隐藏>.chaoxing.com/exam-ans/images/jb_btn_9<已隐藏>.png) no-repeat <已隐藏> <已隐藏>;}
+	.task-list .bottomList ul li .time{    transform: translateY(-5<已隐藏>%);margin-top:<已隐藏>;}
+	.btnBlue{display: inline-block;width:68px;height:<已隐藏><已隐藏>px;line-height:<已隐藏><已隐藏>px;border:<已隐藏>px solid #<已隐藏>A8BFF;color:#<已隐藏>A8BFF;	text-align: center;border-radius: <已隐藏><已隐藏>px;}
+	@font-face {font-family: din; src: url(/exam-ans/mooc<已隐藏>/css/fonts/D-DINExp.otf);}
+	.numspan{display:block;text-align:center;font-size: <已隐藏><已隐藏>px;color: #F77<已隐藏>4E;line-height:<已隐藏><已隐藏>px;font-family:'din';text-align:right}
+	.numspan i{font-size:<已隐藏><已隐藏>px;margin-left:5px;}
+	/*无障碍元素隐藏*/
+	.element-invisible-hidden {
+		position: absolute !important;
+		clip: rect(<已隐藏>px <已隐藏>px <已隐藏>px <已隐藏>px); /* IE6, IE7 */
+		clip: rect(<已隐藏>px, <已隐藏>px, <已隐藏>px, <已隐藏>px);
+	}
+<已隐藏>/style><已隐藏>style>.clearfix:after{content: " ";display: block;height: <已隐藏>px;clear: both;}<已隐藏>/style><已隐藏>/head>
+
+<已隐藏>body style="zoom: <已隐藏>已隐藏>;">
+<已隐藏>input type="hidden" id="courseId" name="courseId" value="<已隐藏>已隐藏>" class="clearfix">
+<已隐藏>input type="hidden" id="classId" name="classId" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="moocTeacherId" name="moocTeacherId" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="examEnc" name="examEnc" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="examsystem" name="examsystem" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="cpi" name="cpi" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="openc" name="openc" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="testPaperId" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="testUserRelationId" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="isRetest" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="fid" value="<已隐藏>已隐藏>">
+<已隐藏>input type="hidden" id="stuLoginName" value="<已隐藏>已隐藏>">
+<已隐藏>textarea id="notAllowAnswerBackTip" style="display:none;">&lt;已隐藏&gt;已隐藏&gt;<已隐藏>/textarea>
+<已隐藏>textarea id="singleQuesLimitTimeTip" style="display:none;">&lt;已隐藏&gt;已隐藏&gt;<已隐藏>/textarea>
+<已隐藏>div class="box">
+    <已隐藏>div class="content">
+        <已隐藏>div class="main task-list">
+			<已隐藏>div class="top-back">
+				<已隐藏>h<已隐藏>>&lt;已隐藏&gt;5中医5-6班<已隐藏>/h<已隐藏>>
+			<已隐藏>/div>
+			            <已隐藏>div class="has-content" style="display: block;">
+								<已隐藏>div class="filter" tabindex="-<已隐藏>已隐藏>" aria-hidden="true">
+					<已隐藏>span class="title">筛选<已隐藏>/span>
+					<已隐藏>span class="ipt-radio circl-choosed">
+						<已隐藏>input tabindex="-<已隐藏>已隐藏>" aria-hidden="true" name="group-radio" type="radio" onclick="changeStatus(this);" checked="" data="<已隐藏>已隐藏>" value="<已隐藏>已隐藏>"><已隐藏>i class="icon-radio"><已隐藏>/i>
+					<已隐藏>/span>
+					<已隐藏>div class="operate-list-group fs<已隐藏>已隐藏><已隐藏>已隐藏> color<已隐藏>已隐藏>8<已隐藏>已隐藏>E<已隐藏>已隐藏><已隐藏>已隐藏> lineheight<已隐藏>已隐藏><已隐藏>已隐藏> inlineBlock">全部<已隐藏>/div>
+
+					<已隐藏>span class="ipt-radio circl-choosed">
+						<已隐藏>input tabindex="-<已隐藏>已隐藏>" aria-hidden="true" name="group-radio" type="radio" onclick="changeStatus(this);" data="<已隐藏>已隐藏>" value="<已隐藏>已隐藏>"><已隐藏>i class="icon-radio"><已隐藏>/i>
+					<已隐藏>/span>
+					<已隐藏>div class="operate-list-group fs<已隐藏>已隐藏><已隐藏>已隐藏> color<已隐藏>已隐藏>8<已隐藏>已隐藏>E<已隐藏>已隐藏><已隐藏>已隐藏> lineheight<已隐藏>已隐藏><已隐藏>已隐藏> inlineBlock">已完成<已隐藏>/div>
+
+					<已隐藏>span class="ipt-radio circl-choosed">
+						<已隐藏>input tabindex="-<已隐藏>已隐藏>" aria-hidden="true" name="group-radio" type="radio" onclick="changeStatus(this);" data="<已隐藏>已隐藏>" value="<已隐藏>已隐藏>"><已隐藏>i class="icon-radio"><已隐藏>/i>
+					<已隐藏>/span>
+					<已隐藏>div class="operate-list-group fs<已隐藏>已隐藏><已隐藏>已隐藏> color<已隐藏>已隐藏>8<已隐藏>已隐藏>E<已隐藏>已隐藏><已隐藏>已隐藏> lineheight<已隐藏>已隐藏><已隐藏>已隐藏> inlineBlock">未完成<已隐藏>/div>
+				<已隐藏>/div>
+													<已隐藏>div tabindex="<已隐藏>已隐藏>" class="null-data">暂无考试<已隐藏>/div>
+				            <已隐藏>div style="width:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>%;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;"><已隐藏>/div>
+			            <已隐藏>div class="pagePosition">
+				<已隐藏>div class="pageDiv" id="page"><已隐藏>/div>
+			<已隐藏>/div>
+        <已隐藏>/div>
+    <已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv popMoveShowHide" id="examDescription" style="display: none">
+	<已隐藏>div class="popDiv wid64<已隐藏>已隐藏> popMove" style="top: <已隐藏>已隐藏>46px; left: <已隐藏>已隐藏>86px;">
+		<已隐藏>div class="popHead">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr"><已隐藏>img src="<已隐藏>/exam-ans/images/popClose.png" onclick="cancleExam()"><已隐藏>/a>
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="readPad">
+			<已隐藏>div class="het<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>" id="boxscroll" tabindex="<已隐藏>已隐藏>" style="overflow: hidden; outline: none;">
+			<已隐藏>/div>
+			<已隐藏>div class="readCheckBox"><已隐藏>span class="read_check read_checked" id="readCheck"><已隐藏>/span>我已阅读<已隐藏>/div>
+			<已隐藏>div class="yzmDiv" style="display: " id="identifyCodeDiv">
+				<已隐藏>span>验证码：<已隐藏>/span>
+				<已隐藏>p class="pInput">
+										<已隐藏>input type="text" id="codeId">
+					<已隐藏>span class="wrongTips" style="display:none" id="wrongTipId<已隐藏>已隐藏>">&lt;已隐藏&gt;<已隐藏>/span>
+					<已隐藏>span class="wrongTips" style="display:none" id="wrongTipId<已隐藏>已隐藏>">验证码不正确，请重新输入<已隐藏>/span>
+				<已隐藏>/p>
+			<已隐藏>/div>
+		<已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4" onclick="startTest()">进入考试<已隐藏>/a>
+			<已隐藏>a href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4" onclick="cancleExam()">取消<已隐藏>/a>
+		<已隐藏>/div>
+		<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>div id="ascrail<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>" class="nicescroll-rails nicescroll-rails-vr" style="width: 8px; z-index: <已隐藏>已隐藏><已隐藏>已隐藏>; cursor: default; position: absolute; top: <已隐藏>已隐藏>px; left: 9<已隐藏>已隐藏>px; height: <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px; display: none;"><已隐藏>div class="nicescroll-cursors" style="position: relative; top: <已隐藏>已隐藏>px; float: right; width: 8px; height: <已隐藏>已隐藏>px; background-color: rgb(<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>, <已隐藏>已隐藏><已隐藏>已隐藏>6, <已隐藏>已隐藏>45); background-clip: padding-box; border-radius: 5px;"><已隐藏>/div><已隐藏>/div><已隐藏>div id="ascrail<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>-hr" class="nicescroll-rails nicescroll-rails-hr" style="height: 8px; z-index: <已隐藏>已隐藏><已隐藏>已隐藏>; top: <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px; left: <已隐藏>已隐藏>px; position: absolute; cursor: default; display: none;"><已隐藏>div class="nicescroll-cursors" style="position: absolute; top: <已隐藏>已隐藏>px; height: 8px; width: <已隐藏>已隐藏>px; background-color: rgb(<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>, <已隐藏>已隐藏><已隐藏>已隐藏>6, <已隐藏>已隐藏>45); background-clip: padding-box; border-radius: 5px;"><已隐藏>/div><已隐藏>/div><已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>div class="maskDiv qrCodeShowHide" id="qrCodeMasDiv" style="display:none;">
+	<已隐藏>div class="popDiv wid64<已隐藏>已隐藏> ewmPop">
+		<已隐藏>div class="popHead">
+			<已隐藏>a href="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/exam/exam-list?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ut=<已隐藏>已隐藏>&amp;t=<已隐藏>已隐藏>&amp;userId=<已隐藏>已隐藏>&amp;enc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;stuenc=<已隐藏>已隐藏>&amp;enc=<已隐藏>已隐藏>&amp;openc=<已隐藏>已隐藏>" class="popClose fr"><已隐藏>img src="<已隐藏>/exam-ans/images/popClose.png" onclick="cancleQrCode()"><已隐藏>/a>
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>dl class="pop_ewm">
+			<已隐藏>dd id="qrTip"><已隐藏>/dd>
+			<已隐藏>dt><已隐藏>img id="qrImg" src=""><已隐藏>/dt>
+		<已隐藏>/dl>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a href="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/exam/exam-list?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ut=<已隐藏>已隐藏>&amp;t=<已隐藏>已隐藏>&amp;userId=<已隐藏>已隐藏>&amp;enc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;stuenc=<已隐藏>已隐藏>&amp;enc=<已隐藏>已隐藏>&amp;openc=<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4" onclick="cancleQrCode()">知道了<已隐藏>/a>
+			<已隐藏>a href="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/exam/exam-list?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ut=<已隐藏>已隐藏>&amp;t=<已隐藏>已隐藏>&amp;userId=<已隐藏>已隐藏>&amp;enc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;stuenc=<已隐藏>已隐藏>&amp;enc=<已隐藏>已隐藏>&amp;openc=<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4" onclick="cancleQrCode()">取消<已隐藏>/a>
+		<已隐藏>/div>
+		<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>div class="maskDiv" style="display:none;z-index: <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="stopExamEnterWin">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏>5px">
+		<已隐藏>div class="popHead">
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;">当前考试暂未开放，无法进入作答<已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#stopExamEnterWin').fullFadeOut();">确定<已隐藏>/a>
+		<已隐藏>/div>
+		<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+<已隐藏>input type="hidden" id="allowMultiplePendingSelfTask" value="<已隐藏>已隐藏>">
+<已隐藏>div class="maskDiv " style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="timeOverSubmitConfirmPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: <已隐藏>已隐藏><已隐藏>已隐藏>px <已隐藏>已隐藏>px;">作答时间耗尽，试卷已提交<已隐藏>/p>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: <已隐藏>已隐藏>px <已隐藏>已隐藏>px;">试卷领取时间：<已隐藏>/p>
+			 <已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: <已隐藏>已隐藏><已隐藏>已隐藏>px <已隐藏>已隐藏>px;">考试用时：<已隐藏>span class="consumeMinutes"><已隐藏>/span>分钟<已隐藏>/p>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="">知道了<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv " style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="showLoginInfo">
+    <已隐藏>div class="popDiv liveEwmPop">
+        <已隐藏>div class="popHead">
+            <已隐藏>a href="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/exam/exam-list?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ut=<已隐藏>已隐藏>&amp;t=<已隐藏>已隐藏>&amp;userId=<已隐藏>已隐藏>&amp;enc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;stuenc=<已隐藏>已隐藏>&amp;enc=<已隐藏>已隐藏>&amp;openc=<已隐藏>已隐藏>" class="popClose fr"><已隐藏>img src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png" onclick="$('#showLoginInfo').fullFadeOut();"><已隐藏>/a>
+            <已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">直播二维码<已隐藏>/p>
+        <已隐藏>/div>
+        <已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+        <已隐藏>div class="livePop_con">
+            <已隐藏>div class="fs<已隐藏>已隐藏>6 color<已隐藏>已隐藏> liveweminfo">
+                <已隐藏>p>账号：<已隐藏>span class="color<已隐藏>已隐藏>" id="loginName"><已隐藏>/span><已隐藏>/p>
+                <已隐藏>p>密码：<已隐藏>span class="color<已隐藏>已隐藏>" id="password"><已隐藏>/span><已隐藏>/p>
+            <已隐藏>/div>
+            <已隐藏>dl class="pop_ewm">
+                <已隐藏>dd>二维码仅考试期间有效<已隐藏>/dd>
+                <已隐藏>dt><已隐藏>img id="ewmUrl" src="" onclick="rereshSecondDeviceQRCode()"><已隐藏>/dt>
+            <已隐藏>/dl>
+        <已隐藏>/div>
+
+    <已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv " style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="submitConfirmPop" tabindex="<已隐藏>已隐藏>" role="alertdialog" aria-label="交卷">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:<已隐藏>已隐藏><已隐藏>已隐藏>%;width:45<已隐藏>已隐藏>px;min-height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep" tabindex="<已隐藏>已隐藏>" role="option">提示<已隐藏>/p>
+				<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr" tabindex="<已隐藏>已隐藏>" role="button" aria-label="关闭">
+					<已隐藏>img tabindex="-<已隐藏>已隐藏>" aria-hidden="true" src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png" onclick="$('#submitConfirmPop').fullFadeOut();$('#showNextPop').val('false');">
+				<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: <已隐藏>已隐藏><已隐藏>已隐藏>px <已隐藏>已隐藏>px;" tabindex="<已隐藏>已隐藏>" role="option">确认交卷？<已隐藏>/p>
+
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirm" onclick="">确定<已隐藏>/a>
+				<已隐藏>a href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4" onclick="$('#submitConfirmPop').fullFadeOut();$('#showNextPop').val('false');">取消<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>" tabindex="<已隐藏>已隐藏>" role="option" aria-label="弹窗结尾"><已隐藏>/div>
+				<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="audioLimitTimesWin">
+	<已隐藏>div class="popSetDiv wid44<已隐藏>已隐藏>">
+			<已隐藏>div class="popHead RadisTop">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr" onclick="$('#audioLimitTimesWin').fullFadeOut();"><已隐藏>img src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png"><已隐藏>/a>
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 color<已隐藏>已隐藏>">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 color<已隐藏>已隐藏> audioLimitTimesTip">此附件仅支持打开 <已隐藏>span><已隐藏>/span> 次，你已打开 <已隐藏>span><已隐藏>/span> 次，不能再次打开<已隐藏>/p>
+			<已隐藏>div class="popBottom RadisBom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4" onclick="$('#audioLimitTimesWin').fullFadeOut();">知道了<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv popMoveShowHide" id="confirmEnterWin" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" tabindex="<已隐藏>已隐藏>" role="alertdialog" aria-label="进入考试">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> popMove" style="top: <已隐藏>已隐藏>46px; left: <已隐藏>已隐藏>86px;">
+		<已隐藏>div class="popHead">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr" tabindex="<已隐藏>已隐藏>" role="button" aria-label="关闭">
+				<已隐藏>img tabindex="-<已隐藏>已隐藏>" src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png" onclick="$('#confirmEnterWin').fullFadeOut();">
+			<已隐藏>/a>
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep" style="font-size:<已隐藏>已隐藏>8px;" tabindex="-<已隐藏>已隐藏>">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="readPad" style="padding-bottom:<已隐藏>已隐藏>px;" tabindex="<已隐藏>已隐藏>" role="option">
+			<已隐藏>div class=" tip" style="line-height:<已隐藏>已隐藏>6px;font-size:<已隐藏>已隐藏>6px;min-height: <已隐藏>已隐藏>4<已隐藏>已隐藏>px;width:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>%;"><已隐藏>/div>
+		<已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a tabindex="<已隐藏>已隐藏>" role="button" id="tabIntoexam<已隐藏>已隐藏>" href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirm" onclick="">进入考试<已隐藏>/a>
+			<已隐藏>a tabindex="<已隐藏>已隐藏>" role="button" href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4" onclick="$('#confirmEnterWin').fullFadeOut();" style="width:88px;">取消<已隐藏>/a>
+		<已隐藏>/div>
+		<已隐藏>div class="het7<已隐藏>已隐藏>" tabindex="<已隐藏>已隐藏>" role="option" id="confirmEnterWinEnd" aria-label="弹窗结尾"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv " style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="multiTerminalWin">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:5<已隐藏>已隐藏>%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;margin-left:-<已隐藏>已隐藏>4<已隐藏>已隐藏>px;">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin:<已隐藏>已隐藏>8px <已隐藏>已隐藏>px;"><已隐藏>/p>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="">继续考试<已隐藏>/a>
+				<已隐藏>a href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4 cancel" onclick="$('#confirmEnterWin').fullFadeOut();" style="width:88px;">退出考试<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="examTipsPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;"><已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#examTipsPop').fullFadeOut();">知道了<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="singleQuesLimitTimePop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;position:relative;top:<已隐藏>已隐藏><已隐藏>已隐藏>px;"> 本题作答时间已用完，将进入下一题 <已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="singleQuesLimitTimeConfirm();"> 确定 <已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="groupPaperLimitTimePop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:auto;min-height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;padding-bottom:7<已隐藏>已隐藏>px;">
+		<已隐藏>div class="popHead">
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:auto;max-height:46vh;word-break: break-all;position:relative;top:<已隐藏>已隐藏>;">
+			 当前考试需按分卷顺序作答，进入下一个分卷后当前分卷标记题目将无法跳转查看，确认进入下一个分卷？ <已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4" onclick="groupLimitTimeConfirm();">确定<已隐藏>/a>
+			<已隐藏>a href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4" onclick="$('#groupPaperLimitTimePop').fullFadeOut();$('#groupStart').val(<已隐藏>已隐藏>)">取消<已隐藏>/a>
+		<已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="groupPaperLimitTimeOverPop">
+    <已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:auto;min-height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;padding-bottom:7<已隐藏>已隐藏>px;">
+		<已隐藏>div class="popHead">
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:auto;max-height:46vh;word-break: break-all;position:relative;top:<已隐藏>已隐藏>;">
+							当前分卷作答时间已用完，将进入下一分卷，当前分卷标记题目将无法跳转查看					<已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4" onclick="groupLimitTimeConfirm();">确定<已隐藏>/a>
+		<已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="groupPaperLimitTimeSubmitPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+		<已隐藏>div class="popHead">
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;position:relative;top:<已隐藏>已隐藏><已隐藏>已隐藏>px;">当前分卷需限时耗尽才允许提交<已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4" onclick="groupLimitTimeConfirm();">确定<已隐藏>/a>
+		<已隐藏>/div>
+		<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv " style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="switchScreenPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;position:relative;top:<已隐藏>已隐藏><已隐藏>已隐藏>px;"><已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#switchScreenPop').fullFadeOut();">确定<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv popMoveShowHide" id="confirmRetestWin" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" tabindex="<已隐藏>已隐藏>" role="alertdialog" aria-label="重考提示">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> popMove" style="top: <已隐藏>已隐藏>46px; left: <已隐藏>已隐藏>86px;">
+		<已隐藏>div class="popHead">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr" tabindex="<已隐藏>已隐藏>" role="button" aria-label="关闭">
+				<已隐藏>img tabindex="-<已隐藏>已隐藏>" src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png" onclick="$('#confirmRetestWin').fullFadeOut();"><已隐藏>/a>
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep" style="font-size:<已隐藏>已隐藏>8px;">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="readPad" style="padding-bottom:<已隐藏>已隐藏>px;" tabindex="<已隐藏>已隐藏>" role="option">
+			<已隐藏>div class=" tip" style="line-height:<已隐藏>已隐藏>6px;font-size:<已隐藏>已隐藏>6px;min-height: 8<已隐藏>已隐藏>px;width:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>%;">开始重考后，请重新提交考试，否则可能影响最终成绩。本次考试教师已设置取最后一次考试成绩为最终成绩，请确认是否重考？<已隐藏>/div>
+		<已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a tabindex="<已隐藏>已隐藏>" role="button" href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirm" onclick="">确定重考<已隐藏>/a>
+			<已隐藏>a tabindex="<已隐藏>已隐藏>" role="button" href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4" onclick="$('#confirmRetestWin').fullFadeOut();" style="width:88px;">取消<已隐藏>/a>
+		<已隐藏>/div>
+					<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="exitTimesSubmitPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;" data="系统检测到你已离开考试{<已隐藏>已隐藏>}次，将强制收卷"><已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#exitTimesSubmitPop').fullFadeOut();" data="知道了"><已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="exitDurationSubmitPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;" data="系统检测到你的切屏时长已超过{<已隐藏>已隐藏>}秒，将强制收卷"><已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#exitDurationSubmitPop').fullFadeOut();" data="知道了"><已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="teacherNoticePop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">教师提醒<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: <已隐藏>已隐藏><已隐藏>已隐藏>px <已隐藏>已隐藏>px; height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;overflow:auto;"><已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#teacherNoticePop').fullFadeOut()">知道了<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+
+<已隐藏>div class="maskDiv taskStatusShowHide" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="stuSelfTestAutoPaper">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> centered">
+		<已隐藏>div class="popHead">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="popClose popMoveDele fr"><已隐藏>img src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png"><已隐藏>/a>
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="barDiv">
+			<已隐藏>div class="barCon" style="width:<已隐藏>已隐藏><已隐藏>已隐藏>%"><已隐藏>/div>
+		<已隐藏>/div>
+        <已隐藏>div><已隐藏>p class="barInfo" style="margin-bottom:<已隐藏>已隐藏><已隐藏>已隐藏>px"><已隐藏>span id="taskTip">自测试卷生成中，已完成<已隐藏>/span><已隐藏>span id="taskrate">&lt;已隐藏&gt;%<已隐藏>/span><已隐藏>/p><已隐藏>/div>
+		<已隐藏>div class="popBottom">
+								<已隐藏>/div>
+		<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="faceRecognitionComparePop">
+	<已隐藏>div class="popDiv iden_resultPop">
+        		<已隐藏>div class="popHead">
+        			<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr" onclick="$('#faceRecognitionComparePop').fullFadeOut();"><已隐藏>img src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png"><已隐藏>/a>
+        			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">识别结果<已隐藏>/p>
+        		<已隐藏>/div>
+        		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+                <已隐藏>div class="face_Box face_compared">
+                    <已隐藏>p class="contrastTit textCenter face_result"><已隐藏>i class="icon"><已隐藏>/i><已隐藏>span class="tip"><已隐藏>/span><已隐藏>/p>
+                    <已隐藏>div class="contrastImgBox textCenter">
+                        <已隐藏>dl>
+                            <已隐藏>dt><已隐藏>img src="" class="currentFaceId"><已隐藏>/dt>
+                            <已隐藏>dd>本次采集<已隐藏>/dd>
+                        <已隐藏>/dl>
+                        <已隐藏>dl class="greenDL">
+                            <已隐藏>dt><已隐藏>img src="" class="collectedFaceId"><已隐藏>/dt>
+                            <已隐藏>dd class="archivePhoto">档案照片<已隐藏>/dd>
+                        <已隐藏>/dl>
+                    <已隐藏>/div>
+                    <已隐藏>div class="face_video_btn textCenter marTop6<已隐藏>已隐藏> face_fail_actionbtn">
+                                                <已隐藏>a href="<已隐藏>已隐藏>" class="disble_time_btn jb_btn_<已隐藏>已隐藏>58 fs<已隐藏>已隐藏>4 reFaceRecognition">重新识别<已隐藏>/a>
+                    <已隐藏>/div>
+                <已隐藏>/div>
+				<已隐藏>div class="face_Box face_comparing">
+                    <已隐藏>p class="contrast_loading"><已隐藏>i><已隐藏>img src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/load.png"><已隐藏>/i>人脸比对中...<已隐藏>/p>
+                <已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="forceSubmitTip">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;"><已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#forceSubmitTip').fullFadeOut();" data="知道了"><已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="stopExamAnswerTip">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+		<已隐藏>div class="popHead">
+			<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+		<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;">当前考试已被教师取消，系统将关闭作答页面<已隐藏>/div>
+		<已隐藏>div class="popBottom">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose">确定<已隐藏>/a>
+		<已隐藏>/div>
+		<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="examAddTimeRemindTip">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;max-height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;">
+			<已隐藏>div class="popHead"><已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">延时提醒<已隐藏>/p><已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin:6px <已隐藏>已隐藏>px;">该考试教师进行延时操作<已隐藏>/p>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn minutes" style="margin:<已隐藏>已隐藏>px <已隐藏>已隐藏>px;" data="延时时长：[<已隐藏>已隐藏>]分钟"><已隐藏>/p>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn remind" style="margin:6px <已隐藏>已隐藏>px;overflow: auto;max-height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;" data="延时原因：[<已隐藏>已隐藏>]"><已隐藏>/p>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#examAddTimeRemindTip').fullFadeOut();" data="知道了"><已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv" style="display:none;" id="confirmPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;">
+			<已隐藏>div class="popHead">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr" onclick="$('#confirmPop').fullFadeOut();"><已隐藏>img src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png"><已隐藏>/a>
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn deleteRecoverTip">删除后将无法恢复，确认删除？<已隐藏>/p>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmDelete" onclick="">确定<已隐藏>/a>
+				<已隐藏>a href="<已隐藏>已隐藏>" onclick="$('#confirmPop').fullFadeOut();" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4">取消<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;" id="examWrongQuesPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;">
+			<已隐藏>div class="popHead">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="popClose fr" onclick="$('#examWrongQuesPop').fullFadeOut();"><已隐藏>img src="<已隐藏>/exam-ans/mooc<已隐藏>已隐藏>/images/popClose.png"><已隐藏>/a>
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn deleteRecoverTip">您有正在进行的错题练习，是否继续上次作答？<已隐藏>/p>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 continueAnswer" onclick="">继续作答<已隐藏>/a>
+				<已隐藏>a href="<已隐藏>已隐藏>" onclick="" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4 reAnswer">重刷<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>div class="maskDiv " style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="lockExamWin">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:5<已隐藏>已隐藏>%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;margin-left:-<已隐藏>已隐藏>4<已隐藏>已隐藏>px;">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin:6px <已隐藏>已隐藏>px;padding:<已隐藏>已隐藏>6px <已隐藏>已隐藏><已隐藏>已隐藏>px;"><已隐藏>/p>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="">申诉<已隐藏>/a>
+				<已隐藏>a href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4 cancel" onclick="" style="width:88px;">退出考试<已隐藏>/a>			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="exitexamForcesubmitWin">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:5<已隐藏>已隐藏>%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px;margin-left:-<已隐藏>已隐藏>4<已隐藏>已隐藏>px;">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>p class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin:6px <已隐藏>已隐藏>px;padding:<已隐藏>已隐藏>6px <已隐藏>已隐藏><已隐藏>已隐藏>px;">退出考试将强制收卷，确认退出?<已隐藏>/p>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirm" onclick="">退出<已隐藏>/a>
+				<已隐藏>a href="<已隐藏>已隐藏>" class="btnBlue btn_9<已隐藏>已隐藏>_cancel fr fs<已隐藏>已隐藏>4 cancel" onclick="$('#exitexamForcesubmitWin').fullFadeOut();" style="width:88px;">取消<已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="exitexamForcesubmitPop">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;">系统检测到曾退出考试，将强制收卷<已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#exitexamForcesubmitPop').fullFadeOut();" data="知道了"><已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+<已隐藏>div class="maskDiv" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;" id="forbidMultiterminalForceSubmitTip">
+	<已隐藏>div class="popDiv wid44<已隐藏>已隐藏> Marking" style="left:<已隐藏>已隐藏>9%;top:4<已隐藏>已隐藏>%;width:48<已隐藏>已隐藏>px;height:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>px">
+			<已隐藏>div class="popHead">
+				<已隐藏>p class="fl fs<已隐藏>已隐藏>8 colorDeep">提示<已隐藏>/p>
+			<已隐藏>/div>
+			<已隐藏>div class="het6<已隐藏>已隐藏>"><已隐藏>/div>
+			<已隐藏>div class="popWord fs<已隐藏>已隐藏>6 colorIn" style="margin: 6px <已隐藏>已隐藏>px;overflow: auto;height:<已隐藏>已隐藏>6<已隐藏>已隐藏>px;word-break: break-all;">系统检测到学生考试多终端，将强制收卷<已隐藏>/div>
+			<已隐藏>div class="popBottom">
+				<已隐藏>a href="<已隐藏>已隐藏>" class="jb_btn jb_btn_9<已隐藏>已隐藏> fr fs<已隐藏>已隐藏>4 confirmClose" onclick="$('#exitexamForcesubmitPop').fullFadeOut();" data="知道了"><已隐藏>/a>
+			<已隐藏>/div>
+			<已隐藏>div class="het7<已隐藏>已隐藏>"><已隐藏>/div>
+	<已隐藏>/div>
+<已隐藏>/div>
+
+
+
+
+<已隐藏>div class="maskDiv" id="deviceLockPopMask" style="display:none;z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;">
+<已隐藏>div class="deviceLockPop">
+		<已隐藏>h<已隐藏> class="devicTit">设备已锁定<已隐藏>/h<已隐藏>>
+		<已隐藏>div class="grayinfos">
+			<已隐藏>p class="infos">姓名：<已隐藏>span class="stuName"><已隐藏>/span><已隐藏>/p>
+			<已隐藏>p class="infos stuNo">学号：<已隐藏>span class="stuNo"><已隐藏>/span><已隐藏>/p>
+			<已隐藏>p class="infos">锁定原因：<已隐藏>span class="lockReason"><已隐藏>/span><已隐藏>/p>
+		<已隐藏>/div>
+		<已隐藏>p class="deviceword"><已隐藏>/p>
+		<已隐藏>div class="passwordBox">
+			<已隐藏>input type="input" maxlength="<已隐藏>已隐藏>">
+			<已隐藏>input type="input" maxlength="<已隐藏>已隐藏>">
+			<已隐藏>input type="input" maxlength="<已隐藏>已隐藏>">
+			<已隐藏>input type="input" maxlength="<已隐藏>已隐藏>">
+			<已隐藏>input type="input" maxlength="<已隐藏>已隐藏>">
+			<已隐藏>input type="input" maxlength="<已隐藏>已隐藏>">
+		<已隐藏>/div>
+		<已隐藏>div class="popSubmit">
+			<已隐藏>a href="<已隐藏>已隐藏>" class="subLine closebtn">退出考试<已隐藏>/a> 			<已隐藏>a href="<已隐藏>已隐藏>" class="subBlueBg confirmbtn">确定<已隐藏>/a>
+			<已隐藏>a href="<已隐藏>/keeper/appeal/page/submit?clazzId=<已隐藏>已隐藏>&amp;examId=<已隐藏>已隐藏>&amp;personId=<已隐藏>已隐藏>&amp;answerId=<已隐藏>已隐藏>&amp;type=<已隐藏>已隐藏>" target="_blank" class="subBlueBg appealbtn">申诉<已隐藏>/a>
+		<已隐藏>/div>
+  <已隐藏>/div>
+<已隐藏>/div>
+
+
+<已隐藏>script>
+
+ 
+	$("#page").html("");
+
+function goTask(obj) {
+	var url = $(obj).attr("data");
+	window.open(url, '_blank');
+}
+
+function changeStatus(obj) {
+	var data = $(obj).attr("data");
+	location.href =  "/exam-ans/mooc<已隐藏>已隐藏>已隐藏>/exam/exam-list?courseid=<已隐藏>已隐藏>已隐藏>&clazzid=<已隐藏>已隐藏>已隐藏>&cpi=<已隐藏>已隐藏>已隐藏>&enc=<已隐藏>已隐藏>已隐藏>&status="+data+"&openc=<已隐藏>已隐藏>已隐藏>";
+}
+
+$(document).ready(function() {
+	$("#boxscroll").niceScroll({cursorborder:"",cursorwidth:"8px", cursorcolor:"#E6ECF5",boxzoom:false});
+	$("#readCheck").click(function(){
+		if($(this).hasClass("read_checked")) {
+			$(this).removeClass("read_checked");
+		}else {
+			$(this).addClass("read_checked");
+		}
+	});
+});
+
+$(function() {
+	$(".bottomList ul li").each(function() {
+		var PLHeight = $(this).find(".right-content p.status").height();
+		var PHeight = $(this).find(".right-content p:first-child").height();
+		if (PLHeight == null) {
+			var marginTop = (4<已隐藏>已隐藏> - PHeight) / <已隐藏>已隐藏>
+			$(this).find(".right-content p:first-child").css("margin-top", marginTop + "px");
+		}
+	});
+
+	function MoveFixed(){
+		$('.popMove').css({top:function(){
+				return ($(window).height()-44<已隐藏>已隐藏>)/<已隐藏>已隐藏>;
+			},left:function(){
+				return ($(window).width()-$(this).width())/<已隐藏>已隐藏>;
+			}
+		});
+	}
+	setTimeout(function(){
+		MoveFixed();
+		if("<已隐藏>已隐藏>已隐藏>" == "<已隐藏>已隐藏>已隐藏>"){
+			tabIntoAccessibleCustom();
+		}
+	}, 5<已隐藏>已隐藏><已隐藏>已隐藏>);
+	function tabIntoAccessibleCustom() {
+		if("<已隐藏>已隐藏>已隐藏>" == "<已隐藏>已隐藏>已隐藏>"){
+			$('#stuExamListFocus').focus();
+			try {
+				if (window.top && window.top.accessiblePlugs && window.top.accessiblePlugs.update()) {
+					// window.top.accessiblePlugs.taggeriframe();
+					window.top.accessiblePlugs.update();
+				}
+			} catch (e) {
+				console.log(e)
+			}
+		}
+	}
+});
+<已隐藏>/script>
+
+
+<已隐藏>/div><已隐藏>/body><已隐藏>/html>

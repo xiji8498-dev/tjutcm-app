@@ -1,0 +1,759 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head id="headerid1">
+	<base target="_self">
+	<title>学期理论课表</title>	
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="cache-control" content="no-cache">
+	<meta http-equiv="expires" content="0">
+	<meta http-equiv="keywords" content="湖南强智科技教务系统">
+	<meta http-equiv="description" content="湖南强智科技教务系统">
+	<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8">
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/jquery-min.js" language="javascript"></script>
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/common.js" language="javascript"></script>
+<script type="text/javascript" src="http://jiaowu.tjutcm.edu.cn/jsxsd/js/iepngfix_tilebg.js" language="javascript"></script>
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/common.css" rel="stylesheet" type="text/css">
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/blue.css" rel="stylesheet" type="text/css" id="link_theme">
+<link href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/workstation.css" rel="stylesheet" type="text/css"> 
+</head>
+<body><iframe id="notSession" name="notSession" style="display: none;" src=""></iframe>
+<script type="text/javascript">
+jQuery(document).ready(function(){
+	window.setInterval(function(){
+		 document.getElementById("notSession").src = "/jsxsd/framework/blankPage.jsp";
+	 }, 1000 * 60 * 10);
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+<script>
+function opengld(){
+	if("1"!='2'){
+		alert("非教师不能进行切换");
+		return;
+	}
+	var height = $(window).height();
+	var width = $(window).width();
+	if(parseInt(height)<750){
+		document.getElementById("view").value = "1";
+	}else{
+		document.getElementById("view").value = "0";
+	}
+	$.ajax({
+		cache: true,
+		type: "POST",
+		url:"/jsxsd/system/loginupdtoGld.do",
+		<已隐藏>'#Form1').serialize(),// 你的formid
+		dataType: "json",
+		success: function(data) {
+			if(data.val=="1"){
+				document.getElementById("upd").value = data.upd;
+				document.getElementById("time").value = data.time;
+				document.getElementById("loginForm1").submit();
+
+			}else{
+				alert("异常导致不能进行切换");
+				return;
+			}
+		}
+	});
+	//document.getElementById("loginForm1").submit();
+}
+function LogoutGLD(){
+	var userid = "<学号>";
+	document.getElementById("loginForm1").action = "http://jiaowu.tjutcm.edu.cn//Logon.do?method=<已隐藏><已隐藏><已隐藏>";
+	document.getElementById("useraccount").value = userid;
+	document.getElementById("loginForm1").submit();
+}	
+
+</script>	
+<div class="Nsb_pw">
+  <div class="Nsb_top">
+  	<form action="http://jiaowu.tjutcm.edu.cn//Logon.do?method=<已隐藏><已隐藏>" method="post" id="loginForm1" name="loginForm1">
+		<input type="hidden" id="view" name="view">
+		<input type="hidden" id="upd" name="upd" value="<已隐藏>">
+		<input type="hidden" id="useraccount" name="useraccount">
+		<input type="hidden" id="ticket" name="ticket">
+		<input type="hidden" id="time" name="time" value="<已隐藏>">
+	</form>
+    <div class="Nsb_top_logo"><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td height="75" valign="middle"><img style="display:;" id="imgLogo" src="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/index_logo.gif"></td></tr></tbody></table></div>
+    <div class="Nsb_top_menu">        
+        <div id="Top1_divLoginName" class="Nsb_top_menu_nc" style="color: #000000;">&lt;姓名&gt;(&lt;学号&gt;)</div>
+       
+        <ul>
+            <li><a id="TopUserSetting" info="个人设置" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xskb/xskb_list.do" class="Nsb_top_menu_id"><img src="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/images/Nsb_top_p1.jpg" id="Top1_imgTopSmallUserPhoto"></a></li>
+            <span></span>
+                          
+            
+            <li><a id="TopTheme" info="切换主题" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xskb/xskb_list.do" class="Nsb_top_menu_style" onclick="changeDisplay('divTopTheme')"></a></li>
+            <span id="Top1_LBackManageSpliter"></span>
+            <span id="Top1_LExitSpliter"></span>
+            <li id="Top1_LBackManage">
+            	<a info="个人设置" href="http://jiaowu.tjutcm.edu.cn/jsxsd/grsz/grsz_xggrxx.do?Ves632DSdyV=<已隐藏><已隐藏>" class="Nsb_top_menu_options"></a>
+            </li>
+             
+        	 	<li id="Top1_LExit"><a info="退出" href="<已隐藏>" class="Nsb_top_menu_exit"></a></li>
+        	 
+            
+            
+        </ul>            
+     </div>   
+     <div id="divTopTheme" group="topDiv" style="display:none;z-index:10000">      
+        <div class="Nsb_top_c Nsb_top_c3">
+          <ul>
+            <li id="theme_blue" theme="blue" index="1" class="Nsb_top_c3_11" onclick="javascript:changeTheme('/jsxsd','blue',this);"></li>
+            <li id="theme_green" theme="green" index="2" class="Nsb_top_c3_2" onclick="javascript:changeTheme('/jsxsd','green',this);"></li>
+            <li id="theme_orange" theme="orange" index="3" class="Nsb_top_c3_3" onclick="javascript:changeTheme('/jsxsd','orange',this);"></li>
+            <li id="theme_red" theme="red" index="4" class="Nsb_top_c3_4" onclick="javascript:changeTheme('/jsxsd','red',this);"></li>
+            <li id="theme_purple" theme="purple" index="5" class="Nsb_top_c3_5" onclick="javascript:changeTheme('/jsxsd','purple',this);"></li>
+            <li id="theme_gray" theme="gray" index="6" class="Nsb_top_c3_6" onclick="javascript:changeTheme('/jsxsd','gray',this);"></li>
+          </ul>
+        </div>
+     </div>
+   </div>
+</div>
+<div class="Nsb_menu_pw">
+  <div class="Nsb_pw">
+    <div id="divFirstMenuClass" class="Nsb_menu menu_cn">
+      <ul>         
+         <li class="Nsb_menu_li_now" title="首页">
+         	<a class="Nsb_menu_li_h" id="homepage" href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/xsMain.jsp"><span></span></a>
+         </li>
+         
+         	<li title="我的桌面">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/jxzl/jxzl_query?Ves632DSdyV=<已隐藏><已隐藏>">我的桌面</a>
+         	</li>
+         
+         	<li title="学籍成绩">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsxj/xjxxgl.do?Ves632DSdyV=<已隐藏><已隐藏>">学籍成绩</a>
+         	</li>
+         
+         	<li title="培养管理">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/topyfamx?Ves632DSdyV=<已隐藏><已隐藏>">培养管理</a>
+         	</li>
+         
+         	<li title="考试报名">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsks/xsksap_query?Ves632DSdyV=<已隐藏><已隐藏>">考试报名</a>
+         	</li>
+         
+         	<li title="实践环节">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/view/syjx/syyy_find.jsp?Ves632DSdyV=<已隐藏><已隐藏>">实践环节</a>
+         	</li>
+         
+         	<li title="教学评价">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xspj/xspj_find.do?Ves632DSdyV=<已隐藏><已隐藏>">教学评价</a>
+         	</li>
+         
+         	<li title="交流申请">
+         		<a id="calender_user_schedule" href="http://jiaowu.tjutcm.edu.cn/jsxsd/jlsgl/jlxm_find.do?Ves632DSdyV=<已隐藏><已隐藏>">交流申请</a>
+         	</li>
+         
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="Nsb_pw">
+	
+
+
+
+
+
+
+  
+<div id="LeftMenu1_divChildMenu" class="Nsb_layout_l Nsb_l_list">
+	<div class="Nsb_l_list_top"></div>
+	
+			<h4 class="exam_user_exam">培养方案</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/pyfajc_query">教学进程查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/pyfa_query">执行计划</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/pyfa/topyfamx">培养方案明细</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">我的课表</h4>
+			<ul>			
+	
+				<li><a class="Nsb_l_list_now" href="http://jiaowu.tjutcm.edu.cn/jsxsd/xskb/xskb_list.do">学期理论课表</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_xzb">班级课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_teacher">教师课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_classroom">教室课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbcx/kbxx_kc">课程课表查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xskb/ycjtk_query">免修退课申请</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">选课管理</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xsxk/xklc_list">学生选课中心</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/xsyxgl">学生预选管理</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/xsyxcx">学生预选查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/kbxx/jsjy_query">空闲教室查询</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/xkgl/skjhQuery.do">教学进度查询</a></li>
+	
+			</ul>
+	
+			<h4 class="exam_user_exam">辅修管理</h4>
+			<ul>			
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/fxgl/fxbmxx_query">辅修报名</a></li>
+	
+				<li><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/fxgl/fxxsmtsq_query">辅修免听申请</a></li>
+	
+			</ul>
+	
+</div>
+<div class="Nsb_layout_r">
+<iframe style="display:none;" name="ifrmPrint" id="ifrmPrint"></iframe>
+<form action="" name="FormPrint" id="FormPrint" method="post" target="ifrmPrint">
+</form>
+ <form action="" name="Form1" id="Form1" method="post" target="_self">
+ <input type="hidden" name="cj0701id" id="cj0701id" value="<已隐藏>">
+        <div class="Nsb_r_title"><a href="http://jiaowu.tjutcm.edu.cn/jsxsd/framework/main.jsp" "="">首页</a> » 我的课表 » 学期理论课表</div>
+        <div>
+        	
+        	周次：<select name="zc" id="zc" onchange="javascript:document.getElementById('Form1').submit();">
+		 <option value="<已隐藏>">(全部)</option>	
+		
+		    <option value="<已隐藏>">第1周</option>
+		    
+		    <option value="<已隐藏>">第2周</option>
+		    
+		    <option value="<已隐藏>">第3周</option>
+		    
+		    <option value="<已隐藏>">第4周</option>
+		    
+		    <option value="<已隐藏>">第5周</option>
+		    
+		    <option value="<已隐藏>">第6周</option>
+		    
+		    <option value="<已隐藏>">第7周</option>
+		    
+		    <option value="<已隐藏>">第8周</option>
+		    
+		    <option value="<已隐藏>">第9周</option>
+		    
+		    <option value="<已隐藏>">第10周</option>
+		    
+		    <option value="<已隐藏>">第11周</option>
+		    
+		    <option value="<已隐藏>">第12周</option>
+		    
+		    <option value="<已隐藏>">第13周</option>
+		    
+		    <option value="<已隐藏>">第14周</option>
+		    
+		    <option value="<已隐藏>">第15周</option>
+		    
+		    <option value="<已隐藏>">第16周</option>
+		    
+		    <option value="<已隐藏>">第17周</option>
+		    
+		    <option value="<已隐藏>">第18周</option>
+		    
+		    <option value="<已隐藏>">第19周</option>
+		    
+		    <option value="<已隐藏>">第20周</option>
+		    
+		    <option value="<已隐藏>">第21周</option>
+		    
+		    <option value="<已隐藏>">第22周</option>
+		    
+		    <option value="<已隐藏>">第23周</option>
+		    
+		    <option value="<已隐藏>">第24周</option>
+		    
+		    <option value="<已隐藏>">第25周</option>
+		    
+		    <option value="<已隐藏>">第26周</option>
+		    
+		    <option value="<已隐藏>">第27周</option>
+		    
+		    <option value="<已隐藏>">第28周</option>
+		    
+		    <option value="<已隐藏>">第29周</option>
+		    
+		    <option value="<已隐藏>">第30周</option>
+		    
+		</select><input type="hidden" name="demo" id="demo" value="<已隐藏>">
+		学年学期：<select name="xnxq01id" id="xnxq01id" onchange="javascript:document.getElementById('Form1').submit();" 　style="width:180px;">
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>" selected="selected">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		<option value="<已隐藏>">&lt;已隐藏&gt;</option>
+		
+		</select>&nbsp;<input type="button" value="<已隐藏>" class="button" onclick="print(this)">&nbsp;
+		
+		<!--  
+		<input type="button" class="button" id="btnShenshen" value="返 回" onclick="javascript:window.location.href='/jsxsd/framework/main.jsp';"/>
+		-->
+		
+		<input type="checkbox" name="sfFD" id="sfFD" value="<已隐藏>" onclick="funFD(this.checked)" checked="">放大
+        </div>
+        	
+        	
+		　<table id="kbtable" border="1" width="100%" cellspacing="0" cellpadding="0" class="Nsb_r_list Nsb_table">
+				<tbody><tr>
+					<th width="70" height="28" align="center">
+						&nbsp;
+					</th>
+					<th width="123" height="28" align="center">星期一</th>
+					<th width="123" height="28" align="center">星期二</th>
+					<th width="123" height="28" align="center">星期三</th>
+					<th width="<已隐藏>" height="28" align="center">星期四</th>
+					<th width="<已隐藏>" height="28" align="center">星期五</th>
+					<th width="<已隐藏>" height="28" align="center">星期六</th>
+					<th width="<已隐藏>" height="28" align="center">星期日</th>
+				</tr> 
+				
+					<tr>
+							<th width="70" height="28" align="center">
+							第一大节&nbsp;
+							</th>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">推拿学-2手法<br><font title="周次(节次)">4-9(周)[01-02节]</font><br><font title="教室">明堂园乙309针灸虚拟仿真实训室</font><br>----------------------<br>公共日语<br><font title="周次(节次)">20(周)[01-02节]</font><br><font title="教室">学习通平台</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">推拿学-2手法</span><br><font title="老师">温小华</font><br><font title="周次(节次)">4-9(周)[01-02节]</font><br><font title="教室">明堂园乙309针灸虚拟仿真实训室</font><br>---------------------<br><span style="font-weight:bold;color:red;">公共日语</span><br><font title="老师">李增艳</font><br><font title="周次(节次)">20(周)[01-02节]</font><br><font title="教室">学习通平台</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">内经选读(1)-2<br><font title="周次(节次)">1-18(周)[01-02节]</font><br><font title="教室">勤拙园乙205</font><br>----------------------<br>晨诵经典(x)-3<br><font title="周次(节次)">22(周)[01-02节]</font><br>----------------------<br>剑指CET-6-大学生英语能力进阶<br><font title="周次(节次)">20(周)[01-02节]</font><br><font title="教室">学习通平台</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">内经选读(1)-2</span><br><font title="老师">孔宪斌</font><br><font title="周次(节次)">1-18(周)[01-02节]</font><br><font title="教室">勤拙园乙205</font><br>---------------------<br><span style="font-weight:bold;color:red;">晨诵经典(x)-3</span><br><font title="老师">谢伟,任海燕,周鹏,赵宏杰,李鑫举,蔡佳丽,夏庆梅,孔宪斌,金华,郭金赫,杨颖溪,唐林</font><br><font title="周次(节次)">22(周)[01-02节]</font><br>---------------------<br><span style="font-weight:bold;color:red;">剑指CET-6-大学生英语能力进阶</span><br><font title="老师">李增艳</font><br><font title="周次(节次)">20(周)[01-02节]</font><br><font title="教室">学习通平台</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">推拿学-2手法<br><font title="周次(节次)">1-3(周)[01-02节]</font><br><font title="教室">勤拙园乙306</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">推拿学-2手法</span><br><font title="老师">温小华</font><br><font title="周次(节次)">1-3(周)[01-02节]</font><br><font title="教室">勤拙园乙306</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top"> 
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">中药学(1)<br><font title="周次(节次)">1-6,8-15(周)[01-02节]</font><br><font title="教室">远志园乙201</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">中药学(1)</span><br><font title="老师">郭金赫</font><br><font title="周次(节次)">1-6,8-15(周)[01-02节]</font><br><font title="教室">远志园乙201</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							
+					</tr>
+				
+					<tr>
+							<th width="70" height="28" align="center">
+							第二大节&nbsp;
+							</th>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">正常人体解剖学(1)<br><font title="周次(节次)">2-18(周)[03-04节]</font><br><font title="教室">勤拙园甲201</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">正常人体解剖学(1)</span><br><font title="老师">王怡杨</font><br><font title="周次(节次)">2-18(周)[03-04节]</font><br><font title="教室">勤拙园甲201</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">正常人体解剖学(1)实验<br><font title="周次(节次)">3-9,11,13,15,17,18(周)[03-04节]</font><br><font title="教室">槿勤园乙207解剖实验室</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">正常人体解剖学(1)实验</span><br><font title="周次(节次)">3-9,11,13,15,17,18(周)[03-04节]</font><br><font title="教室">槿勤园乙207解剖实验室</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">中药学(1)<br><font title="周次(节次)">1-4,6-15(周)[03-04节]</font><br><font title="教室">勤拙园乙101</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">中药学(1)</span><br><font title="老师">郭金赫</font><br><font title="周次(节次)">1-4,6-15(周)[03-04节]</font><br><font title="教室">勤拙园乙101</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">针灸学(基本技能)-2<br><font title="周次(节次)">12,14,16(双周)[03-04节]</font><br><font title="教室">明堂园乙403针法实训室</font><br>----------------------<br>马克思主义基本原理<br><font title="周次(节次)">1-5(周)[03-04节]</font><br><font title="教室">勤拙园乙401</font><br>----------------------<br>马克思主义基本原理<br><font title="周次(节次)">8(周)[03-04节]</font><br><font title="教室">勤拙园乙401</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">针灸学(基本技能)-2</span><br><font title="老师">阳伟红</font><br><font title="周次(节次)">12,14,16(双周)[03-04节]</font><br><font title="教室">明堂园乙403针法实训室</font><br>---------------------<br><span style="font-weight:bold;color:red;">马克思主义基本原理</span><br><font title="老师">徐蕊</font><br><font title="周次(节次)">1-5(周)[03-04节]</font><br><font title="教室">勤拙园乙401</font><br>---------------------<br><span style="font-weight:bold;color:red;">马克思主义基本原理</span><br><font title="老师">徐蕊</font><br><font title="周次(节次)">8(周)[03-04节]</font><br><font title="教室">勤拙园乙401</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top"> 
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">组织与胚胎学(3)<br><font title="周次(节次)">1-17(周)[03-04节]</font><br><font title="教室">敏讷园甲102</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">组织与胚胎学(3)</span><br><font title="老师">王晓敏</font><br><font title="周次(节次)">1-17(周)[03-04节]</font><br><font title="教室">敏讷园甲102</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							
+					</tr>
+				
+					<tr>
+							<th width="70" height="28" align="center">
+							第三大节&nbsp;
+							</th>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">中药学(1)<br><font title="周次(节次)">1-15(周)[05-06节]</font><br><font title="教室">敏讷园甲102</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">中药学(1)</span><br><font title="老师">郭金赫</font><br><font title="周次(节次)">1-15(周)[05-06节]</font><br><font title="教室">敏讷园甲102</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">中药学(1)<br><font title="周次(节次)">6(周)[05-06节]</font><br><font title="教室">敏讷园甲106</font><br>----------------------<br>中药学(1)<br><font title="周次(节次)">8(周)[05-06节]</font><br><font title="教室">敏讷园甲206</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">中药学(1)</span><br><font title="老师">郭金赫</font><br><font title="周次(节次)">6(周)[05-06节]</font><br><font title="教室">敏讷园甲106</font><br>---------------------<br><span style="font-weight:bold;color:red;">中药学(1)</span><br><font title="老师">郭金赫</font><br><font title="周次(节次)">8(周)[05-06节]</font><br><font title="教室">敏讷园甲206</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">马克思主义基本原理<br><font title="周次(节次)">1-5,7-18(周)[05-06节]</font><br><font title="教室">勤拙园乙301</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">马克思主义基本原理</span><br><font title="老师">徐蕊</font><br><font title="周次(节次)">1-5,7-18(周)[05-06节]</font><br><font title="教室">勤拙园乙301</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">基础俄语<br><font title="周次(节次)">20(周)[05-06节]</font><br><font title="教室">学习通平台</font><br>----------------------<br>针灸学(基本技能)-2<br><font title="周次(节次)">9-14(周)[05-06节]</font><br><font title="教室">丁馨园甲101</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">基础俄语</span><br><font title="老师">李增艳</font><br><font title="周次(节次)">20(周)[05-06节]</font><br><font title="教室">学习通平台</font><br>---------------------<br><span style="font-weight:bold;color:red;">针灸学(基本技能)-2</span><br><font title="老师">阳伟红</font><br><font title="周次(节次)">9-14(周)[05-06节]</font><br><font title="教室">丁馨园甲101</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top"> 
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">大学体育Ⅲ<br><font title="周次(节次)">3-18(周)[05-06节]</font><br><font title="教室">体育馆（新校区）</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">大学体育Ⅲ</span><br><font title="老师">宋艾家</font><br><font title="周次(节次)">3-18(周)[05-06节]</font><br><font title="教室">体育馆（新校区）</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">改革开放史(w)<br><font title="周次(节次)">24(周)[05-06节]</font><br><font title="教室">学习通平台</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">改革开放史(w)</span><br><font title="老师">教师10</font><br><font title="周次(节次)">24(周)[05-06节]</font><br><font title="教室">学习通平台</font><br></div>
+							</td>
+							
+					</tr>
+				
+					<tr>
+							<th width="70" height="28" align="center">
+							第四大节&nbsp;
+							</th>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">综合实训Ⅰ<br><font title="周次(节次)">1-2(周)[07-08节]</font><br><font title="教室">知行园甲204脉象训练室</font><br>----------------------<br>形势与政策Ⅱ-3<br><font title="周次(节次)">10-11,13(周)[07-08节]</font><br><font title="教室">敏讷园甲406</font><br>----------------------<br>形势与政策Ⅱ-3<br><font title="周次(节次)">14(周)[07-08节]</font><br><font title="教室">敏讷园甲406</font><br>----------------------<br>剑指CET-4-大学生英语能力基础<br><font title="周次(节次)">20(周)[07-08节]</font><br><font title="教室">学习通平台</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">综合实训Ⅰ</span><br><font title="老师">张月林</font><br><font title="周次(节次)">1-2(周)[07-08节]</font><br><font title="教室">知行园甲204脉象训练室</font><br>---------------------<br><span style="font-weight:bold;color:red;">形势与政策Ⅱ-3</span><br><font title="老师">王哲</font><br><font title="周次(节次)">10-11,13(周)[07-08节]</font><br><font title="教室">敏讷园甲406</font><br>---------------------<br><span style="font-weight:bold;color:red;">形势与政策Ⅱ-3</span><br><font title="老师">王哲</font><br><font title="周次(节次)">14(周)[07-08节]</font><br><font title="教室">敏讷园甲406</font><br>---------------------<br><span style="font-weight:bold;color:red;">剑指CET-4-大学生英语能力基础</span><br><font title="老师">李增艳</font><br><font title="周次(节次)">20(周)[07-08节]</font><br><font title="教室">学习通平台</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">综合实训Ⅰ<br><font title="周次(节次)">3-9(周)[07-08节]</font><br><font title="教室">知行园甲307示教室</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">综合实训Ⅰ</span><br><font title="老师">张月林</font><br><font title="周次(节次)">3-9(周)[07-08节]</font><br><font title="教室">知行园甲307示教室</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">正常人体解剖学(1)<br><font title="周次(节次)">1-15(周)[07-08节]</font><br><font title="教室">文华园丙103</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">正常人体解剖学(1)</span><br><font title="老师">王怡杨</font><br><font title="周次(节次)">1-15(周)[07-08节]</font><br><font title="教室">文华园丙103</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top"> 
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">正常人体解剖学(1)<br><font title="周次(节次)">2(周)[07-08节]</font><br><font title="教室">文华园丙103</font><br>----------------------<br>组织与胚胎学(3)<br><font title="周次(节次)">4-10,14-16(双周)[07-08节]</font><br><font title="教室">槿勤园丁405形态学实验室</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">正常人体解剖学(1)</span><br><font title="老师">王怡杨</font><br><font title="周次(节次)">2(周)[07-08节]</font><br><font title="教室">文华园丙103</font><br>---------------------<br><span style="font-weight:bold;color:red;">组织与胚胎学(3)</span><br><font title="老师">李陈铎</font><br><font title="周次(节次)">4-10,14-16(双周)[07-08节]</font><br><font title="教室">槿勤园丁405形态学实验室</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							
+					</tr>
+				
+					<tr>
+							<th width="70" height="28" align="center">
+							第五大节&nbsp;
+							</th>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">美术欣赏（x）<br><font title="周次(节次)">1-12(周)[09-10-11节]</font><br><font title="教室">勤拙园甲202</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">美术欣赏（x）</span><br><font title="老师">段懿洲</font><br><font title="周次(节次)">1-12(周)[09-10-11节]</font><br><font title="教室">勤拙园甲202</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">五运六气经典理论与临床(x)<br><font title="周次(节次)">3-8(周)[09-10-11节]</font><br><font title="教室">勤拙园甲203</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">五运六气经典理论与临床(x)</span><br><font title="老师">孙非非,杜武勋</font><br><font title="周次(节次)">3-8(周)[09-10-11节]</font><br><font title="教室">勤拙园甲203</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top"> 
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1">历史文献学基础(x)<br><font title="周次(节次)">3-14(周)[09-10-11节]</font><br><font title="教室">线上1</font><br></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"><span style="font-weight:bold;color:red;">历史文献学基础(x)</span><br><font title="老师">高玉萍</font><br><font title="周次(节次)">3-14(周)[09-10-11节]</font><br><font title="教室">线上1</font><br></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							<td width="123" height="28" align="center" valign="top">
+								<input type="hidden" name="jx0415zbdiv_1" value="<已隐藏>">
+								<input type="hidden" name="jx0415zbdiv_2" value="<已隐藏>">
+								<div id="<已隐藏>" class="kbcontent1"></div>
+								<div id="<已隐藏>" style="display: none;" class="kbcontent"></div>
+							</td>
+							
+					</tr>
+				
+				<tr>
+					<th width="70" height="28" align="center">
+					备注:
+					</th> <td colspan="7" align="left">推拿学-2手法 温小华 1-18周;针灸学(基本技能)-2 阳伟红 1-18周;正常人体解剖学(1)实验  1-18周;</td>
+				</tr> 
+</tbody></table>
+</form>
+</div>
+</div>
+<br>
+
+<div id="Footer1_divCopyright" class="Nsb_pw" style="display:;">
+  <div class="Nsb_rights">Copyright (C) 湖南强智科技发展有限公司  All Rights Reserved 湘ICP 备12010071号</div>
+</div>
+<script language="javascript">
+loadjs();
+function loadjs(){
+if( ''!=''){
+alert('');
+}
+
+}
+
+//放大显示详细
+function funFD(flag){
+	if(flag){
+		var jx0415zbdiv_1 = document.getElementsByName("jx0415zbdiv_1");
+		for(var i = 0; i < jx0415zbdiv_1.length; i++){
+			document.getElementById(jx0415zbdiv_1[i].value).style.display="none";
+		}
+		var jx0415zbdiv_2 = document.getElementsByName("jx0415zbdiv_2");
+		for(var i = 0; i < jx0415zbdiv_2.length; i++){
+			document.getElementById(jx0415zbdiv_2[i].value).style.display="";
+		}
+	}else{
+		var jx0415zbdiv_1 = document.getElementsByName("jx0415zbdiv_1");
+		for(var i = 0; i < jx0415zbdiv_1.length; i++){
+			document.getElementById(jx0415zbdiv_1[i].value).style.display="";
+		}
+		var jx0415zbdiv_2 = document.getElementsByName("jx0415zbdiv_2");
+		for(var i = 0; i < jx0415zbdiv_2.length; i++){
+			document.getElementById(jx0415zbdiv_2[i].value).style.display="none";
+		}
+	}
+} 
+
+function search(obj){
+	if(obj != null){
+		obj.value = "查询中";
+		obj.disabled = true;
+	}
+	document.getElementById('Form1').submit();
+}
+function print(obj){
+	var url = "";
+	var xnxq01id = document.getElementById("xnxq01id").value ; 
+	var zc = document.getElementById("zc").value ;  
+	url += "?xnxq01id="+xnxq01id;
+	url += "&zc="+zc;
+	 
+	document.getElementById("FormPrint").action = "/jsxsd/xskb/xskb_print.do"+url;
+	document.getElementById("FormPrint").submit();
+}
+funFD(document.getElementById("sfFD").checked);
+
+</script>
+
+</body></html>

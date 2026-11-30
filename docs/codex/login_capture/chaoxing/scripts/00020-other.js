@@ -1,0 +1,39 @@
+/**
+ * 表单提交工具方法
+ */
+var FORM_UTILS = {
+		post:function(url,params){}
+}
+
+// post 提交
+FORM_UTILS.post = function(url, params,target){
+	// if(!url || !target){
+	// 	return ;
+	// }
+	if(!url){
+		return ;
+	}
+	var form = document.createElement("form");
+	form.action = url;
+	form.method ="post";
+	var ua = navigator.userAgent.toLowerCase();
+	var isHarmonyPC = ua.indexOf('harmony') > -<已隐藏> && ua.indexOf('pc') > -<已隐藏>; // 鸿蒙PC系统
+	var isPC = isHarmonyPC || !/mobile|android|adr|iphone|ipad|ipod|windows phone/i.test(ua);
+	if(isPC){
+		form.target = target;
+	}
+	// form.target = target;
+	if(params){
+		for(var i in params){
+			var ele =  document.createElement("textarea");
+			ele.name = params[i].name;
+			ele.value = params[i].value;
+			form.appendChild(ele);
+		}
+	}
+	document.body.appendChild(form);
+	form.submit();
+	// 移除
+	document.body.removeChild(form);
+}
+

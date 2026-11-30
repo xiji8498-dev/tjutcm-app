@@ -1,0 +1,856 @@
+<已隐藏>!DOCTYPE html><已隐藏>html xmlns="http://www.w/<已隐藏>已隐藏>.org/<已隐藏>已隐藏>999/xhtml"><已隐藏>head><已隐藏>script>
+    _HOST_ = "//mooc<已隐藏>已隐藏>已隐藏>-<已隐藏>已隐藏>已隐藏>.chaoxing.com";
+    _CP_ = "/mooc-ans";
+    _HOST_CP<已隐藏>已隐藏>_ = "//mooc<已隐藏>已隐藏>已隐藏>-<已隐藏>已隐藏>已隐藏>.chaoxing.com/mooc-ans";
+    // _HOST_CP<已隐藏>已隐藏>已隐藏>_ = _HOST_ + _CP_;
+    _HOST_CP<已隐藏>已隐藏>_ = _CP_;
+<已隐藏>/script>
+
+
+    <已隐藏>meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<已隐藏>title>课程<已隐藏>/title>
+	    <已隐藏>link rel="stylesheet" type="text/css" href="<已隐藏>/mooc<已隐藏>已隐藏>/css/common<已隐藏>已隐藏>.css?v=<已隐藏>已隐藏>">
+    <已隐藏>link href="<已隐藏>/js/lib/cropper/cropper.css" type="text/css" rel="stylesheet">
+    <已隐藏>link rel="stylesheet" type="text/css" href="<已隐藏>/mooc<已隐藏>已隐藏>/css/pop.css">
+    <已隐藏>link href="<已隐藏>/mooc<已隐藏>已隐藏>/css/iconmoon/style.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+    <已隐藏>link href="<已隐藏>/mooc<已隐藏>已隐藏>/css/course/coursestyle.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+    <已隐藏>link href="<已隐藏>/mooc<已隐藏>已隐藏>/css/course/course.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+    <已隐藏>link href="<已隐藏>/js/statistic/unnormal/lib/layui-v<已隐藏>已隐藏>.5.4/layui/css/modules/layer/default/layer.css" type="text/css" rel="stylesheet">
+    <已隐藏>script src="<已隐藏>/static/js/domain.js"><已隐藏>/script>
+    <已隐藏>script src="<已隐藏>/js/ServerHost.js"><已隐藏>/script>
+    <已隐藏>style type="text/css">
+        body{background:transparent!important;}
+        /*.content .main{min-width: 89<已隐藏>px;box-shadow: <已隐藏> <已隐藏> 8px <已隐藏> #DADEE6;}*/
+        .box{background: #F<已隐藏>F4F7}
+        .back_to_top{right:4<已隐藏>px!important;}
+        .layui-layer-iframe iframe{border-radius:<已隐藏><已隐藏>px;}
+        .experience{display:inline-block;padding:<已隐藏> <已隐藏><已隐藏>px;height:<已隐藏>8px;border:<已隐藏>px solid #e<已隐藏>e7f<已隐藏>;background: #F6F9FE;text-align:center;line-height:<已隐藏>8px;font-size:<已隐藏>4px;color:#5C7499;border-radius: <已隐藏><已隐藏>px;margin-left: <已隐藏><已隐藏>px;position: absolute;right: <已隐藏>7px;top: <已隐藏>5px;}
+		.experience:hover{opacity:<已隐藏>.7}
+
+    <已隐藏>/style>
+	<已隐藏>style type="text/css">.floatLayer {position: fixed;z-index: 9;right: <已隐藏>px;display: block;width: <已隐藏><已隐藏><已隐藏>px;}
+	.floatLayer a {display: block;width: <已隐藏><已隐藏><已隐藏>px;height: 5<已隐藏>px;line-height: 5<已隐藏>px;margin-bottom: <已隐藏><已隐藏>px;font-size: <已隐藏>6px;color: #<已隐藏>A8BFF;background: #ffffff;border-radius: <已隐藏><已隐藏>px;-webkit-box-shadow: <已隐藏>px <已隐藏>px <已隐藏><已隐藏>px <已隐藏>px rgba(<已隐藏><已隐藏>, <已隐藏>5, 4<已隐藏>, <已隐藏>.<已隐藏>);box-shadow: <已隐藏>px <已隐藏>px <已隐藏><已隐藏>px <已隐藏>px rgba(<已隐藏><已隐藏>, <已隐藏>5, 4<已隐藏>, <已隐藏>.<已隐藏>);}
+	.floatLayer a img {float: left;margin: <已隐藏><已隐藏>px 8px <已隐藏><已隐藏>px <已隐藏>8px;width: <已隐藏>4px;height: <已隐藏>4px;}
+	.floatLayer a:hover img, .floatLayer a:hover span {opacity: <已隐藏>.7;}
+	.color-white {color: #FFFFFF;}
+	.floatLayer .update-notice{position:relative}
+	.floatLayer .update-notice a{position:relative}
+	.floatLayer .update-notice .mark-red{position:absolute;width:8px;height:8px;background:#F<已隐藏><已隐藏>F<已隐藏>4;top:8px;right:<已隐藏><已隐藏>px;border-radius:5<已隐藏>%}
+	.floatLayer .update-notice .notice-tip{position:absolute;top:5px;left:-<已隐藏><已隐藏><已隐藏>px;background:#<已隐藏>A8BFF;border-radius:4px;padding:<已隐藏><已隐藏>px;line-height:<已隐藏><已隐藏>px}
+	.floatLayer .update-notice .notice-tip:after{content:'';position:absolute;top:<已隐藏><已隐藏>px;right:-7px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:7px solid #<已隐藏>A8BFF}
+	<已隐藏>/style>
+<已隐藏>style>.clearfix:after{content: " ";display: block;height: <已隐藏>px;clear: both;}<已隐藏>/style><已隐藏>style type="text/css">.floatLayer {position: fixed;z-index: 9;right: <已隐藏>px;display: block;width: <已隐藏><已隐藏><已隐藏>px;}
+.floatLayer a {display: block;width: <已隐藏><已隐藏><已隐藏>px;height: 5<已隐藏>px;line-height: 5<已隐藏>px;margin-bottom: <已隐藏><已隐藏>px;font-size: <已隐藏>6px;color: #<已隐藏>A8BFF;background: #ffffff;border-radius: <已隐藏><已隐藏>px;-webkit-box-shadow: <已隐藏>px <已隐藏>px <已隐藏><已隐藏>px <已隐藏>px rgba(<已隐藏><已隐藏>, <已隐藏>5, 4<已隐藏>, <已隐藏>.<已隐藏>);box-shadow: <已隐藏>px <已隐藏>px <已隐藏><已隐藏>px <已隐藏>px rgba(<已隐藏><已隐藏>, <已隐藏>5, 4<已隐藏>, <已隐藏>.<已隐藏>);}
+.floatLayer a img {float: left;margin: <已隐藏><已隐藏>px 8px <已隐藏><已隐藏>px <已隐藏>8px; width: <已隐藏>4px;height: <已隐藏>4px;}
+.floatLayer a:hover img, .floatLayer a:hover span {opacity: <已隐藏>.7;}
+<已隐藏>/style><已隐藏>link id="layuicss-layer" rel="stylesheet" href="<已隐藏>/js/statistic/unnormal/lib/layui-v<已隐藏>已隐藏>.5.4/layui/css/modules/layer/default/layer.css?v=<已隐藏>已隐藏>" media="all"><已隐藏>/head>
+
+<已隐藏>body style="zoom: <已隐藏>已隐藏>;">
+		<已隐藏>div id="divbox" class="box clearfix">
+	        <已隐藏>input type="hidden" id="courseFolderId" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="courseType" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="courseFolderSize" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="clearLocalStorage" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="curMoocDomian" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="showAllModule" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="baseEducation" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="superstarClass" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="baseEduCreCourseUrl" value="<已隐藏>已隐藏>">
+
+        <已隐藏>div class="content">
+            <已隐藏>div class="main" style="min-height: 64<已隐藏>已隐藏>px;">
+                <已隐藏>!-- 分类 -->
+                <已隐藏>div class="course-tab">
+
+                    		                		                    <已隐藏>div class="tab-item current" coursetype="<已隐藏>已隐藏>">
+		                       	我学的课		                    <已隐藏>/div>
+		                    <已隐藏>div class="tab-item" coursetype="<已隐藏>已隐藏>">
+		                 		我教的课		                    <已隐藏>/div>
+		                		            	                	                	<已隐藏>a href="<已隐藏>已隐藏>" class="experience" onclick="toNewCourseList();">体验新版<已隐藏>/a>
+	                                <已隐藏>/div>
+                <已隐藏>div class="course-con">
+
+	                <已隐藏>div class="course-list-con minheight7<已隐藏>已隐藏><已隐藏>已隐藏>">
+					    <已隐藏>div class="btn_group">
+						    
+															<已隐藏>a id="addCourse" class="jb_btn jb_btn_<已隐藏>已隐藏><已隐藏>已隐藏>4 fs<已隐藏>已隐藏>4" href="http://www.fanya.chaoxing.com/schoolcourse/courselist?fid=<已隐藏><已隐藏>已隐藏>&amp;type=<已隐藏>已隐藏>&amp;categoryNo=<已隐藏>已隐藏>" target="_top">
+		                            <已隐藏>i class="PlusIcon">
+		                                <已隐藏>img src="<已隐藏>/mooc<已隐藏>已隐藏>/images/add.png">
+		                            <已隐藏>/i>添加课程		                        <已隐藏>/a>
+					    						       	<已隐藏>a class="add-folder btnBlue btn_<已隐藏>已隐藏><已隐藏>已隐藏>4 fs<已隐藏>已隐藏>4" href="<已隐藏>已隐藏>" id="addFolder">新建文件夹<已隐藏>/a>
+
+					        <已隐藏>div class="fr">
+					            <已隐藏>div class="dataSearch fl">
+					                <已隐藏>a class="dataSearch_dele" href="<已隐藏>已隐藏>"><已隐藏>/a>
+					                <已隐藏>input type="text" name="" value="<已隐藏>已隐藏>" class="dataSearch_input fl" placeholder="搜索" id="searchInput">
+					                <已隐藏>span class="icon icon-search" id="searchBtn"><已隐藏>/span>
+					            <已隐藏>/div>
+					        <已隐藏>/div>
+					    <已隐藏>/div>
+					    <已隐藏>div class="courselistArea" id="courselistArea">	<已隐藏>input type="hidden" id="showEndCourse" value="<已隐藏>已隐藏>">
+	<已隐藏>input type="hidden" id="userId" value="<已隐藏>已隐藏>">
+    <已隐藏>!--无课程提示-->
+    		<已隐藏>div class="path-box clear">
+	        <已隐藏>ul class="breadcrumb fl" style="display:none;" id="courseNav">
+	            <已隐藏>li><已隐藏>a href="<已隐藏>已隐藏>" onclick="getAllCourse()">全部课程<已隐藏>/a><已隐藏>/li>
+	            <已隐藏>li><已隐藏>/li>
+	            <已隐藏>li class="active"><已隐藏>/li>
+	        <已隐藏>/ul>
+	    <已隐藏>/div>
+		<已隐藏>div>
+	       <已隐藏>ul class="course-list" id="courseList">
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>" personid="<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>_<已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="马克思主义基本原理">马克思主义基本原理<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="徐蕊">徐蕊<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏><已隐藏>已隐藏>4<已隐藏>已隐藏>976<已隐藏>已隐藏>5" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5478" personid="<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏><已隐藏>已隐藏>4<已隐藏>已隐藏>976<已隐藏>已隐藏>5_<已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5478">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/dc9c497c<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>6db<已隐藏>已隐藏>bfaa6e<已隐藏>已隐藏><已隐藏>已隐藏>daa6ddeb8/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="针灸基本技能">针灸基本技能<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title="本课程先修课程为针灸学导论">本课程先修课程为针灸学导论<已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="针灸教学团队">针灸教学团队<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>6866486<已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>58497759" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>6866486<已隐藏>已隐藏>_<已隐藏>已隐藏>58497759">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="<已隐藏>已隐藏>6<已隐藏>已隐藏>7<已隐藏>已隐藏>晨诵经典（中药-内经）">&lt;已隐藏&gt;6&lt;已隐藏&gt;7&lt;已隐藏&gt;晨诵经典（中药-内经）<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="李鑫举">李鑫举<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>55495<已隐藏>已隐藏><已隐藏>已隐藏>5" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏>4646<已隐藏>已隐藏>7" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>55495<已隐藏>已隐藏><已隐藏>已隐藏>5_<已隐藏>已隐藏>5<已隐藏>已隐藏>4646<已隐藏>已隐藏>7">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="推拿手法学">推拿手法学<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="李中正，李丹，唐景潇">李中正，李丹，唐景潇<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>64<已隐藏>已隐藏>4<已隐藏>已隐藏>9<已隐藏>已隐藏><已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>97<已隐藏>已隐藏><已隐藏>已隐藏>6" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>64<已隐藏>已隐藏>4<已隐藏>已隐藏>9<已隐藏>已隐藏><已隐藏>已隐藏>_<已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>97<已隐藏>已隐藏><已隐藏>已隐藏>6">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/6ce77a<已隐藏>已隐藏><已隐藏>已隐藏>dd<已隐藏>已隐藏><已隐藏>已隐藏>68daa7ba6c9<已隐藏>已隐藏>e5e76459/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="晨诵经典(x)-<已隐藏>已隐藏>">晨诵经典(x)-&lt;已隐藏&gt;<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title="天津中医药大学教学平台">天津中医药大学教学平台<已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="唐林">唐林<已隐藏>/p>
+	                                                 <已隐藏>p>开课时间：&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;6-&lt;已隐藏&gt;7-&lt;已隐藏&gt;6～&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;8-&lt;已隐藏&gt;7-&lt;已隐藏&gt;6<已隐藏>/p>
+                        	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>6489<已隐藏>已隐藏><已隐藏>已隐藏>69" clazzid="<已隐藏>已隐藏>494<已隐藏>已隐藏>84<已隐藏>已隐藏>8" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>6489<已隐藏>已隐藏><已隐藏>已隐藏>69_<已隐藏>已隐藏>494<已隐藏>已隐藏>84<已隐藏>已隐藏>8">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="<已隐藏>已隐藏>6年6月晨诵经典考试班">&lt;已隐藏&gt;6年6月晨诵经典考试班<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="蔡佳丽">蔡佳丽<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>6489<已隐藏>已隐藏><已隐藏>已隐藏>69" clazzid="<已隐藏>已隐藏>494<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>4<已隐藏>已隐藏>" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>6489<已隐藏>已隐藏><已隐藏>已隐藏>69_<已隐藏>已隐藏>494<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>4<已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="<已隐藏>已隐藏>6年6月晨诵经典考试班">&lt;已隐藏&gt;6年6月晨诵经典考试班<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="蔡佳丽">蔡佳丽<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>646<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>488<已隐藏>已隐藏><已隐藏>已隐藏>79<已隐藏>已隐藏>" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>646<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏>_<已隐藏>已隐藏>488<已隐藏>已隐藏><已隐藏>已隐藏>79<已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/6ce77a<已隐藏>已隐藏><已隐藏>已隐藏>dd<已隐藏>已隐藏><已隐藏>已隐藏>68daa7ba6c9<已隐藏>已隐藏>e5e76459/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="内经选读(<已隐藏>已隐藏>)-<已隐藏>已隐藏>">内经选读(&lt;已隐藏&gt;)-&lt;已隐藏&gt;<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title="天津中医药大学教学平台">天津中医药大学教学平台<已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="孔宪斌">孔宪斌<已隐藏>/p>
+	                                                 <已隐藏>p>开课时间：&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;6-&lt;已隐藏&gt;6-&lt;已隐藏&gt;&lt;已隐藏&gt;～&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;8-&lt;已隐藏&gt;6-&lt;已隐藏&gt;&lt;已隐藏&gt;<已隐藏>/p>
+                        	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>64<已隐藏>已隐藏><已隐藏>已隐藏>44<已隐藏>已隐藏><已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>479<已隐藏>已隐藏><已隐藏>已隐藏>98<已隐藏>已隐藏>" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>64<已隐藏>已隐藏><已隐藏>已隐藏>44<已隐藏>已隐藏><已隐藏>已隐藏>_<已隐藏>已隐藏>479<已隐藏>已隐藏><已隐藏>已隐藏>98<已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>6《内经选读》">&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;6《内经选读》<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="孔宪斌">孔宪斌<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏><已隐藏>已隐藏>44<已隐藏>已隐藏>5894" clazzid="<已隐藏>已隐藏>4<已隐藏>已隐藏>4<已隐藏>已隐藏><已隐藏>已隐藏>497" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏><已隐藏>已隐藏>44<已隐藏>已隐藏>5894_<已隐藏>已隐藏>4<已隐藏>已隐藏>4<已隐藏>已隐藏><已隐藏>已隐藏>497">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/dbb<已隐藏>已隐藏>d745f<已隐藏>已隐藏>8<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>d8bec9<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>e<已隐藏>已隐藏>6c457/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.png">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="推拿功法学">推拿功法学<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title="<已隐藏>已隐藏>8学时">&lt;已隐藏&gt;8学时<已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="李丹、翟伟、李忠正、杜凯、唐景潇、张靖宇">李丹、翟伟、李忠正、杜凯、唐景潇、张靖宇<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>5559<已隐藏>已隐藏>88<已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>4<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>9<已隐藏>已隐藏>7" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>5559<已隐藏>已隐藏>88<已隐藏>已隐藏>_<已隐藏>已隐藏>4<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>9<已隐藏>已隐藏>7">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/eb<已隐藏>已隐藏><已隐藏>已隐藏>f<已隐藏>已隐藏>c<已隐藏>已隐藏>499e<已隐藏>已隐藏>cc79a95cfc7<已隐藏>已隐藏>4<已隐藏>已隐藏>ecf7<已隐藏>已隐藏>/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.png">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="形势与政策">形势与政策<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="卢秀玲">卢秀玲<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏><已隐藏>已隐藏>854<已隐藏>已隐藏><已隐藏>已隐藏>47" clazzid="<已隐藏>已隐藏><已隐藏>已隐藏>7<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>7" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏><已隐藏>已隐藏>854<已隐藏>已隐藏><已隐藏>已隐藏>47_<已隐藏>已隐藏><已隐藏>已隐藏>7<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>7">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="医古文">医古文<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="刘镁硒">刘镁硒<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>58<已隐藏>已隐藏><已隐藏>已隐藏>7677" clazzid="<已隐藏>已隐藏><已隐藏>已隐藏>4547<已隐藏>已隐藏>67" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>58<已隐藏>已隐藏><已隐藏>已隐藏>7677_<已隐藏>已隐藏><已隐藏>已隐藏>4547<已隐藏>已隐藏>67">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/<已隐藏>已隐藏>95f7789af8<已隐藏>已隐藏><已隐藏>已隐藏>a<已隐藏>已隐藏>7dcb7a4<已隐藏>已隐藏>4<已隐藏>已隐藏>77<已隐藏>已隐藏><已隐藏>已隐藏>bfa/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.png">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="<已隐藏>已隐藏>5-<已隐藏>已隐藏>6-<已隐藏>已隐藏>中医基础理论">&lt;已隐藏&gt;5-&lt;已隐藏&gt;6-&lt;已隐藏&gt;中医基础理论<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="王邈">王邈<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>57<已隐藏>已隐藏>4967<已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>9<已隐藏>已隐藏>5<已隐藏>已隐藏>9" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>57<已隐藏>已隐藏>4967<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>9<已隐藏>已隐藏>5<已隐藏>已隐藏>9">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/8a<已隐藏>已隐藏>d7e<已隐藏>已隐藏>5ecbb<已隐藏>已隐藏><已隐藏>已隐藏>ec4b<已隐藏>已隐藏>9f<已隐藏>已隐藏>85eed<已隐藏>已隐藏>bc<已隐藏>已隐藏>b/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="思想道德与法治（<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5秋）">思想道德与法治（&lt;已隐藏&gt;&lt;已隐藏&gt;&lt;已隐藏&gt;5秋）<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="陈博">陈博<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏><已隐藏>已隐藏>85<已隐藏>已隐藏>6864" clazzid="8<已隐藏>已隐藏>69648<已隐藏>已隐藏>" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏><已隐藏>已隐藏>85<已隐藏>已隐藏>6864_8<已隐藏>已隐藏>69648<已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/669ca8<已隐藏>已隐藏>d6a<已隐藏>已隐藏>c5f748<已隐藏>已隐藏>5bb9<已隐藏>已隐藏>6a4<已隐藏>已隐藏>aabca/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="中国医学史">中国医学史<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="赵健">赵健<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>4479<已隐藏>已隐藏>767" clazzid="<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>58<已隐藏>已隐藏>5" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>4479<已隐藏>已隐藏>767_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>58<已隐藏>已隐藏>5">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/f<已隐藏>已隐藏>8afef5588<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>8<已隐藏>已隐藏><已隐藏>已隐藏>ce<已隐藏>已隐藏>5b<已隐藏>已隐藏>f<已隐藏>已隐藏>e8e<已隐藏>已隐藏>f<已隐藏>已隐藏>6/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="推拿学导论">推拿学导论<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="李丹">李丹<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>69<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>9" clazzid="<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>67<已隐藏>已隐藏>497" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>69<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>9_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>67<已隐藏>已隐藏>497">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/6dd<已隐藏>已隐藏>9c9<已隐藏>已隐藏>ce<已隐藏>已隐藏>af7e68676bdb<已隐藏>已隐藏>e<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>db86/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.JPG">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                                    <已隐藏>li class="quit-course quitCourseBtn">退课<已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="针灸学导论">针灸学导论<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="针灸学教学团队">针灸学教学团队<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏>9" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>8857" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏>9_<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>8857">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/547e7ed6a<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>8a8<已隐藏>已隐藏><已隐藏>已隐藏>ef8dc<已隐藏>已隐藏>4/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                																											<已隐藏>a class="not-open-tip" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+											课程已结束										<已隐藏>/a>
+																	                            	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="公共日语">公共日语<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title="北京大学">北京大学<已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="滕军">滕军<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏><已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>8759" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏><已隐藏>已隐藏>_<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>8759">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/8<已隐藏>已隐藏>fe5ee<已隐藏>已隐藏>8c59595ce<已隐藏>已隐藏>9d<已隐藏>已隐藏>ee4dc4<已隐藏>已隐藏>f<已隐藏>已隐藏>d8/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.png">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                																											<已隐藏>a class="not-open-tip" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+											课程已结束										<已隐藏>/a>
+																	                            	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="剑指CET-4-大学生英语能力基础">剑指CET-4-大学生英语能力基础<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="付建利&nbsp;韩刚&nbsp;丁雪明&nbsp;孙华">付建利&nbsp;韩刚&nbsp;丁雪明&nbsp;孙华<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏>4" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>875<已隐藏>已隐藏>" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏>4_<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>875<已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/e7948<已隐藏>已隐藏>4<已隐藏>已隐藏>5<已隐藏>已隐藏>9d6a744cc6684fb59b97db/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                																											<已隐藏>a class="not-open-tip" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+											课程已结束										<已隐藏>/a>
+																	                            	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="基础俄语">基础俄语<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="黄东晶">黄东晶<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏><已隐藏>已隐藏>" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>86<已隐藏>已隐藏><已隐藏>已隐藏>" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>65<已隐藏>已隐藏>644<已隐藏>已隐藏><已隐藏>已隐藏>_<已隐藏>已隐藏>5<已隐藏>已隐藏>4<已隐藏>已隐藏>86<已隐藏>已隐藏><已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/94<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.png">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                																											<已隐藏>a class="not-open-tip" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+											课程已结束										<已隐藏>/a>
+																	                            	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="剑指CET-6-大学生英语能力进阶">剑指CET-6-大学生英语能力进阶<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="付建利&nbsp;韩刚&nbsp;丁雪明&nbsp;孙华">付建利&nbsp;韩刚&nbsp;丁雪明&nbsp;孙华<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>6<已隐藏>已隐藏><已隐藏>已隐藏>69979" clazzid="<已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>96969" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>6<已隐藏>已隐藏><已隐藏>已隐藏>69979_<已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>96969">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/4b<已隐藏>已隐藏><已隐藏>已隐藏>b67e5<已隐藏>已隐藏>c47<已隐藏>已隐藏>c<已隐藏>已隐藏>97fd6f4<已隐藏>已隐藏><已隐藏>已隐藏>c<已隐藏>已隐藏>f7a<已隐藏>已隐藏><已隐藏>已隐藏>/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.png">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                																											<已隐藏>a class="not-open-tip" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+											课程已结束										<已隐藏>/a>
+																	                            	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="改革开放史(w)">改革开放史(w)<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="王向明&nbsp;闫方洁&nbsp;肖光文">王向明&nbsp;闫方洁&nbsp;肖光文<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>6<已隐藏>已隐藏><已隐藏>已隐藏>69986" clazzid="<已隐藏>已隐藏>4<已隐藏>已隐藏>747<已隐藏>已隐藏>77" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>6<已隐藏>已隐藏><已隐藏>已隐藏>69986_<已隐藏>已隐藏>4<已隐藏>已隐藏>747<已隐藏>已隐藏>77">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/effadb<已隐藏>已隐藏><已隐藏>已隐藏>7789a7<已隐藏>已隐藏>f7c9<已隐藏>已隐藏><已隐藏>已隐藏>7ab455<已隐藏>已隐藏>c<已隐藏>已隐藏>bb/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                																											<已隐藏>a class="not-open-tip" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+											课程已结束										<已隐藏>/a>
+																	                            	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="大学生就业与创新创业指导">大学生就业与创新创业指导<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title="复旦大学">复旦大学<已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title="姚凯">姚凯<已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          			   			   
+	           <已隐藏>li class="course clearfix" courseid="<已隐藏>已隐藏>6<已隐藏>已隐藏><已隐藏>已隐藏>69987" clazzid="<已隐藏>已隐藏>4<已隐藏>已隐藏>747<已隐藏>已隐藏>6<已隐藏>已隐藏>" personid="5<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>5<已隐藏>已隐藏><已隐藏>已隐藏>6<已隐藏>已隐藏>" id="course_<已隐藏>已隐藏>6<已隐藏>已隐藏><已隐藏>已隐藏>69987_<已隐藏>已隐藏>4<已隐藏>已隐藏>747<已隐藏>已隐藏>6<已隐藏>已隐藏>">
+	               <已隐藏>div class="course-cover">
+	                   						   							   								   <已隐藏>a href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+									   <已隐藏>img src="https://p.ananas.chaoxing.com/star4/9<已隐藏>已隐藏>6<已隐藏>已隐藏>498d<已隐藏>已隐藏>7fb<已隐藏>已隐藏>b<已隐藏>已隐藏><已隐藏>已隐藏>8f6a<已隐藏>已隐藏>6<已隐藏>已隐藏>4b<已隐藏>已隐藏>d99<已隐藏>已隐藏>a9/<已隐藏>已隐藏>4<已隐藏>已隐藏>_<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>c.jpg">
+								   <已隐藏>/a>
+							   						   
+	                                          <已隐藏>ul class="hanlde-list">
+                               <已隐藏>li class="move-to movetobtn">移动到                               <已隐藏>/li>
+                                                        <已隐藏>/ul>
+	                                                																											<已隐藏>a class="not-open-tip" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank" tabindex="-<已隐藏>已隐藏>" style="outline: none;">
+											课程已结束										<已隐藏>/a>
+																	                            	                    	               <已隐藏>/div>
+	               <已隐藏>div class="course-info">
+	                   <已隐藏>h<已隐藏> class="inlineBlock">
+	                    																								<已隐藏>a class="color<已隐藏>已隐藏>" href="<已隐藏>/visit/stucoursemiddle?courseid=<已隐藏>已隐藏>&amp;clazzid=<已隐藏>已隐藏>&amp;vc=<已隐藏>已隐藏>&amp;cpi=<已隐藏>已隐藏>&amp;ismooc<已隐藏>已隐藏>=<已隐藏>已隐藏>&amp;v=<已隐藏>已隐藏>" target="_blank">
+										<已隐藏>span class="course-name overHidden<已隐藏>已隐藏>" title="数字素养基础">数字素养基础<已隐藏>/span>
+									<已隐藏>/a>
+															                        	                   <已隐藏>/h<已隐藏>>
+
+					   
+					   						   <已隐藏>p class="margint<已隐藏>已隐藏><已隐藏>已隐藏> line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+					   
+	                   <已隐藏>p class="line<已隐藏>已隐藏>" title=""><已隐藏>/p>
+	                     	               <已隐藏>/div>
+	           <已隐藏>/li>
+	          	       <已隐藏>/ul>
+	       <已隐藏>!--文件夹列表-->
+	   <已隐藏>/div>
+	   <已隐藏>!--课程列表 start-->
+	   <已隐藏>!--课程列表 end-->
+      
+   <已隐藏>script>
+   		$(".courseOperationBtn").hide();
+   		if($("#showEndCourse").val() == <已隐藏>已隐藏>){
+   			$("#endCourseListHref").show();
+   		}
+   		$("#dropCourseListHref").show();
+
+		function checkSuperClassStatus(courseId, classId) {
+			var userId = $("#userId").val();
+			$.ajax({
+				type : "get",
+				url : _HOST_CP<已隐藏>已隐藏>_ + "/visit/checksuperclassstatus",
+				data : {
+					courseId : courseId,
+					clazzId : classId,
+					uid : userId
+				},
+				dataType : "json",
+				success : function(data){
+					if(data.status){
+						location.href = "ChaoxingClassroomPc://open_type=openMeeting&courseId=" + courseId + "&classId=" + classId + "&browser_uid=" + userId + "&ut=s";
+					}else{
+						alert("该班级暂无在线课堂。");
+					}
+				}
+			})
+
+		}
+   <已隐藏>/script><已隐藏>/div>
+
+                   		<已隐藏>ul class="file-list" id="fileList">
+				          				       <已隐藏>/ul>
+	                <已隐藏>/div>
+                     <已隐藏>div class="archiveCourseBtn" style="display: block">
+                   	   <已隐藏>a href="<已隐藏>/visit/filecourselist" class="fl btn-handle icon-gd color5 courseOperationBtn" id="deleteCourseHref" style="display: none;">已删除课程<已隐藏>/a>
+
+                       <已隐藏>a href="<已隐藏>/visit/stuendcourselist" class="fl btn-handle icon-clock<已隐藏>已隐藏> color5 courseOperationBtn" style="" id="endCourseListHref">已结束课程<已隐藏>/a>
+
+			           <已隐藏>a href="<已隐藏>/visit/getdropclazzlist" class="fl btn-handle icon_dropclazz color5 courseOperationBtn" style="margin-left: <已隐藏>已隐藏><已隐藏>已隐藏>px;" id="dropCourseListHref">已退课课程<已隐藏>/a>
+		            <已隐藏>/div>
+
+                <已隐藏>/div>
+            <已隐藏>/div>
+        <已隐藏>/div>
+
+    <已隐藏>!--退课 start-->
+    <已隐藏>!--退课 end-->
+	    <已隐藏>!--删除文件夹 start-->
+        <已隐藏>!--删除文件夹 end-->
+
+        <已隐藏>!--结课 start-->
+	    <已隐藏>!--结课 end-->
+
+        <已隐藏>!-- 右下角浮动层 start -->
+
+
+      
+        <已隐藏>!-- 右下角浮动层 end -->
+    <已隐藏>/div>
+
+    <已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/mooc-ans/js/common/jquery.min.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/mooc-ans/js/common/jquery-migrate.min.js"><已隐藏>/script>    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/iframeResizer.contentWindow.min.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/js/jquery.nicescroll.min.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/js/statistic/unnormal/lib/layui-v<已隐藏>已隐藏>.5.4/layui/layui.js"><已隐藏>/script>
+
+    <已隐藏>script type="text/javascript" src="<已隐藏>/js/lib/cropper/cropper.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/common.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/poplayout.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/poptoast.js"><已隐藏>/script>
+	<已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/course.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/pagePopup.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+	<已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/toTop.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/pcClientCourse.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+	 <已隐藏>script type="text/javascript">
+ I<已隐藏>已隐藏>8N = {
+    "loadData" : "正在加载数据...",
+    "chooseClassNullTip" : "请选择分析对象",
+    "chooseClassOverTip" : "选择分析对象数量不能大于<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>",
+    "chooseTypeNullTip" : "请选择试卷结构分析或试卷成绩分析",
+    "systemAbnormal" : "系统异常，稍后再试",
+    "generateReportTip" : "确定要生成报告吗？",
+    "reGenerateReportTip" : "确定要重新生成报告吗？",
+    "analysisTip":"提示：学生人数已超过<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>人，请重新选择班级范围",
+     'courseChapterTip6':'隐藏章节后，学生已产生的学习数据将不计算成绩，确认隐藏？',
+     'taskprogress':'任务点进度',
+     'Pendinghomework':'待完成作业',
+     'PendingTest':'待完成考试',
+     'view':'查看',
+     'addSubColumn':'添加同级栏目',
+     'netErrorTip':'操作失败：无法连接到网络',
+     'language':'chinese',
+     'CourseTip6':'退出后，将无法查看和使用自己在本课私有文件夹下的所有资料。确认退出教学团队？',
+     'fileSizeTip':'图片大小不能超过4MB',
+     'STts':'提示',
+     'readCheck<已隐藏>已隐藏>':'请先阅读并勾选《人脸识别授权协议》',
+     'ctlearn':'继续学习',
+     'cancelClassEndTip': '点击‘取消结课’，结课期间产生的师生讨论数据会重新统计上，可能会改变现在的讨论成绩。',
+     'recording': '录制中',
+     'rename': '重命名',
+     'delete': '删除',
+     'createFolder': '新建文件夹'
+ }
+ <已隐藏>/script>
+    <已隐藏>script>
+	    function alertTips(){
+	    	alert("访问高峰时段，此功能暂时关闭");
+	    }
+	    function courseTipMsg(){
+	    	alert("当前账户暂未绑定单位，无法建课，请到我-设置-账户管理绑定单位");
+	    }
+
+	    if ($("body").width() <已隐藏>已隐藏> <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>) {
+	        $(".content .main").css("min-width", "9<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px");
+	    }
+
+    <已隐藏>/script>
+
+
+
+<已隐藏>div class="floatLayer" id="to_top" style="z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;position: fixed;_position: absolute;_top: expression(eval(document.documentElement.scrollTop+document.documentElement.clientHeight-this.offsetHeight-(parseInt(this.currentStyle.marginTop, <已隐藏>已隐藏><已隐藏>已隐藏>)||<已隐藏>已隐藏>)-(parseInt(this.currentStyle.marginBottom, <已隐藏>已隐藏><已隐藏>已隐藏>)||<已隐藏>已隐藏>)));right: <已隐藏>已隐藏><已隐藏>已隐藏>px;bottom:<已隐藏>已隐藏>px;">
+		  <已隐藏>div class="update-notice">
+			  <已隐藏>a href="http://mooc/<已隐藏>-ans.chaoxing.com/mooc<已隐藏>已隐藏>-ans/visit/announcement" target="_blank" onclick="$('.mark-red-hander').hide()">
+				  <已隐藏>img src="<已隐藏>/images/courselist/publicnotice.png">
+				  <已隐藏>span>更新公告<已隐藏>/span>
+				  <已隐藏>i id="showRedPoint" style="display: none" class="mark-red mark-red-hander"><已隐藏>/i>
+			  <已隐藏>/a>
+			  <已隐藏>div id="showRedTip" style="display: none" class="notice-tip mark-red-hander">
+				  <已隐藏>p class="color-white fs<已隐藏>已隐藏>4">发现新版本<已隐藏>/p>
+			  <已隐藏>/div>
+		  <已隐藏>/div>
+        <已隐藏>a href="<已隐藏>/zt/<已隐藏>已隐藏><已隐藏>已隐藏>6847<已隐藏>已隐藏>84.html" target="_blank">
+            <已隐藏>img src="<已隐藏>/images/courselist/useHelp.png">
+            <已隐藏>span>使用帮助<已隐藏>/span>
+        <已隐藏>/a>
+                                        <已隐藏>a href="https://robot.chaoxing.com/chat?unitId=<已隐藏><已隐藏>已隐藏>&amp;robotId=<已隐藏>已隐藏>&amp;referUrl=<已隐藏>已隐藏>" target="_blank">
+					<已隐藏>img src="<已隐藏>/images/courselist/kfIcon.png">
+											<已隐藏>span>在线客服<已隐藏>/span>
+									<已隐藏>/a>
+                        
+        <已隐藏>a href="<已隐藏>已隐藏>" id="goTop" style="display: none;" onclick="$('html,body').animate({scrollTop:<已隐藏>已隐藏>},6<已隐藏>已隐藏><已隐藏>已隐藏>);">
+            <已隐藏>img src="<已隐藏>/images/courselist/float-backTop.png">
+            <已隐藏>span>返回顶部<已隐藏>/span>
+        <已隐藏>/a>
+    <已隐藏>/div><已隐藏>/body><已隐藏>/html>

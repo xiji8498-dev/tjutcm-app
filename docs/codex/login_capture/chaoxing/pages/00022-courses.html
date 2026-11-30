@@ -1,0 +1,204 @@
+<已隐藏>!DOCTYPE html><已隐藏>html xmlns="http://www.w/<已隐藏>已隐藏>.org/<已隐藏>已隐藏>999/xhtml"><已隐藏>head><已隐藏>script>
+    _HOST_ = "//mooc<已隐藏>已隐藏>已隐藏>-<已隐藏>已隐藏>已隐藏>.chaoxing.com";
+    _CP_ = "/mooc-ans";
+    _HOST_CP<已隐藏>已隐藏>_ = "//mooc<已隐藏>已隐藏>已隐藏>-<已隐藏>已隐藏>已隐藏>.chaoxing.com/mooc-ans";
+    // _HOST_CP<已隐藏>已隐藏>已隐藏>_ = _HOST_ + _CP_;
+    _HOST_CP<已隐藏>已隐藏>_ = _CP_;
+<已隐藏>/script>
+
+
+    <已隐藏>meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<已隐藏>title>课程<已隐藏>/title>
+	    <已隐藏>link rel="stylesheet" type="text/css" href="<已隐藏>/mooc<已隐藏>已隐藏>/css/common<已隐藏>已隐藏>.css?v=<已隐藏>已隐藏>">
+    <已隐藏>link href="<已隐藏>/js/lib/cropper/cropper.css" type="text/css" rel="stylesheet">
+    <已隐藏>link rel="stylesheet" type="text/css" href="<已隐藏>/mooc<已隐藏>已隐藏>/css/pop.css">
+    <已隐藏>link href="<已隐藏>/mooc<已隐藏>已隐藏>/css/iconmoon/style.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+    <已隐藏>link href="<已隐藏>/mooc<已隐藏>已隐藏>/css/course/coursestyle.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+    <已隐藏>link href="<已隐藏>/mooc<已隐藏>已隐藏>/css/course/course.css?v=<已隐藏>已隐藏>" type="text/css" rel="stylesheet">
+    <已隐藏>link href="<已隐藏>/js/statistic/unnormal/lib/layui-v<已隐藏>已隐藏>.5.4/layui/css/modules/layer/default/layer.css" type="text/css" rel="stylesheet">
+    <已隐藏>script src="<已隐藏>/static/js/domain.js"><已隐藏>/script>
+    <已隐藏>script src="<已隐藏>/js/ServerHost.js"><已隐藏>/script>
+    <已隐藏>style type="text/css">
+        body{background:transparent!important;}
+        /*.content .main{min-width: 89<已隐藏>px;box-shadow: <已隐藏> <已隐藏> 8px <已隐藏> #DADEE6;}*/
+        .box{background: #F<已隐藏>F4F7}
+        .back_to_top{right:4<已隐藏>px!important;}
+        .layui-layer-iframe iframe{border-radius:<已隐藏><已隐藏>px;}
+        .experience{display:inline-block;padding:<已隐藏> <已隐藏><已隐藏>px;height:<已隐藏>8px;border:<已隐藏>px solid #e<已隐藏>e7f<已隐藏>;background: #F6F9FE;text-align:center;line-height:<已隐藏>8px;font-size:<已隐藏>4px;color:#5C7499;border-radius: <已隐藏><已隐藏>px;margin-left: <已隐藏><已隐藏>px;position: absolute;right: <已隐藏>7px;top: <已隐藏>5px;}
+		.experience:hover{opacity:<已隐藏>.7}
+
+    <已隐藏>/style>
+	<已隐藏>style type="text/css">.floatLayer {position: fixed;z-index: 9;right: <已隐藏>px;display: block;width: <已隐藏><已隐藏><已隐藏>px;}
+	.floatLayer a {display: block;width: <已隐藏><已隐藏><已隐藏>px;height: 5<已隐藏>px;line-height: 5<已隐藏>px;margin-bottom: <已隐藏><已隐藏>px;font-size: <已隐藏>6px;color: #<已隐藏>A8BFF;background: #ffffff;border-radius: <已隐藏><已隐藏>px;-webkit-box-shadow: <已隐藏>px <已隐藏>px <已隐藏><已隐藏>px <已隐藏>px rgba(<已隐藏><已隐藏>, <已隐藏>5, 4<已隐藏>, <已隐藏>.<已隐藏>);box-shadow: <已隐藏>px <已隐藏>px <已隐藏><已隐藏>px <已隐藏>px rgba(<已隐藏><已隐藏>, <已隐藏>5, 4<已隐藏>, <已隐藏>.<已隐藏>);}
+	.floatLayer a img {float: left;margin: <已隐藏><已隐藏>px 8px <已隐藏><已隐藏>px <已隐藏>8px;width: <已隐藏>4px;height: <已隐藏>4px;}
+	.floatLayer a:hover img, .floatLayer a:hover span {opacity: <已隐藏>.7;}
+	.color-white {color: #FFFFFF;}
+	.floatLayer .update-notice{position:relative}
+	.floatLayer .update-notice a{position:relative}
+	.floatLayer .update-notice .mark-red{position:absolute;width:8px;height:8px;background:#F<已隐藏><已隐藏>F<已隐藏>4;top:8px;right:<已隐藏><已隐藏>px;border-radius:5<已隐藏>%}
+	.floatLayer .update-notice .notice-tip{position:absolute;top:5px;left:-<已隐藏><已隐藏><已隐藏>px;background:#<已隐藏>A8BFF;border-radius:4px;padding:<已隐藏><已隐藏>px;line-height:<已隐藏><已隐藏>px}
+	.floatLayer .update-notice .notice-tip:after{content:'';position:absolute;top:<已隐藏><已隐藏>px;right:-7px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:7px solid #<已隐藏>A8BFF}
+	<已隐藏>/style>
+<已隐藏>/head>
+
+<已隐藏>body>
+		<已隐藏>div id="divbox" class="box">
+	        <已隐藏>input type="hidden" id="courseFolderId" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="courseType" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="courseFolderSize" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="clearLocalStorage" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="curMoocDomian" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="showAllModule" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="baseEducation" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="superstarClass" value="<已隐藏>已隐藏>">
+        <已隐藏>input type="hidden" id="baseEduCreCourseUrl" value="<已隐藏>已隐藏>">
+
+        <已隐藏>div class="content">
+            <已隐藏>div class="main">
+                <已隐藏>!-- 分类 -->
+                <已隐藏>div class="course-tab">
+
+                    		                		                    <已隐藏>div class="tab-item current" coursetype="<已隐藏>已隐藏>">
+		                       	我学的课		                    <已隐藏>/div>
+		                    <已隐藏>div class="tab-item" coursetype="<已隐藏>已隐藏>">
+		                 		我教的课		                    <已隐藏>/div>
+		                		            	                	                	<已隐藏>a href="<已隐藏>已隐藏>" class="experience" onclick="toNewCourseList();">体验新版<已隐藏>/a>
+	                                <已隐藏>/div>
+                <已隐藏>div class="course-con">
+
+	                <已隐藏>div class="course-list-con minheight7<已隐藏>已隐藏><已隐藏>已隐藏>">
+					    <已隐藏>div class="btn_group">
+						    
+															<已隐藏>a id="addCourse" class="jb_btn jb_btn_<已隐藏>已隐藏><已隐藏>已隐藏>4 fs<已隐藏>已隐藏>4" href="http://www.fanya.chaoxing.com/schoolcourse/courselist?fid=<已隐藏><已隐藏>已隐藏>&amp;type=<已隐藏>已隐藏>&amp;categoryNo=<已隐藏>已隐藏>" target="_top">
+		                            <已隐藏>i class="PlusIcon">
+		                                <已隐藏>img src="<已隐藏>/mooc<已隐藏>已隐藏>/images/add.png">
+		                            <已隐藏>/i>添加课程		                        <已隐藏>/a>
+					    						       	<已隐藏>a class="add-folder btnBlue btn_<已隐藏>已隐藏><已隐藏>已隐藏>4 fs<已隐藏>已隐藏>4" href="<已隐藏>已隐藏>" id="addFolder">新建文件夹<已隐藏>/a>
+
+					        <已隐藏>div class="fr">
+					            <已隐藏>div class="dataSearch fl">
+					                <已隐藏>a class="dataSearch_dele" href="<已隐藏>已隐藏>"><已隐藏>/a>
+					                <已隐藏>input type="text" name="" value="<已隐藏>已隐藏>" class="dataSearch_input fl" placeholder="搜索" id="searchInput">
+					                <已隐藏>span class="icon icon-search" id="searchBtn"><已隐藏>/span>
+					            <已隐藏>/div>
+					        <已隐藏>/div>
+					    <已隐藏>/div>
+					    <已隐藏>div class="courselistArea" id="courselistArea">
+
+
+                   		<已隐藏>/div>
+
+                   		<已隐藏>ul class="file-list" id="fileList">
+				          				       <已隐藏>/ul>
+	                <已隐藏>/div>
+                     <已隐藏>div class="archiveCourseBtn" style="display: block">
+                   	   <已隐藏>a href="<已隐藏>/visit/filecourselist" class="fl btn-handle icon-gd color5 courseOperationBtn" id="deleteCourseHref" style="display: none;">已删除课程<已隐藏>/a>
+
+                       <已隐藏>a href="<已隐藏>/visit/stuendcourselist" class="fl btn-handle icon-clock<已隐藏>已隐藏> color5 courseOperationBtn" style="display: none;" id="endCourseListHref">已结束课程<已隐藏>/a>
+
+			           <已隐藏>a href="<已隐藏>/visit/getdropclazzlist" class="fl btn-handle icon_dropclazz color5 courseOperationBtn" style="display: none; margin-left:<已隐藏>已隐藏><已隐藏>已隐藏>px" id="dropCourseListHref">已退课课程<已隐藏>/a>
+		            <已隐藏>/div>
+
+                <已隐藏>/div>
+            <已隐藏>/div>
+        <已隐藏>/div>
+
+    <已隐藏>!--退课 start-->
+    <已隐藏>!--退课 end-->
+	    <已隐藏>!--删除文件夹 start-->
+        <已隐藏>!--删除文件夹 end-->
+
+        <已隐藏>!--结课 start-->
+	    <已隐藏>!--结课 end-->
+
+        <已隐藏>!-- 右下角浮动层 start -->
+
+
+      <已隐藏>div class="floatLayer" id="to_top" style="z-index:<已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>;position: fixed;_position: absolute;_top: expression(eval(document.documentElement.scrollTop+document.documentElement.clientHeight-this.offsetHeight-(parseInt(this.currentStyle.marginTop, <已隐藏>已隐藏><已隐藏>已隐藏>)||<已隐藏>已隐藏>)-(parseInt(this.currentStyle.marginBottom, <已隐藏>已隐藏><已隐藏>已隐藏>)||<已隐藏>已隐藏>)));right: <已隐藏>已隐藏><已隐藏>已隐藏>px;bottom:<已隐藏>已隐藏>px;">
+		  <已隐藏>div class="update-notice">
+			  <已隐藏>a href="http://mooc/<已隐藏>-ans.chaoxing.com/mooc<已隐藏>已隐藏>-ans/visit/announcement" target="_blank" onclick="$('.mark-red-hander').hide()">
+				  <已隐藏>img src="<已隐藏>/images/courselist/publicnotice.png">
+				  <已隐藏>span>更新公告<已隐藏>/span>
+				  <已隐藏>i id="showRedPoint" style="display: none" class="mark-red mark-red-hander"><已隐藏>/i>
+			  <已隐藏>/a>
+			  <已隐藏>div id="showRedTip" style="display: none" class="notice-tip mark-red-hander">
+				  <已隐藏>p class="color-white fs<已隐藏>已隐藏>4">发现新版本<已隐藏>/p>
+			  <已隐藏>/div>
+		  <已隐藏>/div>
+        <已隐藏>a href="<已隐藏>/zt/<已隐藏>已隐藏><已隐藏>已隐藏>6847<已隐藏>已隐藏>84.html" target="_blank">
+            <已隐藏>img src="<已隐藏>/images/courselist/useHelp.png">
+            <已隐藏>span>使用帮助<已隐藏>/span>
+        <已隐藏>/a>
+                                        <已隐藏>a href="https://robot.chaoxing.com/chat?unitId=<已隐藏><已隐藏>已隐藏>&amp;robotId=<已隐藏>已隐藏>&amp;referUrl=<已隐藏>已隐藏>" target="_blank">
+					<已隐藏>img src="<已隐藏>/images/courselist/kfIcon.png">
+											<已隐藏>span>在线客服<已隐藏>/span>
+									<已隐藏>/a>
+                        
+        <已隐藏>a href="<已隐藏>已隐藏>" id="goTop" style="display: none;" onclick="$('html,body').animate({scrollTop:<已隐藏>已隐藏>},6<已隐藏>已隐藏><已隐藏>已隐藏>);">
+            <已隐藏>img src="<已隐藏>/images/courselist/float-backTop.png">
+            <已隐藏>span>返回顶部<已隐藏>/span>
+        <已隐藏>/a>
+    <已隐藏>/div>
+        <已隐藏>!-- 右下角浮动层 end -->
+    <已隐藏>/div>
+
+    <已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/mooc-ans/js/common/jquery.min.js"><已隐藏>/script>
+<已隐藏>script type="text/javascript" src="https://mooc-res/<已隐藏>.chaoxing.com/mooc-ans/js/common/jquery-migrate.min.js"><已隐藏>/script>    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/iframeResizer.contentWindow.min.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/js/jquery.nicescroll.min.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/js/statistic/unnormal/lib/layui-v<已隐藏>已隐藏>.5.4/layui/layui.js"><已隐藏>/script>
+
+    <已隐藏>script type="text/javascript" src="<已隐藏>/js/lib/cropper/cropper.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/common.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/poplayout.js"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/poptoast.js"><已隐藏>/script>
+	<已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/course.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/pagePopup.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+	<已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/toTop.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+    <已隐藏>script type="text/javascript" src="<已隐藏>/mooc<已隐藏>已隐藏>/js/course/pcClientCourse.js?v=<已隐藏>已隐藏>"><已隐藏>/script>
+	 <已隐藏>script type="text/javascript">
+ I<已隐藏>已隐藏>8N = {
+    "loadData" : "正在加载数据...",
+    "chooseClassNullTip" : "请选择分析对象",
+    "chooseClassOverTip" : "选择分析对象数量不能大于<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>",
+    "chooseTypeNullTip" : "请选择试卷结构分析或试卷成绩分析",
+    "systemAbnormal" : "系统异常，稍后再试",
+    "generateReportTip" : "确定要生成报告吗？",
+    "reGenerateReportTip" : "确定要重新生成报告吗？",
+    "analysisTip":"提示：学生人数已超过<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>人，请重新选择班级范围",
+     'courseChapterTip6':'隐藏章节后，学生已产生的学习数据将不计算成绩，确认隐藏？',
+     'taskprogress':'任务点进度',
+     'Pendinghomework':'待完成作业',
+     'PendingTest':'待完成考试',
+     'view':'查看',
+     'addSubColumn':'添加同级栏目',
+     'netErrorTip':'操作失败：无法连接到网络',
+     'language':'chinese',
+     'CourseTip6':'退出后，将无法查看和使用自己在本课私有文件夹下的所有资料。确认退出教学团队？',
+     'fileSizeTip':'图片大小不能超过4MB',
+     'STts':'提示',
+     'readCheck<已隐藏>已隐藏>':'请先阅读并勾选《人脸识别授权协议》',
+     'ctlearn':'继续学习',
+     'cancelClassEndTip': '点击‘取消结课’，结课期间产生的师生讨论数据会重新统计上，可能会改变现在的讨论成绩。',
+     'recording': '录制中',
+     'rename': '重命名',
+     'delete': '删除',
+     'createFolder': '新建文件夹'
+ }
+ <已隐藏>/script>
+    <已隐藏>script>
+	    function alertTips(){
+	    	alert("访问高峰时段，此功能暂时关闭");
+	    }
+	    function courseTipMsg(){
+	    	alert("当前账户暂未绑定单位，无法建课，请到我-设置-账户管理绑定单位");
+	    }
+
+	    if ($("body").width() <已隐藏>已隐藏> <已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏><已隐藏>已隐藏>) {
+	        $(".content .main").css("min-width", "9<已隐藏>已隐藏>已隐藏><已隐藏>已隐藏>已隐藏>px");
+	    }
+
+    <已隐藏>/script>
+
+
+
+<已隐藏>/body><已隐藏>/html>
