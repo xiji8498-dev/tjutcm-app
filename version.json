@@ -2,7 +2,7 @@
   "version": "1.1.0",
   "buildNumber": 3,
   "mandatory": false,
-  "releaseNotes": "1. 进 App 自动同步课表/成绩/考试，顶部新增未连校园网/VPN 提示，连网会话过期自动弹验证码\n2. 学习通/知到/雨课堂支持后台定时同步与新作业即时通知\n3. 接入热更新与原生版本检查更新（蓝奏云提取码：hgqh）",
-  "androidApkUrl": "https://wwbsf.lanzouc.com/ifx374hwxced",
+  "releaseNotes": "1. 启动加载页升级为应用「希」字图标，顶部未连校园网提示改为不占位自动收起悬浮胶囊\n2. 课表页新增桌面小组件预览与配置入口；学习通/知到/雨课堂改为滑窗并发提速防超时\n3. 修复账号解绑偶发卡顿及图书馆预约连接逻辑（蓝奏云提取码：1jbe）",
+  "androidApkUrl": "https://wwbsf.lanzouc.com/iNyj34i11k3i",
   "iosStoreUrl": ""
 }
