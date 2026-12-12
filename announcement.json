@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "id": "2026-12-charity-notice",
+  "badge": "公益通告",
+  "title": "公益声明与致谢",
+  "subtitle": "本软件公益所做 · 作者：希济",
+  "level": "info",
+  "publishedAt": "2026-12-13",
+  "noticeBanner": "仅供**个人使用**，切勿**转载或售卖**。",
+  "stats": [
+    {
+      "label": "捐赠支持同学",
+      "value": "53",
+      "unit": "位"
+    },
+    {
+      "label": "累计捐赠金额",
+      "value": "¥472.70"
+    }
+  ],
+  "content": "衷心感谢每一位支持本项目的同学，你们的心意让希希一校得以持续维护与打磨。",
+  "sections": [
+    {
+      "title": "本软件成本说明",
+      "tone": "default",
+      "items": [
+        "**开发软件成本** + **个人时间成本**",
+        "==688 元/年== Apple 开发者账号（**为了 iOS 端用户的使用必需**）",
+        "**服务器费用**（待定是否必须）"
+      ]
+    }
+  ],
+  "contact": {
+    "label": "使用问题反馈（长按复制 QQ）",
+    "value": "2876392043"
+  },
+  "startsAt": "",
+  "expiresAt": "",
+  "platforms": ["ios", "android"],
+  "minVersion": "",
+  "maxVersion": "",
+  "dismissible": true,
+  "showOnce": true,
+  "confirmText": "我知道了",
+  "actionLabel": "查看捐赠名单",
+  "actionUrl": "https://www.kdocs.cn/l/csW6XYEWxUCz"
+}
