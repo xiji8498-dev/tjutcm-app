@@ -1,8 +1,8 @@
 {
-  "version": "1.1.1",
-  "buildNumber": 4,
+  "version": "1.1.2",
+  "buildNumber": 5,
   "mandatory": false,
-  "releaseNotes": "1. 修复安卓端体测成绩查询、雨课堂/知到登录态同步，以及图书馆登录与历史预约残留无法取消的问题\n2. 原生启动加载页升级为应用「希」字图标，修复账号解绑偶发卡顿\n3. 蓝奏云提取码：1dab（安卓请下载覆盖安装，保留原有数据）",
-  "androidApkUrl": "https://wwbsf.lanzouc.com/iXwWS4i1byti",
+  "releaseNotes": "1. 安卓桌面小组件 1:1 对齐 iOS：补齐「今日课表 / 考试倒计时 / 作业待办 / 校园总览」4 款卡片与 4 套艺术风格，支持自由缩放与实时同步\n2. 升级新中式启动动效，新增公益致谢公告弹窗\n3. 蓝奏云提取码：6h7t（安卓请下载覆盖安装，保留原有数据）",
+  "androidApkUrl": "https://wwbsf.lanzouc.com/iShDi4jh5uof",
   "iosStoreUrl": ""
 }
